@@ -116,6 +116,11 @@ const ReturnToPlay = ({ patientId, patient }: RTPProps) => {
     );
   };
 
+  const calculateFmsTotal = () => {
+    if (!fmsData) return 0;
+    return Object.values(fmsData.scores).reduce((acc, curr) => acc + (curr as number), 0);
+  };
+
   return (
     <div className="space-y-6">
       <div className="flex gap-2">
@@ -235,7 +240,7 @@ const ReturnToPlay = ({ patientId, patient }: RTPProps) => {
               </div>
               <div className="flex items-center justify-between pt-4 border-t">
                 <div className="text-lg font-bold">
-                  إجمالي النقاط: {fmsData ? Object.values(fmsData.scores).reduce((a, b) => a + b, 0) : 0} / 21
+                  إجمالي النقاط: {calculateFmsTotal()} / 21
                 </div>
                 <Button type="submit" className="bg-blue-600">حفظ التقييم</Button>
               </div>

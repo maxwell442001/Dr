@@ -1,6 +1,16 @@
 "use client";
 
-// Types
+// --- Types & Interfaces ---
+
+export interface ClinicSettings {
+  name: string;
+  logo: string;
+  address: string;
+  phone: string;
+  taxId: string;
+  currency: string;
+}
+
 export interface Patient {
   id: string;
   name: string;
@@ -17,8 +27,8 @@ export interface Patient {
   surgeryDate?: string;
   diagnosis?: string;
   currentPhase: number;
-  packageBalance: number; // الرصيد المتبقي من الجلسات
-  packageTotal: number;   // إجمالي الجلسات في الباقة الحالية
+  packageBalance: number;
+  packageTotal: number;
 }
 
 export interface RehabSession {
@@ -31,7 +41,7 @@ export interface RehabSession {
   intensity: number;
   painLevel: number;
   notes?: string;
-  isPackageSession?: boolean; // هل تم خصمها من باقة؟
+  isPackageSession?: boolean;
 }
 
 export interface Invoice {
@@ -43,64 +53,122 @@ export interface Invoice {
   paid: boolean;
   description: string;
   paymentMethod: 'cash' | 'transfer';
-  sessionsCount?: number; // عدد الجلسات في حال كانت باقة
+  sessionsCount?: number;
 }
+
+export interface ClinicalMetric {
+  id: string;
+  patientId: string;
+  date: string;
+  category: 'ROM' | 'Strength' | 'Girth' | 'Functional';
+  name: string;
+  affectedValue: number;
+  unaffectedValue?: number;
+  unit: string;
+}
+
+export interface ClinicalNote {
+  id: string;
+  patientId: string;
+  date: string;
+  content: string;
+  author: string;
+}
+
+export interface ACLTest {
+  id: string;
+  patientId: string;
+  date: string;
+  singleHop: { affected: number; unaffected: number };
+  tripleHop: { affected: number; unaffected: number };
+  crossoverHop: { affected: number; unaffected: number };
+  sideHop: { affected: number; unaffected: number };
+}
+
+export interface YBalanceTest {
+  id: string;
+  patientId: string;
+  date: string;
+  anterior: number;
+  posteromedial: number;
+  posterolateral: number;
+}
+
+export interface FMSTest {
+  id: string;
+  patientId: string;
+  date: string;
+  scores: {
+    deepSquat: number;
+    hurdleStep: number;
+    inlineLunge: number;
+    shoulderMobility: number;
+    activeStraightLegRaise: number;
+    trunkStabilityPushup: number;
+    rotaryStability: number;
+  };
+}
+
+// --- Constants ---
 
 export const CLINIC_INFO = {
   name: "RehabPro Center",
   logo: "Activity",
-  address: "القاهرة، مدينة نصر، شارع عباس العقاد",
+  address: "القاهرة، مدينة نصر",
   phone: "+20 123 456 789",
-  taxId: "123-456-789"
+  taxId: "123-456-789",
+  currency: "ج.م"
 };
 
-// ... (بقية الأنواع والمراحل كما هي)
-export interface RehabPhase {
-  id: number;
-  name: string;
-  goals: string[];
-  criteria: string[];
-}
-
-export const REHAB_PHASES: RehabPhase[] = [
-  { id: 1, name: "مرحلة الحماية والتحكم في الألم", goals: ["تقليل التورم", "حماية الأنسجة", "تفعيل العضلة الرباعية"], criteria: ["ألم أقل من 3/10", "مد كامل للركبة", "تحكم جيد في الانقباض الإرادي"] },
-  { id: 2, name: "مرحلة استعادة المدى الحركي والحمل الخفيف", goals: ["ثني الركبة الكامل", "تحسين نمط المشي", "بدء تمارين المقاومة الخفيفة"], criteria: ["مشية طبيعية بدون عرج", "ثني > 120 درجة", "توازن جيد على قدم واحدة"] },
-  { id: 3, name: "مرحلة القوة العضلية والتحميل الوظيفي", goals: ["زيادة الكتلة العضلية", "تحسين القوة الانفجارية", "بدء تمارين الجري الخفيف"], criteria: ["LSI للقوة > 70%", "القدرة على القفز البسيط بدون ألم"] },
-  { id: 4, name: "مرحلة الرشاقة والتمارين النوعية للرياضة", goals: ["تغيير الاتجاهات", "القفز والهبوط الصحيح", "تمارين السرعة"], criteria: ["LSI للقفز > 85%", "اجتياز اختبار Y-Balance بنجاح"] },
-  { id: 5, name: "مرحلة العودة الكاملة للمنافسة", goals: ["الالتحامات الرياضية", "الأداء تحت ضغط", "الثقة النفسية الكاملة"], criteria: ["LSI > 90% في كافة الاختبارات", "جاهزية نفسية تامة"] }
+export const REHAB_PHASES = [
+  { id: 1, name: "مرحلة الحماية والتحكم في الألم", goals: ["تقليل التورم", "حماية الأنسجة"], criteria: ["ألم < 3/10", "مد كامل"] },
+  { id: 2, name: "مرحلة استعادة المدى الحركي", goals: ["ثني كامل", "تحسين المشي"], criteria: ["مشية طبيعية", "ثني > 120"] },
+  { id: 3, name: "مرحلة القوة العضلية", goals: ["زيادة الكتلة", "تحميل وظيفي"], criteria: ["LSI > 70%"] },
+  { id: 4, name: "مرحلة الرشاقة", goals: ["تغيير اتجاه", "قفز"], criteria: ["LSI > 85%"] },
+  { id: 5, name: "العودة للمنافسة", goals: ["التحامات", "أداء رياضي"], criteria: ["LSI > 90%"] }
 ];
 
-export interface ACLTest { id: string; patientId: string; date: string; singleHop: { affected: number; unaffected: number }; tripleHop: { affected: number; unaffected: number }; crossoverHop: { affected: number; unaffected: number }; sideHop: { affected: number; unaffected: number }; }
-export interface YBalanceTest { id: string; patientId: string; date: string; anterior: number; posteromedial: number; posterolateral: number; }
-export interface FMSTest { id: string; patientId: string; date: string; scores: { deepSquat: number; hurdleStep: number; inlineLunge: number; shoulderMobility: number; activeStraightLegRaise: number; trunkStabilityPushup: number; rotaryStability: number; }; }
-export interface ClinicalMetric { id: string; patientId: string; date: string; category: 'ROM' | 'Strength' | 'Girth' | 'Functional'; name: string; affectedValue: number; unaffectedValue?: number; unit: string; notes?: string; }
-export interface ClinicalNote { id: string; patientId: string; date: string; content: string; author: string; }
+const DB_KEY = 'rehab_pro_db_v2';
 
-const DB_KEY = 'rehab_pro_db';
+// --- Core DB Functions ---
 
 export const getDB = () => {
   const data = localStorage.getItem(DB_KEY);
-  return data ? JSON.parse(data) : { 
-    patients: [], 
-    sessions: [], 
-    invoices: [], 
-    metrics: [],
-    notes: [],
-    aclTests: [],
-    yBalanceTests: [],
-    fmsTests: []
-  };
+  if (!data) return seedDB();
+  try {
+    return JSON.parse(data);
+  } catch (e) {
+    console.error("Failed to parse DB", e);
+    return seedDB();
+  }
 };
 
 export const saveDB = (data: any) => {
   localStorage.setItem(DB_KEY, JSON.stringify(data));
 };
 
+// --- Helper Queries ---
+
+export const dbQuery = {
+  getPatient: (id: string) => getDB().patients.find((p: Patient) => p.id === id),
+  
+  getPatientSessions: (patientId: string) => 
+    getDB().sessions.filter((s: RehabSession) => s.patientId === patientId)
+      .sort((a: any, b: any) => new Date(b.date).getTime() - new Date(a.date).getTime()),
+      
+  getPatientInvoices: (patientId: string) => 
+    getDB().invoices.filter((i: Invoice) => i.patientId === patientId),
+    
+  getClinicSettings: (): ClinicSettings => getDB().settings || CLINIC_INFO
+};
+
+// --- Mutation Functions ---
+
 export const addPatient = (patient: Omit<Patient, 'id' | 'status' | 'createdAt' | 'currentPhase' | 'packageBalance' | 'packageTotal'>) => {
   const db = getDB();
   const newPatient: Patient = {
     ...patient,
-    id: Math.random().toString(36).substr(2, 9).toUpperCase(),
+    id: Math.random().toString(36).substr(2, 6).toUpperCase(),
     status: 'active',
     createdAt: new Date().toISOString(),
     currentPhase: 1,
@@ -114,16 +182,47 @@ export const addPatient = (patient: Omit<Patient, 'id' | 'status' | 'createdAt' 
 
 export const updatePatient = (id: string, updates: Partial<Patient>) => {
   const db = getDB();
-  db.patients = db.patients.map((p: Patient) => 
-    p.id === id ? { ...p, ...updates } : p
-  );
+  db.patients = db.patients.map((p: Patient) => p.id === id ? { ...p, ...updates } : p);
   saveDB(db);
 };
 
 export const archivePatient = (id: string) => {
   const db = getDB();
-  db.patients = db.patients.map((p: Patient) => 
-    p.id === id ? { ...p, status: 'archived' } : p
-  );
+  db.patients = db.patients.map((p: Patient) => p.id === id ? { ...p, status: 'archived' } : p);
   saveDB(db);
 };
+
+// --- Seeding Mechanism ---
+
+function seedDB() {
+  const initialData = {
+    settings: CLINIC_INFO,
+    patients: [
+      {
+        id: "P101",
+        name: "محمد أحمد علي",
+        age: 24,
+        weight: 75,
+        height: 180,
+        sport: "كرة قدم",
+        position: "مهاجم",
+        phone: "01012345678",
+        status: 'active',
+        createdAt: new Date().toISOString(),
+        currentPhase: 3,
+        packageBalance: 5,
+        packageTotal: 12,
+        diagnosis: "قطع في الرباط الصليبي الأمامي (ACL Reconstruction)"
+      }
+    ],
+    sessions: [],
+    invoices: [],
+    metrics: [],
+    notes: [],
+    aclTests: [],
+    yBalanceTests: [],
+    fmsTests: []
+  };
+  saveDB(initialData);
+  return initialData;
+}
