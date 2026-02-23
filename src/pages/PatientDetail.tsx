@@ -24,10 +24,12 @@ import {
   Archive, 
   Download,
   ArrowRight,
-  AlertTriangle
+  AlertTriangle,
+  ClipboardCheck
 } from 'lucide-react';
 import { showSuccess } from '@/utils/toast';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
+import AssessmentSuite from '@/components/AssessmentSuite';
 
 const PatientDetail = () => {
   const { id } = useParams();
@@ -149,10 +151,11 @@ const PatientDetail = () => {
 
         <div className="lg:col-span-3">
           <Tabs defaultValue="rehab" className="w-full">
-            <TabsList className="grid w-full grid-cols-3 bg-slate-100 p-1 rounded-xl">
+            <TabsList className="grid w-full grid-cols-4 bg-slate-100 p-1 rounded-xl">
               <TabsTrigger value="rehab" className="rounded-lg gap-2"><Activity className="w-4 h-4" /> التأهيل</TabsTrigger>
+              <TabsTrigger value="assessment" className="rounded-lg gap-2"><ClipboardCheck className="w-4 h-4" /> القياسات</TabsTrigger>
               <TabsTrigger value="finance" className="rounded-lg gap-2"><CreditCard className="w-4 h-4" /> المالية</TabsTrigger>
-              <TabsTrigger value="history" className="rounded-lg gap-2"><History className="w-4 h-4" /> الأرشيف الطبي</TabsTrigger>
+              <TabsTrigger value="history" className="rounded-lg gap-2"><History className="w-4 h-4" /> الأرشيف</TabsTrigger>
             </TabsList>
 
             <TabsContent value="rehab" className="mt-6 space-y-6">
@@ -224,6 +227,10 @@ const PatientDetail = () => {
                   </div>
                 ))}
               </div>
+            </TabsContent>
+
+            <TabsContent value="assessment" className="mt-6">
+              <AssessmentSuite patientId={id!} />
             </TabsContent>
 
             <TabsContent value="finance" className="mt-6">
