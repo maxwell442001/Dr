@@ -1,25 +1,62 @@
 "use client";
 
-import React, { useRef } from 'react';
+import React, { useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { 
   Users, Activity, CreditCard, Archive, 
-  LayoutDashboard, DatabaseBackup, FileUp 
+  LayoutDashboard, DatabaseBackup, FileUp, Shield, LogOut,
+  Search, Plus, Calendar, Bell, Settings
 } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import { cn } from '@/lib/utils';
-import { saveDB } from '@/lib/db';
+import { saveDB, getDB } from '@/lib/db';
 import { showSuccess, showError } from '@/utils/toast';
+import { isSuperAdmin, clearAdminSession, getCurrentAdmin } from '@/lib/admin-auth';
 
 const Layout = ({ children }: { children: React.ReactNode }) => {
   const location = useLocation();
+  const navigate = useNavigate();
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const [searchQuery, setSearchQuery] = useState('');
+  const currentAdmin = getCurrentAdmin();
+
+  const handleLogout = () => {
+    clearAdminSession();
+    showSuccess("تم تسجيل الخروج بنجاح");
+    navigate("/login");
+  };
+
+  const handleSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (searchQuery.trim()) {
+      navigate(`/patients?search=${encodeURIComponent(searchQuery.trim())}`);
+      setSearchQuery('');
+    }
+  };
 
   const menuItems = [
     { icon: LayoutDashboard, label: 'لوحة التحكم', path: '/' },
-    { icon: Users, label: 'المرضى', path: '/patients' },
-    { icon: CreditCard, label: 'النظام المالي', path: '/finance' },
+    { icon: Users, label: 'المرضى', path: '/patients', subItems: [
+      { label: 'إضافة مريض جديد', path: '/patients/add' },
+      { label: 'قائمة المرضى', path: '/patients' },
+    ]},
+    { icon: Activity, label: 'الجلسات', path: '/rehab', subItems: [
+      { label: 'إضافة جلسة جديدة', path: '/rehab/add' },
+      { label: 'جدول الجلسات', path: '/rehab' },
+    ]},
+    { icon: CreditCard, label: 'النظام المالي', path: '/finance', subItems: [
+      { label: 'إضافة فاتورة', path: '/finance/add' },
+      { label: 'التقارير', path: '/finance' },
+    ]},
     { icon: Archive, label: 'الأرشيف', path: '/archive' },
+    { icon: Settings, label: 'الإعدادات', path: '/settings' },
   ];
+
+  const isSuperAdminUser = isSuperAdmin();
+
+  if (isSuperAdminUser) {
+    menuItems.push({ icon: Shield, label: 'إدارة المسؤولين', path: '/admin' });
+  }
 
   const handleExport = () => {
     const data = localStorage.getItem('rehab_pro_db');
@@ -54,27 +91,62 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
   return (
     <div className="flex min-h-screen bg-slate-50 font-sans" dir="rtl">
       <aside className="w-64 bg-white border-l border-slate-200 flex flex-col shadow-sm">
-        <div className="p-6 border-b border-slate-100">
-          <h1 className="text-2xl font-bold text-blue-600 flex items-center gap-2">
-            <Activity className="w-8 h-8" />
+        <div className="p-6 border-b border-slate-100" style={{ textAlign: 'center' }}>
+          <div style={{ marginBottom: 8 }}>
+            <img 
+              src="/logo2.png" 
+              alt="Logo" 
+              style={{ width: "180px", height: "180px" }}
+              onError={(e) => {
+                (e.target as HTMLImageElement).style.display = 'none';
+              }}
+            />
+          </div>
+          <h1 className="text-xl font-bold text-blue-600">
             RehabPro
           </h1>
         </div>
 
-        <nav className="flex-1 p-4 space-y-2">
-          {menuItems.map((item) => (
-            <Link
-              key={item.path}
-              to={item.path}
-              className={cn(
-                "flex items-center gap-3 px-4 py-3 rounded-xl transition-all",
-                location.pathname === item.path ? "bg-blue-50 text-blue-600 font-medium" : "text-slate-600 hover:bg-slate-50"
-              )}
-            >
-              <item.icon className="w-5 h-5" />
-              {item.label}
-            </Link>
-          ))}
+        <nav className="flex-1 p-4 space-y-1 overflow-y-auto">
+          {menuItems.map((item) => {
+            const isActive = location.pathname === item.path || (item.subItems?.some(sub => location.pathname === sub.path));
+            return (
+              <div key={item.path}>
+                <Link
+                  to={item.path}
+                  className={cn(
+                    "flex items-center gap-3 px-4 py-3 rounded-xl transition-all",
+                    isActive ? "bg-blue-50 text-blue-600 font-medium" : "text-slate-600 hover:bg-slate-50"
+                  )}
+                >
+                  <item.icon className="w-5 h-5" />
+                  {item.label}
+                </Link>
+                {item.subItems && isActive && (
+                  <div className="mr-6 mt-1 space-y-1 border-l-2 border-blue-100 ml-4 pl-2">
+                    {item.subItems.map((subItem, idx) => (
+                      <Link
+                        key={idx}
+                        to={subItem.path}
+                        className={cn(
+                          "flex items-center gap-2 px-3 py-2 text-sm rounded-lg transition-all",
+                          location.pathname + location.search === subItem.path 
+                            ? "text-blue-600 font-medium bg-blue-50" 
+                            : "text-slate-500 hover:text-blue-600 hover:bg-slate-50"
+                        )}
+                      >
+                        <span className={cn(
+                          "w-1.5 h-1.5 rounded-full",
+                          location.pathname + location.search === subItem.path ? "bg-blue-600" : "bg-slate-300"
+                        )} />
+                        {subItem.label}
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </div>
+            );
+          })}
         </nav>
 
         <div className="p-4 border-t border-slate-100 space-y-2">
@@ -87,6 +159,14 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
             استيراد بيانات
           </button>
           <input type="file" ref={fileInputRef} onChange={handleImport} className="hidden" accept=".json" />
+          
+          <button 
+            onClick={handleLogout} 
+            className="flex items-center gap-3 px-4 py-2 w-full text-sm text-red-600 hover:bg-red-50 rounded-lg transition-all mt-2"
+          >
+            <LogOut className="w-4 h-4" />
+            تسجيل الخروج
+          </button>
         </div>
       </aside>
 
@@ -95,8 +175,40 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
           <h2 className="text-lg font-semibold text-slate-800">
             {menuItems.find(i => i.path === location.pathname)?.label || 'التفاصيل'}
           </h2>
+          
           <div className="flex items-center gap-4">
-            <div className="text-xs bg-emerald-100 text-emerald-700 px-2 py-1 rounded">وضع العمل بدون إنترنت</div>
+            {/* Search Bar */}
+            <form onSubmit={handleSearch} className="relative">
+              <input
+                type="text"
+                placeholder="بحث عن مريض..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="w-64 px-4 py-2 pl-10 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              />
+              <Search className="w-4 h-4 absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400" />
+            </form>
+
+            {/* Quick Actions */}
+            <div className="flex items-center gap-2">
+              <Link
+                to="/patients?action=add"
+                className="flex items-center gap-2 px-3 py-2 bg-blue-600 text-white text-sm rounded-lg hover:bg-blue-700 transition-colors"
+              >
+                <Plus className="w-4 h-4" />
+                مريض جديد
+              </Link>
+            </div>
+
+            {/* User Info */}
+            <div className="flex items-center gap-2 text-sm text-slate-600">
+              <div className="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center">
+                <span className="text-blue-600 font-medium">
+                  {currentAdmin?.username?.charAt(0).toUpperCase() || 'A'}
+                </span>
+              </div>
+              <span className="hidden md:inline">{currentAdmin?.username || 'Admin'}</span>
+            </div>
           </div>
         </header>
         <div className="p-8">{children}</div>
