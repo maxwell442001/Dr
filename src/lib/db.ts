@@ -40,11 +40,19 @@ export interface ClinicalMetric {
   patientId: string;
   date: string;
   category: 'ROM' | 'Strength' | 'Girth' | 'Functional';
-  name: string; // e.g., "Knee Flexion", "Quadriceps Strength"
+  name: string;
   affectedValue: number;
   unaffectedValue?: number;
-  unit: string; // e.g., "Degrees", "kg", "cm", "sec"
+  unit: string;
   notes?: string;
+}
+
+export interface ClinicalNote {
+  id: string;
+  patientId: string;
+  date: string;
+  content: string;
+  author: string;
 }
 
 // Mock DB Helper
@@ -52,7 +60,13 @@ const DB_KEY = 'rehab_pro_db';
 
 export const getDB = () => {
   const data = localStorage.getItem(DB_KEY);
-  return data ? JSON.parse(data) : { patients: [], sessions: [], invoices: [], metrics: [] };
+  return data ? JSON.parse(data) : { 
+    patients: [], 
+    sessions: [], 
+    invoices: [], 
+    metrics: [],
+    notes: [] 
+  };
 };
 
 export const saveDB = (data: any) => {

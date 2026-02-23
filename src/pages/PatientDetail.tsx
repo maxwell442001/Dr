@@ -3,11 +3,12 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import Layout from '@/components/Layout';
-import { getDB, saveDB, Patient, RehabSession, Invoice, archivePatient } from '@/lib/db';
+import { getDB, saveDB, Patient, RehabSession, Invoice, archivePatient, ClinicalNote } from '@/lib/db';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 import { 
   Dialog, 
   DialogContent, 
@@ -25,11 +26,13 @@ import {
   Download,
   ArrowRight,
   AlertTriangle,
-  ClipboardCheck
+  ClipboardCheck,
+  Printer
 } from 'lucide-react';
 import { showSuccess } from '@/utils/toast';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 import AssessmentSuite from '@/components/AssessmentSuite';
+import CaseSummary from '@/components/CaseSummary';
 
 const PatientDetail = () => {
   const { id } = useParams();
@@ -37,7 +40,9 @@ const PatientDetail = () => {
   const [patient, setPatient] = useState<Patient | null>(null);
   const [sessions, setSessions] = useState<RehabSession[]>([]);
   const [invoices, setInvoices] = useState<Invoice[]>([]);
+  const [notes, setNotes] = useState<ClinicalNote[]>([]);
   const [isInvoiceOpen, setIsInvoiceOpen] = useState(false);
+  const [isSummaryOpen, setIsSummaryOpen] = useState(false);
 
   useEffect(() => {
     const db = getDB();
@@ -46,10 +51,31 @@ const PatientDetail = () => {
       setPatient(p);
       setSessions(db.sessions.filter((s: RehabSession) => s.patientId === id));
       setInvoices(db.invoices.filter((i: Invoice) => i.patientId === id));
+      setNotes((db.notes || []).filter((n: ClinicalNote) => n.patientId === id));
     }
   }, [id]);
 
   if (!patient) return <Layout>جاري التحميل...</Layout>;
+
+  const handleAddNote = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const formData = new FormData(e.currentTarget);
+    const newNote: ClinicalNote = {
+      id: Math.random().toString(36).substr(2, 9),
+      patientId: id!,
+      date: new Date().toISOString(),
+      content: formData.get('content') as string,
+      author: 'د. أحمد علي',
+    };
+    
+    const db = getDB();
+    if (!db.notes) db.notes = [];
+    db.notes.push(newNote);
+    saveDB(db);
+    setNotes([...notes, newNote]);
+    showSuccess('تم حفظ الملاحظة بنجاح');
+    (e.target as HTMLFormElement).reset();
+  };
 
   const handleAddSession = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -140,9 +166,27 @@ const PatientDetail = () => {
           </Card>
 
           <div className="space-y-2">
-            <Button className="w-full bg-slate-800 hover:bg-slate-900 gap-2">
-              <Download className="w-4 h-4" /> توليد ملخص الحالة
-            </Button>
+            <Dialog open={isSummaryOpen} onOpenChange={setIsSummaryOpen}>
+              <DialogTrigger asChild>
+                <Button className="w-full bg-slate-800 hover:bg-slate-900 gap-2">
+                  <Download className="w-4 h-4" /> توليد ملخص الحالة
+                </Button>
+              </DialogTrigger>
+              <DialogContent className="max-w-5xl max-h-[90vh] overflow-y-auto">
+                <div className="flex justify-end mb-4 print:hidden">
+                  <Button onClick={() => window.print()} className="bg-blue-600 gap-2">
+                    <Printer className="w-4 h-4" /> طباعة التقرير
+                  </Button>
+                </div>
+                <CaseSummary 
+                  patient={patient} 
+                  sessions={sessions} 
+                  metrics={getDB().metrics.filter((m: any) => m.patientId === id)} 
+                  notes={notes} 
+                />
+              </DialogContent>
+            </Dialog>
+            
             <Button variant="outline" className="w-full text-rose-600 border-rose-200 hover:bg-rose-50 gap-2" onClick={handleArchive}>
               <Archive className="w-4 h-4" /> نقل للأرشيف
             </Button>
@@ -298,18 +342,38 @@ const PatientDetail = () => {
               </Card>
             </TabsContent>
 
-            <TabsContent value="history" className="mt-6">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <Card className="border-dashed border-2 border-slate-200 bg-slate-50/50 flex flex-col items-center justify-center p-8 text-center">
-                  <FileText className="w-12 h-12 text-slate-300 mb-4" />
-                  <p className="text-sm text-slate-500 mb-4">رفع صور الأشعة (X-ray, MRI)</p>
-                  <Button variant="outline" size="sm">اختيار ملفات</Button>
-                </Card>
-                <Card className="border-dashed border-2 border-slate-200 bg-slate-50/50 flex flex-col items-center justify-center p-8 text-center">
-                  <Activity className="w-12 h-12 text-slate-300 mb-4" />
-                  <p className="text-sm text-slate-500 mb-4">فيديوهات تقييم الحركة</p>
-                  <Button variant="outline" size="sm">اختيار ملفات</Button>
-                </Card>
+            <TabsContent value="history" className="mt-6 space-y-6">
+              <Card className="border-none shadow-sm">
+                <CardHeader><CardTitle className="text-lg">إضافة ملاحظة إكلينيكية</CardTitle></CardHeader>
+                <CardContent>
+                  <form onSubmit={handleAddNote} className="space-y-4">
+                    <Textarea 
+                      name="content" 
+                      placeholder="اكتب ملاحظاتك حول تطور الحالة، التوصيات، أو أي ملاحظات طبية هامة..." 
+                      className="min-h-[120px]"
+                      required
+                    />
+                    <Button type="submit" className="bg-purple-600 hover:bg-purple-700 gap-2">
+                      <Plus className="w-4 h-4" /> حفظ الملاحظة
+                    </Button>
+                  </form>
+                </CardContent>
+              </Card>
+
+              <div className="space-y-4">
+                <h3 className="font-bold text-slate-700">سجل الملاحظات السابقة</h3>
+                {notes.slice().reverse().map((n) => (
+                  <div key={n.id} className="bg-white p-4 rounded-xl border border-slate-100 shadow-sm">
+                    <div className="flex justify-between items-start mb-2">
+                      <span className="text-xs font-bold text-purple-600 bg-purple-50 px-2 py-1 rounded">{n.author}</span>
+                      <span className="text-xs text-slate-400">{new Date(n.date).toLocaleDateString('ar-EG')}</span>
+                    </div>
+                    <p className="text-sm text-slate-700 leading-relaxed">{n.content}</p>
+                  </div>
+                ))}
+                {notes.length === 0 && (
+                  <p className="text-center py-8 text-slate-400">لا توجد ملاحظات مسجلة حالياً</p>
+                )}
               </div>
             </TabsContent>
           </Tabs>
