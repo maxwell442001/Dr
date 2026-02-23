@@ -7,6 +7,7 @@ export interface Patient {
   age: number;
   weight: number;
   height: number;
+  limbLength?: number; // For Y-Balance calculation
   sport: string;
   position: string;
   phone: string;
@@ -21,10 +22,46 @@ export interface RehabSession {
   exercise: string;
   reps: number;
   sets: number;
-  intensity: number; // 1-10
+  intensity: number;
+  painLevel: number; // VAS Score 0-10
   notes?: string;
 }
 
+export interface ACLTest {
+  id: string;
+  patientId: string;
+  date: string;
+  singleHop: { affected: number; unaffected: number };
+  tripleHop: { affected: number; unaffected: number };
+  crossoverHop: { affected: number; unaffected: number };
+  sideHop: { affected: number; unaffected: number };
+}
+
+export interface YBalanceTest {
+  id: string;
+  patientId: string;
+  date: string;
+  anterior: number;
+  posteromedial: number;
+  posterolateral: number;
+}
+
+export interface FMSTest {
+  id: string;
+  patientId: string;
+  date: string;
+  scores: {
+    deepSquat: number;
+    hurdleStep: number;
+    inlineLunge: number;
+    shoulderMobility: number;
+    activeStraightLegRaise: number;
+    trunkStabilityPushup: number;
+    rotaryStability: number;
+  };
+}
+
+// ... (rest of the interfaces remain same)
 export interface Invoice {
   id: string;
   patientId: string;
@@ -55,7 +92,6 @@ export interface ClinicalNote {
   author: string;
 }
 
-// Mock DB Helper
 const DB_KEY = 'rehab_pro_db';
 
 export const getDB = () => {
@@ -65,7 +101,10 @@ export const getDB = () => {
     sessions: [], 
     invoices: [], 
     metrics: [],
-    notes: [] 
+    notes: [],
+    aclTests: [],
+    yBalanceTests: [],
+    fmsTests: []
   };
 };
 
