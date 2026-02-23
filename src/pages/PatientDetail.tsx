@@ -9,6 +9,13 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { 
+  Dialog, 
+  DialogContent, 
+  DialogHeader, 
+  DialogTitle, 
+  DialogTrigger 
+} from "@/components/ui/dialog";
+import { 
   Activity, 
   CreditCard, 
   FileText, 
@@ -16,9 +23,11 @@ import {
   Plus, 
   Archive, 
   Download,
-  ArrowRight
+  ArrowRight,
+  AlertTriangle
 } from 'lucide-react';
 import { showSuccess } from '@/utils/toast';
+import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 
 const PatientDetail = () => {
   const { id } = useParams();
@@ -26,6 +35,7 @@ const PatientDetail = () => {
   const [patient, setPatient] = useState<Patient | null>(null);
   const [sessions, setSessions] = useState<RehabSession[]>([]);
   const [invoices, setInvoices] = useState<Invoice[]>([]);
+  const [isInvoiceOpen, setIsInvoiceOpen] = useState(false);
 
   useEffect(() => {
     const db = getDB();
@@ -61,49 +71,63 @@ const PatientDetail = () => {
     (e.target as HTMLFormElement).reset();
   };
 
+  const handleAddInvoice = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const formData = new FormData(e.currentTarget);
+    const newInvoice: Invoice = {
+      id: Math.random().toString(36).substr(2, 9),
+      patientId: id!,
+      date: new Date().toISOString(),
+      type: formData.get('type') as any,
+      amount: Number(formData.get('amount')),
+      paid: formData.get('paid') === 'on',
+      description: formData.get('description') as string,
+    };
+
+    const db = getDB();
+    db.invoices.push(newInvoice);
+    saveDB(db);
+    setInvoices([...invoices, newInvoice]);
+    setIsInvoiceOpen(false);
+    showSuccess('تم إصدار الفاتورة بنجاح');
+  };
+
   const handleArchive = () => {
     archivePatient(id!);
     showSuccess('تم نقل الحالة للأرشيف');
     navigate('/patients');
   };
 
-  const generateSummary = () => {
-    const summary = `
-      تقرير ملخص الحالة (Discharge Summary)
-      ----------------------------------
-      الاسم: ${patient.name}
-      الرقم التعريفي: ${patient.id}
-      الرياضة: ${patient.sport}
-      إجمالي الجلسات: ${sessions.length}
-      آخر شدة تدريبية: ${sessions[sessions.length - 1]?.intensity || 0}/10
-      الحالة المالية: ${invoices.every(i => i.paid) ? 'خالص' : 'يوجد مديونية'}
-    `;
-    const blob = new Blob([summary], { type: 'text/plain' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `summary-${patient.name}.txt`;
-    a.click();
-  };
+  const chartData = sessions.map(s => ({
+    date: new Date(s.date).toLocaleDateString('ar-EG'),
+    intensity: s.intensity
+  }));
+
+  const pendingAmount = invoices.filter(i => !i.paid).reduce((acc, curr) => acc + curr.amount, 0);
 
   return (
     <Layout>
-      <div className="flex items-center gap-4 mb-6">
-        <Button variant="ghost" size="sm" onClick={() => navigate('/patients')}>
-          <ArrowRight className="w-4 h-4 ml-2" />
-          العودة للقائمة
-        </Button>
-        <h1 className="text-2xl font-bold text-slate-800">{patient.name}</h1>
-        <span className="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-sm font-mono">#{patient.id}</span>
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+        <div className="flex items-center gap-4">
+          <Button variant="ghost" size="sm" onClick={() => navigate('/patients')}>
+            <ArrowRight className="w-4 h-4 ml-2" />
+            العودة
+          </Button>
+          <h1 className="text-2xl font-bold text-slate-800">{patient.name}</h1>
+          <span className="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-sm font-mono">#{patient.id}</span>
+        </div>
+        {pendingAmount > 0 && (
+          <div className="bg-rose-50 text-rose-700 px-4 py-2 rounded-xl flex items-center gap-2 border border-rose-100 animate-pulse">
+            <AlertTriangle className="w-4 h-4" />
+            <span className="text-sm font-bold">مديونية معلقة: {pendingAmount} ج.م</span>
+          </div>
+        )}
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
-        {/* Sidebar Info */}
         <div className="space-y-6">
           <Card className="border-none shadow-sm">
-            <CardHeader>
-              <CardTitle className="text-sm font-bold">البيانات الشخصية</CardTitle>
-            </CardHeader>
+            <CardHeader><CardTitle className="text-sm font-bold">البيانات الشخصية</CardTitle></CardHeader>
             <CardContent className="space-y-3 text-sm">
               <div className="flex justify-between"><span className="text-slate-500">السن:</span> <span>{patient.age} سنة</span></div>
               <div className="flex justify-between"><span className="text-slate-500">الوزن:</span> <span>{patient.weight} كجم</span></div>
@@ -114,18 +138,15 @@ const PatientDetail = () => {
           </Card>
 
           <div className="space-y-2">
-            <Button className="w-full bg-slate-800 hover:bg-slate-900 gap-2" onClick={generateSummary}>
-              <Download className="w-4 h-4" />
-              توليد ملخص الحالة
+            <Button className="w-full bg-slate-800 hover:bg-slate-900 gap-2">
+              <Download className="w-4 h-4" /> توليد ملخص الحالة
             </Button>
             <Button variant="outline" className="w-full text-rose-600 border-rose-200 hover:bg-rose-50 gap-2" onClick={handleArchive}>
-              <Archive className="w-4 h-4" />
-              نقل للأرشيف
+              <Archive className="w-4 h-4" /> نقل للأرشيف
             </Button>
           </div>
         </div>
 
-        {/* Main Tabs */}
         <div className="lg:col-span-3">
           <Tabs defaultValue="rehab" className="w-full">
             <TabsList className="grid w-full grid-cols-3 bg-slate-100 p-1 rounded-xl">
@@ -135,10 +156,25 @@ const PatientDetail = () => {
             </TabsList>
 
             <TabsContent value="rehab" className="mt-6 space-y-6">
+              {sessions.length > 1 && (
+                <Card className="border-none shadow-sm">
+                  <CardHeader><CardTitle className="text-sm font-bold">مقارنة الأحمال (الشدة التدريبية)</CardTitle></CardHeader>
+                  <CardContent className="h-[200px]">
+                    <ResponsiveContainer width="100%" height="100%">
+                      <LineChart data={chartData}>
+                        <CartesianGrid strokeDasharray="3 3" vertical={false} />
+                        <XAxis dataKey="date" hide />
+                        <YAxis domain={[0, 10]} />
+                        <Tooltip />
+                        <Line type="monotone" dataKey="intensity" stroke="#3b82f6" strokeWidth={3} dot={{ r: 4 }} />
+                      </LineChart>
+                    </ResponsiveContainer>
+                  </CardContent>
+                </Card>
+              )}
+
               <Card className="border-none shadow-sm">
-                <CardHeader>
-                  <CardTitle className="text-lg">تسجيل جلسة جديدة</CardTitle>
-                </CardHeader>
+                <CardHeader><CardTitle className="text-lg">تسجيل جلسة جديدة</CardTitle></CardHeader>
                 <CardContent>
                   <form onSubmit={handleAddSession} className="grid grid-cols-1 md:grid-cols-3 gap-4">
                     <div className="space-y-2">
@@ -194,17 +230,49 @@ const PatientDetail = () => {
               <Card className="border-none shadow-sm">
                 <CardHeader className="flex flex-row items-center justify-between">
                   <CardTitle className="text-lg">الفواتير والمدفوعات</CardTitle>
-                  <Button size="sm" className="bg-emerald-600 hover:bg-emerald-700 gap-2">
-                    <Plus className="w-4 h-4" /> فاتورة جديدة
-                  </Button>
+                  <Dialog open={isInvoiceOpen} onOpenChange={setIsInvoiceOpen}>
+                    <DialogTrigger asChild>
+                      <Button size="sm" className="bg-emerald-600 hover:bg-emerald-700 gap-2">
+                        <Plus className="w-4 h-4" /> فاتورة جديدة
+                      </Button>
+                    </DialogTrigger>
+                    <DialogContent dir="rtl">
+                      <DialogHeader><DialogTitle className="text-right">إصدار فاتورة جديدة</DialogTitle></DialogHeader>
+                      <form onSubmit={handleAddInvoice} className="space-y-4 mt-4">
+                        <div className="space-y-2">
+                          <label className="text-sm font-medium">الوصف</label>
+                          <Input name="description" placeholder="مثال: كشف أول مرة / باقة 10 جلسات" required />
+                        </div>
+                        <div className="grid grid-cols-2 gap-4">
+                          <div className="space-y-2">
+                            <label className="text-sm font-medium">النوع</label>
+                            <select name="type" className="w-full h-10 rounded-md border border-slate-200 px-3 text-sm">
+                              <option value="consultation">كشف</option>
+                              <option value="session">جلسة منفردة</option>
+                              <option value="package">باقة</option>
+                            </select>
+                          </div>
+                          <div className="space-y-2">
+                            <label className="text-sm font-medium">المبلغ (ج.م)</label>
+                            <Input name="amount" type="number" required />
+                          </div>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <input type="checkbox" name="paid" id="paid" className="w-4 h-4" />
+                          <label htmlFor="paid" className="text-sm font-medium">تم التحصيل</label>
+                        </div>
+                        <Button type="submit" className="w-full bg-emerald-600">حفظ الفاتورة</Button>
+                      </form>
+                    </DialogContent>
+                  </Dialog>
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-4">
                     {invoices.length === 0 ? (
                       <p className="text-center py-8 text-slate-400">لا توجد فواتير مسجلة</p>
                     ) : (
-                      invoices.map(inv => (
-                        <div key={inv.id} className="flex items-center justify-between p-4 bg-slate-50 rounded-xl">
+                      invoices.slice().reverse().map(inv => (
+                        <div key={inv.id} className="flex items-center justify-between p-4 bg-slate-50 rounded-xl border border-slate-100">
                           <div>
                             <p className="font-medium">{inv.description}</p>
                             <p className="text-xs text-slate-500">{new Date(inv.date).toLocaleDateString('ar-EG')}</p>
