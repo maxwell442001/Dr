@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import Layout from '@/components/Layout';
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { Textarea } from "@/components/ui/textarea";
 import { 
   Table, 
   TableBody, 
@@ -19,7 +20,7 @@ import {
   DialogTitle, 
   DialogTrigger 
 } from "@/components/ui/dialog";
-import { Search, UserPlus, Eye, Phone } from 'lucide-react';
+import { Search, UserPlus, Eye, Phone, Activity } from 'lucide-react';
 import { getDB, addPatient, Patient } from '@/lib/db';
 import { useNavigate } from 'react-router-dom';
 
@@ -42,9 +43,13 @@ const Patients = () => {
       age: Number(formData.get('age')),
       weight: Number(formData.get('weight')),
       height: Number(formData.get('height')),
+      limbLength: formData.get('limbLength') ? Number(formData.get('limbLength')) : undefined,
       sport: formData.get('sport') as string,
       position: formData.get('position') as string,
       phone: formData.get('phone') as string,
+      injuryDate: formData.get('injuryDate') as string,
+      surgeryDate: formData.get('surgeryDate') as string,
+      diagnosis: formData.get('diagnosis') as string,
     };
     addPatient(newPatient);
     setPatients(getDB().patients.filter((p: Patient) => p.status === 'active'));
@@ -77,11 +82,11 @@ const Patients = () => {
               إضافة مريض جديد
             </Button>
           </DialogTrigger>
-          <DialogContent className="sm:max-w-[500px]" dir="rtl">
+          <DialogContent className="sm:max-w-[600px] max-h-[90vh] overflow-y-auto" dir="rtl">
             <DialogHeader>
-              <DialogTitle className="text-right">بيانات المريض الأساسية</DialogTitle>
+              <DialogTitle className="text-right">فتح ملف مريض جديد</DialogTitle>
             </DialogHeader>
-            <form onSubmit={handleAddPatient} className="space-y-4 mt-4">
+            <form onSubmit={handleAddPatient} className="space-y-6 mt-4">
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
                   <label className="text-sm font-medium">الاسم بالكامل</label>
@@ -96,23 +101,38 @@ const Patients = () => {
                   <Input name="age" type="number" required />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-sm font-medium">الوزن (كجم)</label>
-                  <Input name="weight" type="number" required />
-                </div>
-                <div className="space-y-2">
-                  <label className="text-sm font-medium">الطول (سم)</label>
-                  <Input name="height" type="number" required />
-                </div>
-                <div className="space-y-2">
                   <label className="text-sm font-medium">الرياضة</label>
                   <Input name="sport" required />
                 </div>
-                <div className="col-span-2 space-y-2">
+                <div className="space-y-2">
                   <label className="text-sm font-medium">المركز (Position)</label>
                   <Input name="position" required />
                 </div>
+                <div className="space-y-2">
+                  <label className="text-sm font-medium">طول الطرف (سم) - اختياري</label>
+                  <Input name="limbLength" type="number" step="0.1" placeholder="لحساب Y-Balance" />
+                </div>
               </div>
-              <Button type="submit" className="w-full bg-blue-600">حفظ البيانات</Button>
+
+              <div className="border-t pt-4 space-y-4">
+                <h3 className="font-bold text-blue-600 text-sm">البيانات السريرية الأولية</h3>
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="space-y-2">
+                    <label className="text-sm font-medium">تاريخ الإصابة</label>
+                    <Input name="injuryDate" type="date" />
+                  </div>
+                  <div className="space-y-2">
+                    <label className="text-sm font-medium">تاريخ العملية (إن وجد)</label>
+                    <Input name="surgeryDate" type="date" />
+                  </div>
+                </div>
+                <div className="space-y-2">
+                  <label className="text-sm font-medium">التشخيص المبدئي</label>
+                  <Textarea name="diagnosis" placeholder="وصف الإصابة أو نوع العملية..." />
+                </div>
+              </div>
+
+              <Button type="submit" className="w-full bg-blue-600">حفظ وفتح الملف</Button>
             </form>
           </DialogContent>
         </Dialog>
@@ -122,11 +142,11 @@ const Patients = () => {
         <Table>
           <TableHeader className="bg-slate-50">
             <TableRow>
-              <TableHead className="text-right">الرقم التعريفي</TableHead>
+              <TableHead className="text-right">الرقم</TableHead>
               <TableHead className="text-right">الاسم</TableHead>
+              <TableHead className="text-right">المرحلة</TableHead>
               <TableHead className="text-right">الرياضة</TableHead>
               <TableHead className="text-right">الهاتف</TableHead>
-              <TableHead className="text-right">تاريخ التسجيل</TableHead>
               <TableHead className="text-center">الإجراءات</TableHead>
             </TableRow>
           </TableHeader>
@@ -135,14 +155,16 @@ const Patients = () => {
               <TableRow key={p.id} className="hover:bg-slate-50/50">
                 <TableCell className="font-mono text-xs font-bold text-blue-600">{p.id}</TableCell>
                 <TableCell className="font-medium">{p.name}</TableCell>
+                <TableCell>
+                  <div className="flex items-center gap-2">
+                    <div className="w-8 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                      <div className="bg-blue-500 h-full" style={{ width: `${(p.currentPhase / 5) * 100}%` }} />
+                    </div>
+                    <span className="text-[10px] font-bold text-slate-500">{p.currentPhase}/5</span>
+                  </div>
+                </TableCell>
                 <TableCell>{p.sport}</TableCell>
-                <TableCell className="flex items-center gap-2">
-                  <Phone className="w-3 h-3 text-slate-400" />
-                  {p.phone}
-                </TableCell>
-                <TableCell className="text-slate-500 text-sm">
-                  {new Date(p.createdAt).toLocaleDateString('ar-EG')}
-                </TableCell>
+                <TableCell className="text-sm">{p.phone}</TableCell>
                 <TableCell className="text-center">
                   <Button 
                     variant="ghost" 

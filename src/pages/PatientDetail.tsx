@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import Layout from '@/components/Layout';
-import { getDB, saveDB, Patient, RehabSession, Invoice, archivePatient, ClinicalNote, ClinicalMetric, REHAB_PHASES } from '@/lib/db';
+import { getDB, saveDB, Patient, RehabSession, Invoice, archivePatient, ClinicalNote, ClinicalMetric, REHAB_PHASES, updatePatient } from '@/lib/db';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -34,7 +34,8 @@ import {
   CheckCircle2,
   Calendar,
   Stethoscope,
-  Flag
+  Flag,
+  Settings
 } from 'lucide-react';
 import { showSuccess } from '@/utils/toast';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, AreaChart, Area } from 'recharts';
@@ -54,6 +55,7 @@ const PatientDetail = () => {
   const [painLevel, setPainLevel] = useState(0);
   const [isInvoiceOpen, setIsInvoiceOpen] = useState(false);
   const [isSummaryOpen, setIsSummaryOpen] = useState(false);
+  const [isEditOpen, setIsEditOpen] = useState(false);
 
   const loadData = () => {
     const db = getDB();
@@ -95,6 +97,23 @@ const PatientDetail = () => {
     showSuccess('تم تسجيل الجلسة بنجاح');
     (e.target as HTMLFormElement).reset();
     setPainLevel(0);
+  };
+
+  const handleEditPatient = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const formData = new FormData(e.currentTarget);
+    const updates = {
+      name: formData.get('name') as string,
+      phone: formData.get('phone') as string,
+      limbLength: Number(formData.get('limbLength')),
+      injuryDate: formData.get('injuryDate') as string,
+      surgeryDate: formData.get('surgeryDate') as string,
+      diagnosis: formData.get('diagnosis') as string,
+    };
+    updatePatient(id!, updates);
+    loadData();
+    setIsEditOpen(false);
+    showSuccess('تم تحديث بيانات المريض');
   };
 
   const handleAddInvoice = (e: React.FormEvent<HTMLFormElement>) => {
@@ -154,7 +173,6 @@ const PatientDetail = () => {
   const lastStrength = strengthMetrics.length > 0 ? strengthMetrics[strengthMetrics.length - 1] : null;
   const strengthLSI = lastStrength?.unaffectedValue ? ((lastStrength.affectedValue / lastStrength.unaffectedValue) * 100).toFixed(0) : '0';
   const pendingAmount = invoices.filter(i => !i.paid).reduce((acc, curr) => acc + curr.amount, 0);
-  const currentPhaseName = REHAB_PHASES.find(p => p.id === patient.currentPhase)?.name || 'غير محدد';
 
   return (
     <Layout>
@@ -207,12 +225,53 @@ const PatientDetail = () => {
           <h1 className="text-2xl font-bold text-slate-800">{patient.name}</h1>
           <span className="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-sm font-mono">#{patient.id}</span>
         </div>
-        {pendingAmount > 0 && (
-          <div className="bg-rose-50 text-rose-700 px-4 py-2 rounded-xl flex items-center gap-2 border border-rose-100">
-            <AlertTriangle className="w-4 h-4" />
-            <span className="text-sm font-bold">مديونية معلقة: {pendingAmount} ج.م</span>
-          </div>
-        )}
+        <div className="flex items-center gap-2">
+          {pendingAmount > 0 && (
+            <div className="bg-rose-50 text-rose-700 px-4 py-2 rounded-xl flex items-center gap-2 border border-rose-100">
+              <AlertTriangle className="w-4 h-4" />
+              <span className="text-sm font-bold">مديونية: {pendingAmount} ج.م</span>
+            </div>
+          )}
+          <Dialog open={isEditOpen} onOpenChange={setIsEditOpen}>
+            <DialogTrigger asChild>
+              <Button variant="outline" size="sm" className="gap-2">
+                <Settings className="w-4 h-4" /> تعديل البيانات
+              </Button>
+            </DialogTrigger>
+            <DialogContent dir="rtl">
+              <DialogHeader><DialogTitle className="text-right">تعديل بيانات المريض</DialogTitle></DialogHeader>
+              <form onSubmit={handleEditPatient} className="space-y-4 mt-4">
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="space-y-2">
+                    <label className="text-sm font-medium">الاسم</label>
+                    <Input name="name" defaultValue={patient.name} required />
+                  </div>
+                  <div className="space-y-2">
+                    <label className="text-sm font-medium">الهاتف</label>
+                    <Input name="phone" defaultValue={patient.phone} required />
+                  </div>
+                  <div className="space-y-2">
+                    <label className="text-sm font-medium">طول الطرف (سم)</label>
+                    <Input name="limbLength" type="number" step="0.1" defaultValue={patient.limbLength} />
+                  </div>
+                  <div className="space-y-2">
+                    <label className="text-sm font-medium">تاريخ الإصابة</label>
+                    <Input name="injuryDate" type="date" defaultValue={patient.injuryDate} />
+                  </div>
+                  <div className="space-y-2">
+                    <label className="text-sm font-medium">تاريخ العملية</label>
+                    <Input name="surgeryDate" type="date" defaultValue={patient.surgeryDate} />
+                  </div>
+                </div>
+                <div className="space-y-2">
+                  <label className="text-sm font-medium">التشخيص</label>
+                  <Textarea name="diagnosis" defaultValue={patient.diagnosis} />
+                </div>
+                <Button type="submit" className="w-full bg-blue-600">حفظ التعديلات</Button>
+              </form>
+            </DialogContent>
+          </Dialog>
+        </div>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
