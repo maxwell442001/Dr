@@ -7,13 +7,57 @@ export interface Patient {
   age: number;
   weight: number;
   height: number;
-  limbLength?: number; // For Y-Balance calculation
+  limbLength?: number;
   sport: string;
   position: string;
   phone: string;
   status: 'active' | 'archived';
   createdAt: string;
+  injuryDate?: string;
+  surgeryDate?: string;
+  diagnosis?: string;
+  currentPhase: number; // 1 to 5
 }
+
+export interface RehabPhase {
+  id: number;
+  name: string;
+  goals: string[];
+  criteria: string[];
+}
+
+export const REHAB_PHASES: RehabPhase[] = [
+  { 
+    id: 1, 
+    name: "مرحلة الحماية والتحكم في الألم", 
+    goals: ["تقليل التورم", "حماية الأنسجة", "تفعيل العضلة الرباعية"],
+    criteria: ["ألم أقل من 3/10", "مد كامل للركبة", "تحكم جيد في الانقباض الإرادي"]
+  },
+  { 
+    id: 2, 
+    name: "مرحلة استعادة المدى الحركي والحمل الخفيف", 
+    goals: ["ثني الركبة الكامل", "تحسين نمط المشي", "بدء تمارين المقاومة الخفيفة"],
+    criteria: ["مشية طبيعية بدون عرج", "ثني > 120 درجة", "توازن جيد على قدم واحدة"]
+  },
+  { 
+    id: 3, 
+    name: "مرحلة القوة العضلية والتحميل الوظيفي", 
+    goals: ["زيادة الكتلة العضلية", "تحسين القوة الانفجارية", "بدء تمارين الجري الخفيف"],
+    criteria: ["LSI للقوة > 70%", "القدرة على القفز البسيط بدون ألم"]
+  },
+  { 
+    id: 4, 
+    name: "مرحلة الرشاقة والتمارين النوعية للرياضة", 
+    goals: ["تغيير الاتجاهات", "القفز والهبوط الصحيح", "تمارين السرعة"],
+    criteria: ["LSI للقفز > 85%", "اجتياز اختبار Y-Balance بنجاح"]
+  },
+  { 
+    id: 5, 
+    name: "مرحلة العودة الكاملة للمنافسة", 
+    goals: ["الالتحامات الرياضية", "الأداء تحت ضغط", "الثقة النفسية الكاملة"],
+    criteria: ["LSI > 90% في كافة الاختبارات", "جاهزية نفسية تامة"]
+  }
+];
 
 export interface RehabSession {
   id: string;
@@ -23,7 +67,7 @@ export interface RehabSession {
   reps: number;
   sets: number;
   intensity: number;
-  painLevel: number; // VAS Score 0-10
+  painLevel: number;
   notes?: string;
 }
 
@@ -61,7 +105,6 @@ export interface FMSTest {
   };
 }
 
-// ... (rest of the interfaces remain same)
 export interface Invoice {
   id: string;
   patientId: string;
@@ -112,17 +155,26 @@ export const saveDB = (data: any) => {
   localStorage.setItem(DB_KEY, JSON.stringify(data));
 };
 
-export const addPatient = (patient: Omit<Patient, 'id' | 'status' | 'createdAt'>) => {
+export const addPatient = (patient: Omit<Patient, 'id' | 'status' | 'createdAt' | 'currentPhase'>) => {
   const db = getDB();
   const newPatient: Patient = {
     ...patient,
     id: Math.random().toString(36).substr(2, 9).toUpperCase(),
     status: 'active',
     createdAt: new Date().toISOString(),
+    currentPhase: 1
   };
   db.patients.push(newPatient);
   saveDB(db);
   return newPatient;
+};
+
+export const updatePatient = (id: string, updates: Partial<Patient>) => {
+  const db = getDB();
+  db.patients = db.patients.map((p: Patient) => 
+    p.id === id ? { ...p, ...updates } : p
+  );
+  saveDB(db);
 };
 
 export const archivePatient = (id: string) => {

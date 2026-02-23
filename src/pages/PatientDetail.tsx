@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import Layout from '@/components/Layout';
-import { getDB, saveDB, Patient, RehabSession, Invoice, archivePatient, ClinicalNote, ClinicalMetric } from '@/lib/db';
+import { getDB, saveDB, Patient, RehabSession, Invoice, archivePatient, ClinicalNote, ClinicalMetric, REHAB_PHASES } from '@/lib/db';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -31,13 +31,17 @@ import {
   Printer,
   Trophy,
   Zap,
-  CheckCircle2
+  CheckCircle2,
+  Calendar,
+  Stethoscope,
+  Flag
 } from 'lucide-react';
 import { showSuccess } from '@/utils/toast';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, AreaChart, Area } from 'recharts';
 import AssessmentSuite from '@/components/AssessmentSuite';
 import CaseSummary from '@/components/CaseSummary';
 import ReturnToPlay from '@/components/ReturnToPlay';
+import PhaseTracker from '@/components/PhaseTracker';
 
 const PatientDetail = () => {
   const { id } = useParams();
@@ -51,7 +55,7 @@ const PatientDetail = () => {
   const [isInvoiceOpen, setIsInvoiceOpen] = useState(false);
   const [isSummaryOpen, setIsSummaryOpen] = useState(false);
 
-  useEffect(() => {
+  const loadData = () => {
     const db = getDB();
     const p = db.patients.find((p: Patient) => p.id === id);
     if (p) {
@@ -61,6 +65,10 @@ const PatientDetail = () => {
       setNotes((db.notes || []).filter((n: ClinicalNote) => n.patientId === id));
       setMetrics((db.metrics || []).filter((m: ClinicalMetric) => m.patientId === id));
     }
+  };
+
+  useEffect(() => {
+    loadData();
   }, [id]);
 
   if (!patient) return <Layout>جاري التحميل...</Layout>;
@@ -146,11 +154,12 @@ const PatientDetail = () => {
   const lastStrength = strengthMetrics.length > 0 ? strengthMetrics[strengthMetrics.length - 1] : null;
   const strengthLSI = lastStrength?.unaffectedValue ? ((lastStrength.affectedValue / lastStrength.unaffectedValue) * 100).toFixed(0) : '0';
   const pendingAmount = invoices.filter(i => !i.paid).reduce((acc, curr) => acc + curr.amount, 0);
+  const currentPhaseName = REHAB_PHASES.find(p => p.id === patient.currentPhase)?.name || 'غير محدد';
 
   return (
     <Layout>
       {/* Quick Dashboard */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
         <Card className="border-none shadow-sm bg-gradient-to-br from-blue-600 to-blue-700 text-white">
           <CardContent className="p-4 flex items-center gap-4">
             <div className="bg-white/20 p-3 rounded-2xl"><Zap className="w-6 h-6" /></div>
@@ -165,7 +174,7 @@ const PatientDetail = () => {
             <div className="bg-white/20 p-3 rounded-2xl"><Activity className="w-6 h-6" /></div>
             <div>
               <p className="text-emerald-100 text-xs">إجمالي الجلسات</p>
-              <h3 className="text-2xl font-bold">{sessions.length} <span className="text-xs font-normal opacity-80">جلسة منفذة</span></h3>
+              <h3 className="text-2xl font-bold">{sessions.length} <span className="text-xs font-normal opacity-80">جلسة</span></h3>
             </div>
           </CardContent>
         </Card>
@@ -173,8 +182,17 @@ const PatientDetail = () => {
           <CardContent className="p-4 flex items-center gap-4">
             <div className="bg-white/20 p-3 rounded-2xl"><AlertTriangle className="w-6 h-6" /></div>
             <div>
-              <p className="text-rose-100 text-xs">آخر مستوى ألم (VAS)</p>
+              <p className="text-rose-100 text-xs">آخر مستوى ألم</p>
               <h3 className="text-2xl font-bold">{lastPain}/10</h3>
+            </div>
+          </CardContent>
+        </Card>
+        <Card className="border-none shadow-sm bg-gradient-to-br from-slate-800 to-slate-900 text-white">
+          <CardContent className="p-4 flex items-center gap-4">
+            <div className="bg-white/20 p-3 rounded-2xl"><Trophy className="w-6 h-6" /></div>
+            <div>
+              <p className="text-slate-400 text-xs">المرحلة الحالية</p>
+              <h3 className="text-lg font-bold leading-tight">{patient.currentPhase}/5</h3>
             </div>
           </CardContent>
         </Card>
@@ -200,12 +218,24 @@ const PatientDetail = () => {
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
         <div className="space-y-6">
           <Card className="border-none shadow-sm">
-            <CardHeader><CardTitle className="text-sm font-bold">البيانات الشخصية</CardTitle></CardHeader>
-            <CardContent className="space-y-3 text-sm">
-              <div className="flex justify-between"><span className="text-slate-500">السن:</span> <span>{patient.age} سنة</span></div>
-              <div className="flex justify-between"><span className="text-slate-500">الرياضة:</span> <span>{patient.sport}</span></div>
-              <div className="flex justify-between"><span className="text-slate-500">المركز:</span> <span>{patient.position}</span></div>
-              <div className="flex justify-between"><span className="text-slate-500">الهاتف:</span> <span>{patient.phone}</span></div>
+            <CardHeader><CardTitle className="text-sm font-bold flex items-center gap-2"><Stethoscope className="w-4 h-4" /> البيانات السريرية</CardTitle></CardHeader>
+            <CardContent className="space-y-4 text-sm">
+              <div className="flex justify-between border-b border-slate-50 pb-2">
+                <span className="text-slate-500">تاريخ الإصابة:</span> 
+                <span className="font-medium">{patient.injuryDate ? new Date(patient.injuryDate).toLocaleDateString('ar-EG') : '-'}</span>
+              </div>
+              <div className="flex justify-between border-b border-slate-50 pb-2">
+                <span className="text-slate-500">تاريخ العملية:</span> 
+                <span className="font-medium">{patient.surgeryDate ? new Date(patient.surgeryDate).toLocaleDateString('ar-EG') : '-'}</span>
+              </div>
+              <div className="flex justify-between border-b border-slate-50 pb-2">
+                <span className="text-slate-500">الرياضة:</span> 
+                <span className="font-medium">{patient.sport} ({patient.position})</span>
+              </div>
+              <div className="space-y-1">
+                <span className="text-slate-500">التشخيص:</span>
+                <p className="bg-slate-50 p-2 rounded text-xs italic">{patient.diagnosis || 'لم يتم إدخال تشخيص محدد'}</p>
+              </div>
             </CardContent>
           </Card>
 
@@ -232,14 +262,26 @@ const PatientDetail = () => {
         </div>
 
         <div className="lg:col-span-3">
-          <Tabs defaultValue="rehab" className="w-full">
-            <TabsList className="grid w-full grid-cols-5 bg-slate-100 p-1 rounded-xl">
+          <Tabs defaultValue="roadmap" className="w-full">
+            <TabsList className="grid w-full grid-cols-6 bg-slate-100 p-1 rounded-xl">
+              <TabsTrigger value="roadmap" className="rounded-lg gap-2"><Flag className="w-4 h-4" /> الخارطة</TabsTrigger>
               <TabsTrigger value="rehab" className="rounded-lg gap-2"><Activity className="w-4 h-4" /> التأهيل</TabsTrigger>
               <TabsTrigger value="assessment" className="rounded-lg gap-2"><ClipboardCheck className="w-4 h-4" /> القياسات</TabsTrigger>
               <TabsTrigger value="rtp" className="rounded-lg gap-2"><Trophy className="w-4 h-4" /> RTP</TabsTrigger>
               <TabsTrigger value="finance" className="rounded-lg gap-2"><CreditCard className="w-4 h-4" /> المالية</TabsTrigger>
               <TabsTrigger value="history" className="rounded-lg gap-2"><History className="w-4 h-4" /> الملاحظات</TabsTrigger>
             </TabsList>
+
+            <TabsContent value="roadmap" className="mt-6">
+              <Card className="border-none shadow-sm">
+                <CardHeader>
+                  <CardTitle className="text-lg font-bold">خارطة طريق التأهيل السريري</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <PhaseTracker patient={patient} onUpdate={loadData} />
+                </CardContent>
+              </Card>
+            </TabsContent>
 
             <TabsContent value="rehab" className="mt-6 space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
