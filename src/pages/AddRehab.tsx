@@ -1,7 +1,7 @@
 "use client";
 import React, { useState, useEffect } from 'react';
 import Layout from '@/components/Layout';
-import { getDB, saveDB, RehabSession, Patient } from '@/lib/db';
+import { getDB, saveDB, RehabSession, Patient, getEgyptDate, getEgyptTime, getEgyptDateTime } from '@/lib/db';
 import { showSuccess, showError } from '@/utils/toast';
 import { useNavigate } from 'react-router-dom';
 
@@ -19,8 +19,8 @@ const AddRehab = () => {
   const [patients, setPatients] = useState<Patient[]>([]);
   const [form, setForm] = useState({
     patientId: '',
-    date: new Date().toISOString().split('T')[0],
-    time: '09:00',
+    date: getEgyptDate(),
+    time: getEgyptTime(),
     type: 'treatment',
     duration: 30,
     notes: '',
@@ -46,17 +46,17 @@ const AddRehab = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    
+
     if (!form.patientId) {
-      showError('يرجى اختيار المريض');
+      showError('يرجى اختيار المصاب');
       return;
     }
 
     const db = getDB();
     const patient = db.patients.find((p: Patient) => p.id === form.patientId);
-    
+
     if (!patient) {
-      showError('المريض غير موجود');
+      showError('المصاب غير موجود');
       return;
     }
 
@@ -75,12 +75,12 @@ const AddRehab = () => {
       intensity: form.intensity,
       painLevel: form.painLevel,
       status: 'scheduled',
-      createdAt: new Date().toISOString(),
+      createdAt: getEgyptDateTime(),
     };
 
     db.sessions.push(newSession);
     saveDB(db);
-    
+
     showSuccess('تمت إضافة الجلسة بنجاح');
     navigate('/rehab');
   };
@@ -89,7 +89,7 @@ const AddRehab = () => {
     <Layout>
       <style>{CSS}</style>
       <div className="ar-root" style={{ minHeight: '100vh', background: 'var(--bg)', padding: '28px 32px' }}>
-        
+
         {/* Header */}
         <div className="fu" style={{ marginBottom: 32, display: 'flex', alignItems: 'center', gap: 12 }}>
           <div style={{
@@ -106,7 +106,7 @@ const AddRehab = () => {
               إضافة جلسة جديدة
             </h1>
             <p style={{ color: 'var(--text-muted)', fontSize: 13, margin: '4px 0 0' }}>
-              إضافة جلسة تأهيلية جديدة للمريض
+              إضافة جلسة تأهيلية جديدة للمصاب
             </p>
           </div>
         </div>
@@ -120,7 +120,7 @@ const AddRehab = () => {
             {/* Patient Selection */}
             <div style={{ marginBottom: 24 }}>
               <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 8, display: 'block' }}>
-                اختيار المريض *
+                اختيار المصاب *
               </label>
               <select
                 value={form.patientId}
@@ -131,7 +131,7 @@ const AddRehab = () => {
                   fontFamily: 'var(--font-b)', fontSize: 14, outline: 'none'
                 }}
               >
-                <option value="">اختر المريض...</option>
+                <option value="">اختر المصاب...</option>
                 {patients.map((p) => (
                   <option key={p.id} value={p.id}>{p.name}</option>
                 ))}

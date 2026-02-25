@@ -39,7 +39,7 @@ const InvoicePrint = ({ patient, invoice }: InvoicePrintProps) => {
       {/* Invoice Info */}
       <div className="grid grid-cols-2 gap-4 mb-6 bg-slate-50 p-3 rounded-lg text-sm">
         <div>
-          <p className="text-slate-500 text-[10px]">بيانات المريض</p>
+          <p className="text-slate-500 text-[10px]">بيانات المصاب</p>
           <p className="font-bold">{patient.name}</p>
           <p className="text-[10px] font-mono">ID: {patient.id}</p>
         </div>

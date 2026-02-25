@@ -1,8 +1,8 @@
 "use client";
 import React, { useState, useEffect } from 'react';
 import Layout from '@/components/Layout';
-import { getDB, saveDB, Invoice, Patient } from '@/lib/db';
-import { showSuccess } from '@/utils/toast';
+import { getDB, saveDB, Invoice, Patient, getEgyptDate, deleteInvoice, deleteSession } from '@/lib/db';
+import { showSuccess, showError } from '@/utils/toast';
 
 const CSS = `
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@400;500;700&display=swap');
@@ -25,6 +25,7 @@ const Ic = {
   Plus: () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ width: '100%', height: '100%' }}><line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" /></svg>,
   Download: () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{ width: '100%', height: '100%' }}><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" /></svg>,
   X: () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ width: '100%', height: '100%' }}><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>,
+  Trash: () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ width: '100%', height: '100%' }}><polyline points="3 6 5 6 21 6" /><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /><line x1="10" y1="11" x2="10" y2="17" /><line x1="14" y1="11" x2="14" y2="17" /></svg>,
   TrendUp: () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{ width: '100%', height: '100%' }}><polyline points="23 6 13.5 15.5 8.5 10.5 1 18" /><polyline points="17 6 23 6 23 12" /></svg>,
   Wallet: () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{ width: '100%', height: '100%' }}><path d="M20 12V22H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h16v4" /><path d="M20 12a2 2 0 0 0-2 2v0a2 2 0 0 0 2 2h4v-4h-4z" /><circle cx="18" cy="14" r="1" /></svg>,
   Credit: () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{ width: '100%', height: '100%' }}><rect x="1" y="4" width="22" height="16" rx="2" /><line x1="1" y1="10" x2="23" y2="10" /></svg>,
@@ -51,12 +52,32 @@ const Finance = () => {
 
   const loadData = () => {
     const db = getDB();
-    setPatients(db.patients.filter((p: Patient) => p.status === 'active'));
-    const all = db.invoices.map((i: Invoice) => {
+    const activePatients = db.patients; // Include all for historical financial data
+    setPatients(activePatients.filter(p => p.status === 'active'));
+
+    const mappedInvoices = db.invoices.map((i: Invoice) => {
       const patient = db.patients.find((p: Patient) => p.id === i.patientId);
-      return { ...i, patientName: patient?.name || 'مريض غير معروف' };
+      return { ...i, patientName: patient?.name || 'مصـاب غير معروف', isSession: false };
     });
-    setInvoices(all.reverse());
+
+    const mappedSessions = db.sessions.filter(s => s.price && s.price > 0).map(s => {
+      const patient = db.patients.find(p => p.id === s.patientId);
+      return {
+        id: s.id,
+        patientId: s.patientId,
+        patientName: patient?.name || 'مصاب غير معروف',
+        date: s.date,
+        type: 'session' as any,
+        amount: s.price || 0,
+        paid: s.isPaid || false,
+        description: s.exercise || 'جلسة علاجية',
+        paymentMethod: 'cash' as any,
+        isSession: true
+      };
+    });
+
+    const combined = [...mappedInvoices, ...mappedSessions].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+    setInvoices(combined as any);
   };
 
   useEffect(() => { loadData(); }, []);
@@ -92,14 +113,37 @@ const Finance = () => {
     (e.target as HTMLFormElement).reset();
   };
 
-  const handleTogglePaid = (invoice: Invoice) => {
+  const handleTogglePaid = (item: any) => {
     const db = getDB();
-    const idx = db.invoices.findIndex((i: Invoice) => i.id === invoice.id);
-    if (idx !== -1) {
-      db.invoices[idx].paid = !db.invoices[idx].paid;
-      saveDB(db);
+    if (item.isSession) {
+      const idx = db.sessions.findIndex((s: any) => s.id === item.id);
+      if (idx !== -1) {
+        db.sessions[idx].isPaid = !db.sessions[idx].isPaid;
+        saveDB(db);
+        loadData();
+        showSuccess(db.sessions[idx].isPaid ? 'تم تعليم الجلسة كمدفوعة' : 'تم تعليم الجلسة كغير مدفوعة');
+      }
+    } else {
+      const idx = db.invoices.findIndex((i: Invoice) => i.id === item.id);
+      if (idx !== -1) {
+        db.invoices[idx].paid = !db.invoices[idx].paid;
+        saveDB(db);
+        loadData();
+        showSuccess(db.invoices[idx].paid ? 'تم تعليم الفاتورة كمدفوعة' : 'تم تعليم الفاتورة كغير مدفوعة');
+      }
+    }
+  };
+
+  const handleDelete = (item: any) => {
+    if (window.confirm('هل أنت متأكد من حذف هذا السجل المالي؟')) {
+      if (item.isSession) {
+        deleteSession(item.id);
+        showSuccess('تم حذف الجلسة المالية');
+      } else {
+        deleteInvoice(item.id);
+        showSuccess('تم حذف الفاتورة');
+      }
       loadData();
-      showSuccess(db.invoices[idx].paid ? 'تم تعليم الفاتورة كمدفوعة' : 'تم تعليم الفاتورة كغير مدفوعة');
     }
   };
 
@@ -111,7 +155,7 @@ const Finance = () => {
     const blob = new Blob([headers + rows], { type: 'text/csv;charset=utf-8;' });
     const link = document.createElement('a');
     link.href = URL.createObjectURL(blob);
-    link.download = `invoices_${new Date().toISOString().split('T')[0]}.csv`;
+    link.download = `invoices_${getEgyptDate()}.csv`;
     link.click();
   };
 
@@ -139,20 +183,15 @@ const Finance = () => {
             <p style={{ fontSize: 12, color: 'var(--text-muted)', marginTop: 5, fontFamily: 'var(--font-b)' }}>{invoices.length} فاتورة مسجلة</p>
           </div>
           <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-            <button
-              onClick={handleExportCSV}
-              style={{ display: 'flex', alignItems: 'center', gap: 7, padding: '8px 16px', borderRadius: 'var(--r-sm)', background: 'transparent', border: '1px solid var(--border2)', color: 'var(--text-muted)', cursor: 'pointer', fontFamily: 'var(--font-b)', fontSize: 13, fontWeight: 700, transition: 'all .15s' }}
-            >
-              <span style={{ width: 15, height: 15 }}><Ic.Download /></span>
-              تصدير CSV
-            </button>
-            <button
-              onClick={() => setIsAddOpen(true)}
-              style={{ display: 'flex', alignItems: 'center', gap: 7, padding: '9px 18px', borderRadius: 'var(--r-sm)', background: 'linear-gradient(135deg,var(--gold),var(--gold-b))', color: '#1a0f00', border: 'none', cursor: 'pointer', fontFamily: 'var(--font-b)', fontSize: 13, fontWeight: 700, boxShadow: '0 4px 14px rgba(200,168,75,.28)' }}
-            >
-              <span style={{ width: 15, height: 15 }}><Ic.Plus /></span>
-              إضافة فاتورة
-            </button>
+            <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+              <button
+                onClick={handleExportCSV}
+                style={{ display: 'flex', alignItems: 'center', gap: 7, padding: '8px 24px', borderRadius: 'var(--r-sm)', background: 'var(--surface2)', border: '1px solid var(--border2)', color: 'var(--text-muted)', cursor: 'pointer', fontFamily: 'var(--font-b)', fontSize: 13, fontWeight: 700, transition: 'all .15s' }}
+              >
+                <span style={{ width: 15, height: 15 }}><Ic.Download /></span>
+                تصدير التقارير (CSV)
+              </button>
+            </div>
           </div>
         </div>
 
@@ -180,7 +219,7 @@ const Finance = () => {
         <div className="fu d3" style={{ display: 'flex', gap: 12, marginBottom: 18, flexWrap: 'wrap', alignItems: 'center' }}>
           <div style={{ position: 'relative', flex: '1 1 240px', maxWidth: 320 }}>
             <span style={{ position: 'absolute', right: 12, top: '50%', transform: 'translateY(-50%)', width: 15, height: 15, color: 'var(--text-muted)', pointerEvents: 'none' }}><Ic.Search /></span>
-            <input style={{ width: '100%', height: 40, paddingRight: 38, paddingLeft: 13, background: 'var(--surface)', border: '1px solid var(--border2)', borderRadius: 'var(--r-xs)', color: 'var(--text)', fontFamily: 'var(--font-b)', fontSize: 13, outline: 'none' }} placeholder="بحث بالمريض أو الوصف..." value={searchTerm} onChange={e => setSearchTerm(e.target.value)} />
+            <input style={{ width: '100%', height: 40, paddingRight: 38, paddingLeft: 13, background: 'var(--surface)', border: '1px solid var(--border2)', borderRadius: 'var(--r-xs)', color: 'var(--text)', fontFamily: 'var(--font-b)', fontSize: 13, outline: 'none' }} placeholder="بحث بالمصاب أو الوصف..." value={searchTerm} onChange={e => setSearchTerm(e.target.value)} />
           </div>
           <div style={{ display: 'flex', gap: 4, background: 'var(--surface)', padding: 3, borderRadius: 'var(--r-xs)', border: '1px solid var(--border)' }}>
             {filterBtns.map(b => (
@@ -202,7 +241,7 @@ const Finance = () => {
             <table style={{ width: '100%', borderCollapse: 'collapse' }}>
               <thead>
                 <tr style={{ background: 'var(--surface2)', borderBottom: '1px solid var(--border)' }}>
-                  {['المريض', 'التاريخ', 'النوع', 'الوصف', 'المبلغ', 'الحالة', 'طريقة الدفع'].map((h, i) => (
+                  {['المصاب', 'التاريخ', 'النوع', 'الوصف', 'المبلغ', 'الحالة', 'طريقة الدفع', 'حذف'].map((h, i) => (
                     <th key={i} style={{ padding: '12px 14px', textAlign: 'right', fontSize: 10, fontWeight: 700, color: 'var(--text-muted)', fontFamily: 'var(--font-b)', letterSpacing: '.06em', textTransform: 'uppercase', whiteSpace: 'nowrap' }}>{h}</th>
                   ))}
                 </tr>
@@ -240,6 +279,22 @@ const Finance = () => {
                         {inv.paymentMethod === 'cash' ? '💵 كاش' : inv.paymentMethod === 'transfer' ? '🏦 تحويل' : '—'}
                       </span>
                     </td>
+                    <td style={{ padding: '12px 14px' }}>
+                      <button
+                        onClick={() => handleDelete(inv)}
+                        style={{
+                          display: 'flex', alignItems: 'center', justifyContent: 'center',
+                          width: 28, height: 28, borderRadius: 'var(--r-xs)',
+                          background: 'rgba(248,113,113,.1)', border: '1px solid rgba(248,113,113,.22)',
+                          color: 'var(--danger)', cursor: 'pointer', transition: 'all .15s',
+                        }}
+                        onMouseEnter={e => { (e.currentTarget as HTMLElement).style.background = 'var(--danger)'; (e.currentTarget as HTMLElement).style.color = '#fff'; }}
+                        onMouseLeave={e => { (e.currentTarget as HTMLElement).style.background = 'rgba(248,113,113,.1)'; (e.currentTarget as HTMLElement).style.color = 'var(--danger)'; }}
+                        title="حذف السجل"
+                      >
+                        <span style={{ width: 14, height: 14 }}><Ic.Trash /></span>
+                      </button>
+                    </td>
                   </tr>
                 ))}
               </tbody>
@@ -247,65 +302,7 @@ const Finance = () => {
           )}
         </div>
 
-        {/* ── Add Invoice Modal ── */}
-        {isAddOpen && (
-          <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,.7)', backdropFilter: 'blur(7px)', zIndex: 50, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20 }}
-            onClick={e => { if (e.target === e.currentTarget) setIsAddOpen(false); }}>
-            <div className="fi" style={{ background: 'var(--surface)', border: '1px solid var(--border2)', borderRadius: 'var(--r)', padding: 28, width: '100%', maxWidth: 480, maxHeight: '90vh', overflowY: 'auto', boxShadow: '0 24px 60px rgba(0,0,0,.7)' }}>
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 22 }}>
-                <h2 style={{ fontFamily: 'var(--font-d)', fontWeight: 700, fontSize: 17, color: 'var(--text)' }}>إضافة فاتورة جديدة</h2>
-                <button onClick={() => setIsAddOpen(false)} style={{ width: 30, height: 30, borderRadius: 7, background: 'var(--surface2)', border: '1px solid var(--border)', color: 'var(--text-muted)', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                  <span style={{ width: 14, height: 14 }}><Ic.X /></span>
-                </button>
-              </div>
-              <form onSubmit={handleAddInvoice} style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-                <div style={fld}><label style={lbl}>المريض</label>
-                  <select style={sel} name="patientId" required>
-                    <option value="">اختر المريض</option>
-                    {patients.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}
-                  </select>
-                </div>
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
-                  <div style={fld}><label style={lbl}>نوع الفاتورة</label>
-                    <select style={sel} name="type" required>
-                      <option value="consultation">استشارة</option>
-                      <option value="session">جلسة</option>
-                      <option value="package">باقة</option>
-                      <option value="assessment">تقييم</option>
-                    </select>
-                  </div>
-                  <div style={fld}><label style={lbl}>المبلغ (ج.م)</label>
-                    <input style={inp} type="number" name="amount" placeholder="0" required />
-                  </div>
-                </div>
-                <div style={fld}><label style={lbl}>الوصف</label>
-                  <input style={inp} name="description" placeholder="وصف الفاتورة" required />
-                </div>
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
-                  <div style={fld}><label style={lbl}>طريقة الدفع</label>
-                    <select style={sel} name="paymentMethod" required>
-                      <option value="cash">كاش</option>
-                      <option value="transfer">تحويل</option>
-                    </select>
-                  </div>
-                  <div style={fld}><label style={lbl}>الحالة</label>
-                    <select style={sel} name="paid" required>
-                      <option value="false">غير مدفوعة</option>
-                      <option value="true">مدفوعة</option>
-                    </select>
-                  </div>
-                </div>
-                <div style={fld}><label style={lbl}>عدد الجلسات (للباقات فقط)</label>
-                  <input style={inp} type="number" name="sessionsCount" placeholder="اتركه فارغاً إن لم يكن باقة" />
-                </div>
-                <div style={{ display: 'flex', gap: 10, marginTop: 4 }}>
-                  <button type="button" onClick={() => setIsAddOpen(false)} style={{ flex: 1, padding: '10px', borderRadius: 'var(--r-xs)', background: 'transparent', border: '1px solid var(--border2)', color: 'var(--text-muted)', cursor: 'pointer', fontFamily: 'var(--font-b)', fontSize: 13, fontWeight: 700 }}>إلغاء</button>
-                  <button type="submit" style={{ flex: 2, padding: '10px', borderRadius: 'var(--r-xs)', background: 'linear-gradient(135deg,var(--gold),var(--gold-b))', color: '#1a0f00', border: 'none', cursor: 'pointer', fontFamily: 'var(--font-b)', fontSize: 14, fontWeight: 700 }}>إضافة الفاتورة</button>
-                </div>
-              </form>
-            </div>
-          </div>
-        )}
+        {/* Modal removed as per request */}
       </div>
     </Layout>
   );

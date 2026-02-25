@@ -2,16 +2,18 @@
 
 import React, { useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { 
-  Users, Activity, CreditCard, Archive, 
+import {
+  Users, Activity, CreditCard, Archive,
   LayoutDashboard, DatabaseBackup, FileUp, Shield, LogOut,
-  Search, Plus, Calendar, Bell, Settings
+  Search, Calendar, Bell, Settings, FileDown, Download, Check
 } from 'lucide-react';
+import { exportElementToPDF } from '@/utils/pdf-export';
 import { useNavigate } from 'react-router-dom';
 import { cn } from '@/lib/utils';
-import { saveDB, getDB } from '@/lib/db';
+import { saveDB, getDB, getEgyptDate } from '@/lib/db';
 import { showSuccess, showError } from '@/utils/toast';
 import { isSuperAdmin, clearAdminSession, getCurrentAdmin } from '@/lib/admin-auth';
+import { usePWAInstall } from '@/hooks/usePWAInstall';
 
 const Layout = ({ children }: { children: React.ReactNode }) => {
   const location = useLocation();
@@ -19,6 +21,7 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [searchQuery, setSearchQuery] = useState('');
   const currentAdmin = getCurrentAdmin();
+  const { installPromptVisible, isInstalled, handleInstall, handleDismiss } = usePWAInstall();
 
   const handleLogout = () => {
     clearAdminSession();
@@ -36,18 +39,23 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
 
   const menuItems = [
     { icon: LayoutDashboard, label: 'لوحة التحكم', path: '/' },
-    { icon: Users, label: 'المرضى', path: '/patients', subItems: [
-      { label: 'إضافة مريض جديد', path: '/patients/add' },
-      { label: 'قائمة المرضى', path: '/patients' },
-    ]},
-    { icon: Activity, label: 'الجلسات', path: '/rehab', subItems: [
-      { label: 'إضافة جلسة جديدة', path: '/rehab/add' },
-      { label: 'جدول الجلسات', path: '/rehab' },
-    ]},
-    { icon: CreditCard, label: 'النظام المالي', path: '/finance', subItems: [
-      { label: 'إضافة فاتورة', path: '/finance/add' },
-      { label: 'التقارير', path: '/finance' },
-    ]},
+    {
+      icon: Users, label: 'المصابون', path: '/patients', subItems: [
+        { label: 'إضافة مصاب جديد', path: '/patients/add' },
+        { label: 'قائمة المصابين', path: '/patients' },
+      ]
+    },
+    {
+      icon: Activity, label: 'الجلسات', path: '/rehab', subItems: [
+        { label: 'سجل الجلسات اليومي', path: '/rehab/daily' },
+        { label: 'جدول الجلسات', path: '/rehab' },
+      ]
+    },
+    {
+      icon: CreditCard, label: 'النظام المالي', path: '/finance', subItems: [
+        { label: 'التقارير المـالية', path: '/finance' },
+      ]
+    },
     { icon: Archive, label: 'الأرشيف', path: '/archive' },
     { icon: Settings, label: 'الإعدادات', path: '/settings' },
   ];
@@ -64,7 +72,7 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `rehab-backup-${new Date().toISOString().split('T')[0]}.json`;
+    a.download = `rehab-backup-${getEgyptDate()}.json`;
     a.click();
     showSuccess('تم تصدير النسخة الاحتياطية بنجاح');
   };
@@ -76,7 +84,7 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
       reader.onload = (e) => {
         try {
           const content = e.target?.result as string;
-          JSON.parse(content); // التحقق من صحة JSON
+          JSON.parse(content);
           localStorage.setItem('rehab_pro_db', content);
           showSuccess('تم استيراد البيانات بنجاح! سيتم تحديث الصفحة.');
           setTimeout(() => window.location.reload(), 1500);
@@ -93,9 +101,9 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
       <aside className="w-64 bg-white border-l border-slate-200 flex flex-col shadow-sm">
         <div className="p-6 border-b border-slate-100" style={{ textAlign: 'center' }}>
           <div style={{ marginBottom: 8 }}>
-            <img 
-              src="/logo2.png" 
-              alt="Logo" 
+            <img
+              src="/logo2.png"
+              alt="Logo"
               style={{ width: "180px", height: "180px" }}
               onError={(e) => {
                 (e.target as HTMLImageElement).style.display = 'none';
@@ -103,7 +111,8 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
             />
           </div>
           <h1 className="text-xl font-bold text-blue-600">
-            RehabPro
+            DR.Mohammed Elhamady
+            Rehab & performance specialist
           </h1>
         </div>
 
@@ -130,8 +139,8 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
                         to={subItem.path}
                         className={cn(
                           "flex items-center gap-2 px-3 py-2 text-sm rounded-lg transition-all",
-                          location.pathname + location.search === subItem.path 
-                            ? "text-blue-600 font-medium bg-blue-50" 
+                          location.pathname + location.search === subItem.path
+                            ? "text-blue-600 font-medium bg-blue-50"
                             : "text-slate-500 hover:text-blue-600 hover:bg-slate-50"
                         )}
                       >
@@ -159,9 +168,21 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
             استيراد بيانات
           </button>
           <input type="file" ref={fileInputRef} onChange={handleImport} className="hidden" accept=".json" />
-          
-          <button 
-            onClick={handleLogout} 
+
+          {/* PWA Install Button - Sidebar */}
+          {!isInstalled && (
+            <button
+              onClick={handleInstall}
+              className="flex items-center justify-center gap-2 px-4 py-3 w-full text-sm text-white bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 rounded-lg transition-all font-medium shadow-md"
+              title="تثبيت التطبيق"
+            >
+              <Download className="w-4 h-4" />
+              تثبيت التطبيق
+            </button>
+          )}
+
+          <button
+            onClick={handleLogout}
             className="flex items-center gap-3 px-4 py-2 w-full text-sm text-red-600 hover:bg-red-50 rounded-lg transition-all mt-2"
           >
             <LogOut className="w-4 h-4" />
@@ -175,13 +196,12 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
           <h2 className="text-lg font-semibold text-slate-800">
             {menuItems.find(i => i.path === location.pathname)?.label || 'التفاصيل'}
           </h2>
-          
+
           <div className="flex items-center gap-4">
-            {/* Search Bar */}
             <form onSubmit={handleSearch} className="relative">
               <input
                 type="text"
-                placeholder="بحث عن مريض..."
+                placeholder="بحث عن مصاب..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="w-64 px-4 py-2 pl-10 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
@@ -189,18 +209,17 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
               <Search className="w-4 h-4 absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400" />
             </form>
 
-            {/* Quick Actions */}
             <div className="flex items-center gap-2">
-              <Link
-                to="/patients?action=add"
-                className="flex items-center gap-2 px-3 py-2 bg-blue-600 text-white text-sm rounded-lg hover:bg-blue-700 transition-colors"
+              <button
+                onClick={() => exportElementToPDF('main-content', `report-${getEgyptDate()}`)}
+                className="flex items-center gap-2 px-3 py-2 bg-slate-100 text-slate-700 text-sm rounded-lg hover:bg-slate-200 transition-colors"
+                title="تحميل التقرير (PDF)"
               >
-                <Plus className="w-4 h-4" />
-                مريض جديد
-              </Link>
+                <FileDown className="w-4 h-4" />
+                PDF
+              </button>
             </div>
 
-            {/* User Info */}
             <div className="flex items-center gap-2 text-sm text-slate-600">
               <div className="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center">
                 <span className="text-blue-600 font-medium">
@@ -211,9 +230,9 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
             </div>
           </div>
         </header>
-        <div className="p-8">{children}</div>
+        <div id="main-content" className="p-8">{children}</div>
       </main>
-    </div>
+    </div >
   );
 };
 

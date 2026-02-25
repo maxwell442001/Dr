@@ -2,11 +2,11 @@
 
 import React from 'react';
 import { REHAB_PHASES, Patient, updatePatient } from '@/lib/db';
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { CheckCircle2, Circle, ChevronLeft, ChevronRight, Flag } from 'lucide-react';
+import { CheckCircle2, Circle, ChevronLeft, ChevronRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { showSuccess } from '@/utils/toast';
+import { GlowCard, GlassBadge } from './GlowCard';
 
 interface PhaseTrackerProps {
   patient: Patient;
@@ -57,13 +57,9 @@ const PhaseTracker = ({ patient, onUpdate }: PhaseTrackerProps) => {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-12">
-        <Card className="border-none shadow-sm bg-blue-50/50">
-          <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-bold flex items-center gap-2 text-blue-800">
-              <Flag className="w-4 h-4" /> أهداف المرحلة الحالية
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
+        <GlowCard className="lg:col-span-1">
+          <div className="space-y-4">
+            <GlassBadge>أهداف المرحلة الحالية</GlassBadge>
             <ul className="space-y-2">
               {currentPhase.goals.map((goal, i) => (
                 <li key={i} className="flex items-center gap-2 text-sm text-slate-700">
@@ -72,16 +68,12 @@ const PhaseTracker = ({ patient, onUpdate }: PhaseTrackerProps) => {
                 </li>
               ))}
             </ul>
-          </CardContent>
-        </Card>
+          </div>
+        </GlowCard>
 
-        <Card className="border-none shadow-sm bg-emerald-50/50">
-          <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-bold flex items-center gap-2 text-emerald-800">
-              <CheckCircle2 className="w-4 h-4" /> معايير الانتقال للمرحلة التالية
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
+        <GlowCard variant="hue">
+          <div className="space-y-4">
+            <GlassBadge>معايير الانتقال</GlassBadge>
             <ul className="space-y-2">
               {currentPhase.criteria.map((criterion, i) => (
                 <li key={i} className="flex items-center gap-2 text-sm text-slate-700">
@@ -90,8 +82,8 @@ const PhaseTracker = ({ patient, onUpdate }: PhaseTrackerProps) => {
                 </li>
               ))}
             </ul>
-          </CardContent>
-        </Card>
+          </div>
+        </GlowCard>
       </div>
 
       <div className="flex justify-between items-center pt-4">

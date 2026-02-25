@@ -1,12 +1,13 @@
 "use client";
 import React, { useState, useEffect } from 'react';
 import Layout from '@/components/Layout';
-import { getDB, addPatient, Patient } from '@/lib/db';
+import { getDB, addPatient, Patient, togglePatientSelection, deletePatient, archivePatient } from '@/lib/db';
 import { useNavigate } from 'react-router-dom';
+import { showSuccess, showError } from '@/utils/toast';
 
 const CSS = `
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@400;500;700&display=swap');
-:root{--bg:#080C16;--surface:#0F1624;--surface2:#161F32;--surface3:#1C2640;--border:rgba(255,255,255,0.055);--border2:rgba(255,255,255,0.10);--gold:#C8A84B;--gold-b:#E2C46A;--gold-dim:rgba(200,168,75,0.13);--blue:#4F8EF7;--teal:#2DD4BF;--danger:#F87171;--success:#34D399;--text:#EEF2FF;--text-muted:#6B7A99;--font-d:'Cairo',sans-serif;--font-b:'Tajawal',sans-serif;--r:16px;--r-sm:10px;--r-xs:7px;}
+:root{--bg:#080C16;--surface:#0F1624;--surface2:#161F32;--surface3:#1C2640;--border:rgba(255,255,255,0.055);--border2:rgba(255,255,255,0.10);--gold:#C8A84B;--gold-b:#E2C46A;--gold-dim:rgba(200,168,75,0.13);--blue:#4F8EF7;--teal:#2DD4BF;--danger:#F87171;--success:#34D399;--info:#60A5FA;--warning:#FBBF24;--text:#EEF2FF;--text-muted:#6B7A99;--font-d:'Cairo',sans-serif;--font-b:'Tajawal',sans-serif;--r:16px;--r-sm:10px;--r-xs:7px;}
 *,*::before,*::after{box-sizing:border-box;}
 .p-root{font-family:var(--font-b);color:var(--text);direction:rtl;}
 @keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
@@ -24,6 +25,8 @@ const Ic = {
   Search: () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ width: '100%', height: '100%' }}><circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" /></svg>,
   UserPlus: () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{ width: '100%', height: '100%' }}><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="8.5" cy="7" r="4" /><line x1="20" y1="8" x2="20" y2="14" /><line x1="23" y1="11" x2="17" y2="11" /></svg>,
   Eye: () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{ width: '100%', height: '100%' }}><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" /><circle cx="12" cy="12" r="3" /></svg>,
+  Trash: () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{ width: '100%', height: '100%' }}><polyline points="3 6 5 6 21 6" /><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /><line x1="10" y1="11" x2="10" y2="17" /><line x1="14" y1="11" x2="14" y2="17" /></svg>,
+  Archive: () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{ width: '100%', height: '100%' }}><polyline points="21 8 21 21 3 21 3 8" /><rect x="1" y="3" width="22" height="5" /><line x1="10" y1="12" x2="14" y2="12" /></svg>,
   X: () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ width: '100%', height: '100%' }}><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>,
   User: () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{ width: '100%', height: '100%' }}><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></svg>,
   Activity: () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{ width: '100%', height: '100%' }}><polyline points="22 12 18 12 15 21 9 3 6 12 2 12" /></svg>,
@@ -40,6 +43,7 @@ const Patients = () => {
   const [patients, setPatients] = useState<Patient[]>([]);
   const [searchTerm, setSearchTerm] = useState('');
   const [isAddOpen, setIsAddOpen] = useState(false);
+  const [sessionDate, setSessionDate] = useState<string>('2026-01-01');
   const navigate = useNavigate();
 
   // ── Original logic ──────────────────────────────────────────────────────────
@@ -62,6 +66,40 @@ const Patients = () => {
     });
     setPatients(getDB().patients.filter((p: Patient) => p.status === 'active'));
     setIsAddOpen(false);
+    showSuccess('تم إضافة المصاب بنجاح');
+  };
+
+  const handleToggleSelection = (patientId: string) => {
+    const patient = getDB().patients.find((p: Patient) => p.id === patientId);
+    const isCurrentlySelected = patient?.isSelected;
+    
+    const result = togglePatientSelection(patientId, sessionDate);
+    
+    if (result && !isCurrentlySelected) {
+      // Patient was just checked - auto-archived and new one created
+      setPatients(getDB().patients.filter((p: Patient) => p.status === 'active'));
+      showSuccess('تم تسجيل الحضور وأرشفة المصاب وإنشاء مصاب جديد');
+    } else if (!result) {
+      // Patient was unchecked - just removed attendance
+      setPatients(getDB().patients.filter((p: Patient) => p.status === 'active'));
+      showSuccess('تم إلغاء الحضور');
+    }
+  };
+
+  const handleDeletePatient = (patientId: string, patientName: string) => {
+    if (window.confirm(`هل أنت متأكد من حذف المصاب "${patientName}" وجميع بيانته؟ هذا الإجراء لا يمكن التراجع عنه.`)) {
+      deletePatient(patientId);
+      setPatients(getDB().patients.filter((p: Patient) => p.status === 'active'));
+      showSuccess(`تم حذف ${patientName} بنجاح`);
+    }
+  };
+
+  const handleArchivePatient = (patientId: string, patientName: string) => {
+    if (window.confirm(`هل أنت متأكد من أرشفة المصاب "${patientName}"؟ سيتم نقله إلى الأرشيف.`)) {
+      archivePatient(patientId);
+      setPatients(getDB().patients.filter((p: Patient) => p.status === 'active'));
+      showSuccess(`تم أرشفة ${patientName} بنجاح`);
+    }
   };
 
   const filteredPatients = patients.filter(p =>
@@ -97,9 +135,9 @@ const Patients = () => {
         {/* ── Header row ── */}
         <div className="fu d1" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 28, flexWrap: 'wrap', gap: 12 }}>
           <div>
-            <h1 style={{ fontFamily: 'var(--font-d)', fontWeight: 900, fontSize: 22, color: 'var(--text)', lineHeight: 1 }}>قائمة المرضى</h1>
+            <h1 style={{ fontFamily: 'var(--font-d)', fontWeight: 900, fontSize: 22, color: 'var(--text)', lineHeight: 1 }}>قائمة المصابين</h1>
             <p style={{ fontSize: 12, color: 'var(--text-muted)', marginTop: 5, fontFamily: 'var(--font-b)' }}>
-              {filteredPatients.length} مريض نشط مسجل
+              {filteredPatients.length} مصاب نشط مسجل
             </p>
           </div>
           <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
@@ -113,6 +151,16 @@ const Patients = () => {
                 placeholder="بحث بالاسم، الهاتف، أو الإصابة..."
                 value={searchTerm}
                 onChange={e => setSearchTerm(e.target.value)}
+              />
+            </div>
+            {/* Session Date Picker */}
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+              <label style={{ fontSize: 10, fontWeight: 700, color: 'var(--text-muted)', fontFamily: 'var(--font-b)' }}>تاريخ الجلسة</label>
+              <input
+                type="date"
+                value={sessionDate}
+                onChange={(e) => setSessionDate(e.target.value)}
+                style={{ ...s.inp, width: 160 }}
               />
             </div>
             {/* Add button */}
@@ -129,7 +177,7 @@ const Patients = () => {
               }}
             >
               <span style={{ width: 16, height: 16 }}><Ic.UserPlus /></span>
-              مريض جديد
+              مصاب جديد
             </button>
           </div>
         </div>
@@ -137,7 +185,7 @@ const Patients = () => {
         {/* ── Stats bar ── */}
         <div className="fu d2" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(140px,1fr))', gap: 14, marginBottom: 24 }}>
           {[
-            { label: 'المرضى النشطين', val: patients.length, color: 'var(--blue)' },
+            { label: 'المصابين النشطين', val: patients.length, color: 'var(--blue)' },
             { label: 'نتائج البحث', val: filteredPatients.length, color: 'var(--gold)' },
             { label: 'بدون إصابة محددة', val: patients.filter(p => !p.injuryType).length, color: 'var(--text-muted)' },
           ].map((st, i) => (
@@ -153,13 +201,14 @@ const Patients = () => {
           {filteredPatients.length === 0 ? (
             <div style={{ textAlign: 'center', padding: '60px 20px', color: 'var(--text-muted)' }}>
               <span style={{ display: 'block', width: 44, height: 44, margin: '0 auto 14px', opacity: .2 }}><Ic.User /></span>
-              <p style={{ fontSize: 14, fontFamily: 'var(--font-b)' }}>لا يوجد مرضى مطابقون للبحث</p>
+              <p style={{ fontSize: 14, fontFamily: 'var(--font-b)' }}>لا يوجد مصابون مطابقون للبحث</p>
             </div>
           ) : (
             <table style={{ width: '100%', borderCollapse: 'collapse' }}>
               <thead>
                 <tr style={{ background: 'var(--surface2)', borderBottom: '1px solid var(--border)' }}>
-                  {['المريض', 'الإصابة', 'الرياضة / المركز', 'الهاتف', 'إجراء'].map((h, i) => (
+                  <th style={{ padding: '12px 16px', textAlign: 'center', fontSize: 10, fontWeight: 700, color: 'var(--text-muted)', fontFamily: 'var(--font-b)', letterSpacing: '.06em', textTransform: 'uppercase', whiteSpace: 'nowrap', width: '40px' }}>✓</th>
+                  {['المصاب', 'الإصابة', 'الرياضة / المركز', 'الهاتف', 'إجراء'].map((h, i) => (
                     <th key={i} style={{ padding: '12px 16px', textAlign: 'right', fontSize: 10, fontWeight: 700, color: 'var(--text-muted)', fontFamily: 'var(--font-b)', letterSpacing: '.06em', textTransform: 'uppercase', whiteSpace: 'nowrap' }}>{h}</th>
                   ))}
                 </tr>
@@ -168,7 +217,22 @@ const Patients = () => {
                 {filteredPatients.map((p, idx) => {
                   const inj = injuryColor(p.injuryType || '');
                   return (
-                    <tr key={p.id} className="rh" style={{ background: 'var(--surface)', borderBottom: '1px solid var(--border)' }}>
+                    <tr key={p.id} className="rh" style={{ background: p.isSelected ? 'rgba(79,142,247,.05)' : 'var(--surface)', borderBottom: '1px solid var(--border)', borderLeft: p.isSelected ? '3px solid var(--blue)' : 'none' }}>
+                      {/* Checkbox */}
+                      <td style={{ padding: '13px 16px', textAlign: 'center' }}>
+                        <input
+                          type="checkbox"
+                          checked={p.isSelected || false}
+                          onChange={() => handleToggleSelection(p.id)}
+                          style={{
+                            width: 18,
+                            height: 18,
+                            cursor: 'pointer',
+                            accentColor: 'var(--blue)',
+                          }}
+                          title="اختر/ألغِ اختيار هذا المصاب"
+                        />
+                      </td>
                       {/* Patient */}
                       <td style={{ padding: '13px 16px' }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
@@ -201,22 +265,57 @@ const Patients = () => {
                       </td>
                       {/* Action */}
                       <td style={{ padding: '13px 16px' }}>
-                        <button
-                          onClick={() => navigate(`/patient/${p.id}`)}
-                          style={{
-                            display: 'flex', alignItems: 'center', gap: 6,
-                            padding: '6px 14px', borderRadius: 'var(--r-xs)',
-                            background: 'var(--gold-dim)', border: '1px solid rgba(200,168,75,.22)',
-                            color: 'var(--gold)', cursor: 'pointer',
-                            fontFamily: 'var(--font-b)', fontSize: 12, fontWeight: 700,
-                            transition: 'all .15s', whiteSpace: 'nowrap',
-                          }}
-                          onMouseEnter={e => { (e.currentTarget as HTMLElement).style.background = 'var(--gold)'; (e.currentTarget as HTMLElement).style.color = '#1a0f00'; }}
-                          onMouseLeave={e => { (e.currentTarget as HTMLElement).style.background = 'var(--gold-dim)'; (e.currentTarget as HTMLElement).style.color = 'var(--gold)'; }}
-                        >
-                          <span style={{ width: 13, height: 13 }}><Ic.Eye /></span>
-                          عرض الملف
-                        </button>
+                        <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+                          <button
+                            onClick={() => navigate(`/patient/${p.id}`)}
+                            style={{
+                              display: 'flex', alignItems: 'center', gap: 6,
+                              padding: '6px 14px', borderRadius: 'var(--r-xs)',
+                              background: 'var(--gold-dim)', border: '1px solid rgba(200,168,75,.22)',
+                              color: 'var(--gold)', cursor: 'pointer',
+                              fontFamily: 'var(--font-b)', fontSize: 12, fontWeight: 700,
+                              transition: 'all .15s', whiteSpace: 'nowrap',
+                            }}
+                            onMouseEnter={e => { (e.currentTarget as HTMLElement).style.background = 'var(--gold)'; (e.currentTarget as HTMLElement).style.color = '#1a0f00'; }}
+                            onMouseLeave={e => { (e.currentTarget as HTMLElement).style.background = 'var(--gold-dim)'; (e.currentTarget as HTMLElement).style.color = 'var(--gold)'; }}
+                            title="عرض ملف المصاب"
+                          >
+                            <span style={{ width: 13, height: 13 }}><Ic.Eye /></span>
+                            عرض
+                          </button>
+                          <button
+                            onClick={() => handleArchivePatient(p.id, p.name)}
+                            style={{
+                              display: 'flex', alignItems: 'center', gap: 6,
+                              padding: '6px 12px', borderRadius: 'var(--r-xs)',
+                              background: 'rgba(139,92,246,.1)', border: '1px solid rgba(139,92,246,.22)',
+                              color: '#A78BFA', cursor: 'pointer',
+                              fontFamily: 'var(--font-b)', fontSize: 12, fontWeight: 700,
+                              transition: 'all .15s', whiteSpace: 'nowrap',
+                            }}
+                            onMouseEnter={e => { (e.currentTarget as HTMLElement).style.background = '#8B5CF6'; (e.currentTarget as HTMLElement).style.color = '#fff'; }}
+                            onMouseLeave={e => { (e.currentTarget as HTMLElement).style.background = 'rgba(139,92,246,.1)'; (e.currentTarget as HTMLElement).style.color = '#A78BFA'; }}
+                            title="أرشفة المصاب"
+                          >
+                            <span style={{ width: 13, height: 13 }}><Ic.Archive /></span>
+                          </button>
+                          <button
+                            onClick={() => handleDeletePatient(p.id, p.name)}
+                            style={{
+                              display: 'flex', alignItems: 'center', gap: 6,
+                              padding: '6px 12px', borderRadius: 'var(--r-xs)',
+                              background: 'rgba(248,113,113,.1)', border: '1px solid rgba(248,113,113,.22)',
+                              color: 'var(--danger)', cursor: 'pointer',
+                              fontFamily: 'var(--font-b)', fontSize: 12, fontWeight: 700,
+                              transition: 'all .15s', whiteSpace: 'nowrap',
+                            }}
+                            onMouseEnter={e => { (e.currentTarget as HTMLElement).style.background = 'var(--danger)'; (e.currentTarget as HTMLElement).style.color = '#fff'; }}
+                            onMouseLeave={e => { (e.currentTarget as HTMLElement).style.background = 'rgba(248,113,113,.1)'; (e.currentTarget as HTMLElement).style.color = 'var(--danger)'; }}
+                            title="حذف المصاب"
+                          >
+                            <span style={{ width: 13, height: 13 }}><Ic.Trash /></span>
+                          </button>
+                        </div>
                       </td>
                     </tr>
                   );
@@ -234,7 +333,7 @@ const Patients = () => {
           >
             <div className="fi" style={{ background: 'var(--surface)', border: '1px solid var(--border2)', borderRadius: 'var(--r)', padding: 28, width: '100%', maxWidth: 500, maxHeight: '90vh', overflowY: 'auto', boxShadow: '0 24px 60px rgba(0,0,0,.6)' }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 24 }}>
-                <h2 style={{ fontFamily: 'var(--font-d)', fontWeight: 700, fontSize: 17, color: 'var(--text)' }}>إضافة مريض جديد</h2>
+                <h2 style={{ fontFamily: 'var(--font-d)', fontWeight: 700, fontSize: 17, color: 'var(--text)' }}>إضافة مصاب جديد</h2>
                 <button onClick={() => setIsAddOpen(false)} style={{ width: 30, height: 30, borderRadius: 7, background: 'var(--surface2)', border: '1px solid var(--border)', color: 'var(--text-muted)', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                   <span style={{ width: 14, height: 14 }}><Ic.X /></span>
                 </button>
@@ -284,7 +383,7 @@ const Patients = () => {
                     إلغاء
                   </button>
                   <button type="submit" style={{ flex: 2, padding: '10px', borderRadius: 'var(--r-xs)', background: 'linear-gradient(135deg,var(--gold),var(--gold-b))', color: '#1a0f00', border: 'none', cursor: 'pointer', fontFamily: 'var(--font-b)', fontSize: 14, fontWeight: 700 }}>
-                    حفظ المريض
+                    حفظ المصاب
                   </button>
                 </div>
               </form>

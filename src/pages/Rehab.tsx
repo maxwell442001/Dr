@@ -1,7 +1,7 @@
 "use client";
 import React, { useState, useEffect } from 'react';
 import Layout from '@/components/Layout';
-import { getDB, saveDB, RehabSession, Patient } from '@/lib/db';
+import { getDB, saveDB, RehabSession, Patient, getEgyptDate, deleteSession } from '@/lib/db';
 import { Link, useNavigate } from 'react-router-dom';
 import { showSuccess, showError } from '@/utils/toast';
 
@@ -24,6 +24,7 @@ const CSS = `
 const Ic = {
   Search: () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ width: '100%', height: '100%' }}><circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" /></svg>,
   Plus: () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ width: '100%', height: '100%' }}><line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" /></svg>,
+  Trash: () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ width: '100%', height: '100%' }}><polyline points="3 6 5 6 21 6" /><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /><line x1="10" y1="11" x2="10" y2="17" /><line x1="14" y1="11" x2="14" y2="17" /></svg>,
   X: () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ width: '100%', height: '100%' }}><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>,
   User: () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{ width: '100%', height: '100%' }}><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></svg>,
   Activity: () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{ width: '100%', height: '100%' }}><polyline points="22 12 18 12 15 21 9 3 6 12 2 12" /></svg>,
@@ -39,7 +40,6 @@ const Rehab = () => {
   const [sessions, setSessions] = useState<(RehabSession & { patientName: string })[]>([]);
   const [patients, setPatients] = useState<Patient[]>([]);
   const [isAddOpen, setIsAddOpen] = useState(false);
-  const [painLevel, setPainLevel] = useState(0);
   const [searchTerm, setSearchTerm] = useState('');
   const [isDragging, setIsDragging] = useState(false);
 
@@ -50,7 +50,7 @@ const Rehab = () => {
     setPatients(activePatients);
     const allSessions = db.sessions.map((s: RehabSession) => {
       const patient = db.patients.find((p: Patient) => p.id === s.patientId);
-      return { ...s, patientName: patient?.name || 'مريض غير معروف' };
+      return { ...s, patientName: patient?.name || 'مصـاب غير معروف' };
     });
     setSessions(allSessions.reverse());
   };
@@ -65,19 +65,15 @@ const Rehab = () => {
     const patient = patients.find(p => p.id === patientId);
 
     if (usePackage && (!patient || patient.packageBalance <= 0)) {
-      showError('رصيد الباقة غير كافٍ لهذا المريض.');
+      showError('رصيد الباقة غير كافٍ لهذا المصاب.');
       return;
     }
 
     const newSession: RehabSession = {
       id: Math.random().toString(36).substr(2, 9),
       patientId,
-      date: new Date().toISOString(),
+      date: getEgyptDate(),
       exercise: fd.get('exercise') as string,
-      reps: Number(fd.get('reps')),
-      sets: Number(fd.get('sets')),
-      intensity: Number(fd.get('intensity')),
-      painLevel: painLevel,
       isPackageSession: usePackage,
     };
 
@@ -92,16 +88,20 @@ const Rehab = () => {
     loadData();
     setIsAddOpen(false);
     showSuccess('تم تسجيل الجلسة بنجاح');
-    setPainLevel(0);
+  };
+
+  const handleDeleteSession = (sessionId: string, patientName: string) => {
+    if (window.confirm(`هل أنت متأكد من حذف جلسة ${patientName}؟`)) {
+      deleteSession(sessionId);
+      loadData();
+      showSuccess('تم حذف الجلسة بنجاح');
+    }
   };
 
   const filteredSessions = sessions.filter(s =>
     s.patientName.includes(searchTerm) || s.exercise.includes(searchTerm)
   );
   // ───────────────────────────────────────────────────────────────────────────
-
-  const painColor = (lvl: number) => lvl >= 7 ? 'var(--danger)' : lvl >= 4 ? 'var(--warning)' : 'var(--success)';
-  const intBg = (i: number) => i >= 8 ? 'rgba(248,113,113,.12)' : i >= 5 ? 'rgba(251,191,36,.12)' : 'rgba(52,211,153,.12)';
 
   return (
     <Layout>
@@ -117,7 +117,7 @@ const Rehab = () => {
           <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
             <div style={{ position: 'relative', width: 260 }}>
               <span style={{ position: 'absolute', right: 12, top: '50%', transform: 'translateY(-50%)', width: 15, height: 15, color: 'var(--text-muted)', pointerEvents: 'none' }}><Ic.Search /></span>
-              <input style={{ ...inp, background: 'var(--surface)', paddingRight: 38 }} placeholder="بحث في الجلسات أو المرضى..." value={searchTerm} onChange={e => setSearchTerm(e.target.value)} />
+              <input style={{ ...inp, background: 'var(--surface)', paddingRight: 38 }} placeholder="بحث في الجلسات أو المصابين..." value={searchTerm} onChange={e => setSearchTerm(e.target.value)} />
             </div>
             <button
               onClick={() => setIsAddOpen(true)}
@@ -134,8 +134,6 @@ const Rehab = () => {
           {[
             { label: 'إجمالي الجلسات', val: sessions.length, color: 'var(--blue)' },
             { label: 'نتائج البحث', val: filteredSessions.length, color: 'var(--gold)' },
-            { label: 'متوسط الألم', val: sessions.length ? (sessions.reduce((a, s) => a + (s.painLevel || 0), 0) / sessions.length).toFixed(1) : '—', color: 'var(--danger)' },
-            { label: 'متوسط الشدة', val: sessions.length ? (sessions.reduce((a, s) => a + (s.intensity || 0), 0) / sessions.length).toFixed(1) : '—', color: 'var(--teal)' },
           ].map((st, i) => (
             <div key={i} className="hl" style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 'var(--r)', padding: '16px 18px' }}>
               <p style={{ fontSize: 11, color: 'var(--text-muted)', fontFamily: 'var(--font-b)', marginBottom: 6 }}>{st.label}</p>
@@ -155,7 +153,7 @@ const Rehab = () => {
             <table style={{ width: '100%', borderCollapse: 'collapse' }}>
               <thead>
                 <tr style={{ background: 'var(--surface2)', borderBottom: '1px solid var(--border)' }}>
-                  {['التاريخ', 'المريض', 'التمرين', 'الجرعة', 'مستوى الألم', 'الشدة', 'الباقة'].map((h, i) => (
+                  {['التاريخ', 'المصاب', 'التمرين', 'الباقة', ''].map((h, i) => (
                     <th key={i} style={{ padding: '12px 14px', textAlign: 'right', fontSize: 10, fontWeight: 700, color: 'var(--text-muted)', fontFamily: 'var(--font-b)', letterSpacing: '.06em', textTransform: 'uppercase', whiteSpace: 'nowrap' }}>{h}</th>
                   ))}
                 </tr>
@@ -173,26 +171,28 @@ const Rehab = () => {
                       </Link>
                     </td>
                     <td style={{ padding: '12px 14px', fontSize: 13, color: 'var(--text)', fontFamily: 'var(--font-b)', fontWeight: 600 }}>{s.exercise}</td>
-                    <td style={{ padding: '12px 14px', fontSize: 13, color: 'var(--text-muted)', fontFamily: 'var(--font-b)', whiteSpace: 'nowrap' }}>{s.sets} × {s.reps}</td>
-                    <td style={{ padding: '12px 14px' }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                        <div style={{ width: 60, height: 5, borderRadius: 99, background: 'rgba(255,255,255,.06)', overflow: 'hidden' }}>
-                          <div style={{ width: `${(s.painLevel || 0) * 10}%`, height: '100%', borderRadius: 99, background: s.painLevel >= 7 ? 'linear-gradient(90deg,#F87171,#F43F5E)' : s.painLevel >= 4 ? 'linear-gradient(90deg,#FBBF24,#F59E0B)' : 'linear-gradient(90deg,#34D399,#2DD4BF)' }} />
-                        </div>
-                        <span style={{ fontSize: 12, fontWeight: 700, color: painColor(s.painLevel || 0), minWidth: 28 }}>{s.painLevel || 0}/10</span>
-                      </div>
-                    </td>
-                    <td style={{ padding: '12px 14px' }}>
-                      <span style={{ padding: '3px 10px', borderRadius: 99, fontSize: 11, fontWeight: 700, background: intBg(s.intensity || 0), color: s.intensity >= 8 ? 'var(--danger)' : s.intensity >= 5 ? 'var(--warning)' : 'var(--success)', fontFamily: 'var(--font-b)' }}>
-                        {s.intensity || 0}/10
-                      </span>
-                    </td>
                     <td style={{ padding: '12px 14px' }}>
                       {s.isPackageSession ? (
                         <span style={{ padding: '3px 10px', borderRadius: 99, fontSize: 11, fontWeight: 700, background: 'var(--gold-dim)', color: 'var(--gold)', fontFamily: 'var(--font-b)' }}>باقة ✓</span>
                       ) : (
                         <span style={{ fontSize: 11, color: 'var(--text-dim)', fontFamily: 'var(--font-b)' }}>—</span>
                       )}
+                    </td>
+                    <td style={{ padding: '12px 14px', textAlign: 'center' }}>
+                      <button
+                        onClick={() => handleDeleteSession(s.id, s.patientName)}
+                        style={{
+                          display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+                          width: 28, height: 28, borderRadius: 'var(--r-xs)',
+                          background: 'rgba(248,113,113,.1)', border: '1px solid rgba(248,113,113,.22)',
+                          color: 'var(--danger)', cursor: 'pointer', transition: 'all .15s',
+                        }}
+                        onMouseEnter={e => { (e.currentTarget as HTMLElement).style.background = 'var(--danger)'; (e.currentTarget as HTMLElement).style.color = '#fff'; }}
+                        onMouseLeave={e => { (e.currentTarget as HTMLElement).style.background = 'rgba(248,113,113,.1)'; (e.currentTarget as HTMLElement).style.color = 'var(--danger)'; }}
+                        title="حذف الجلسة"
+                      >
+                        <span style={{ width: 14, height: 14 }}><Ic.Trash /></span>
+                      </button>
                     </td>
                   </tr>
                 ))}
@@ -204,11 +204,11 @@ const Rehab = () => {
         {/* ── Add Session Modal ── */}
         {isAddOpen && (
           <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,.7)', backdropFilter: 'blur(7px)', zIndex: 50, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20 }}
-            onClick={e => { if (e.target === e.currentTarget) { setIsAddOpen(false); setPainLevel(0); } }}>
+            onClick={e => { if (e.target === e.currentTarget) { setIsAddOpen(false); } }}>
             <div className="fi" style={{ background: 'var(--surface)', border: '1px solid var(--border2)', borderRadius: 'var(--r)', padding: 28, width: '100%', maxWidth: 500, maxHeight: '90vh', overflowY: 'auto', boxShadow: '0 24px 60px rgba(0,0,0,.7)' }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 22 }}>
                 <h2 style={{ fontFamily: 'var(--font-d)', fontWeight: 700, fontSize: 17, color: 'var(--text)' }}>تسجيل جلسة تأهيل</h2>
-                <button onClick={() => { setIsAddOpen(false); setPainLevel(0); }} style={{ width: 30, height: 30, borderRadius: 7, background: 'var(--surface2)', border: '1px solid var(--border)', color: 'var(--text-muted)', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <button onClick={() => { setIsAddOpen(false); }} style={{ width: 30, height: 30, borderRadius: 7, background: 'var(--surface2)', border: '1px solid var(--border)', color: 'var(--text-muted)', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                   <span style={{ width: 14, height: 14 }}><Ic.X /></span>
                 </button>
               </div>
@@ -216,9 +216,9 @@ const Rehab = () => {
               <form onSubmit={handleAddSession} style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
                 {/* Patient select */}
                 <div style={fld}>
-                  <label style={lbl}>اختر المريض</label>
+                  <label style={lbl}>اختر المصاب</label>
                   <select style={sel} name="patientId" required>
-                    <option value="">-- اختر مريضاً --</option>
+                    <option value="">-- اختر مصاباً --</option>
                     {patients.map(p => <option key={p.id} value={p.id}>{p.name} (رصيد: {p.packageBalance})</option>)}
                   </select>
                 </div>
@@ -229,44 +229,6 @@ const Rehab = () => {
                   <input style={inp} name="exercise" placeholder="مثال: تقوية العضلة الرباعية" required />
                 </div>
 
-                {/* Sets / Reps / Intensity */}
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 12 }}>
-                  <div style={fld}><label style={lbl}>المجموعات</label><input style={inp} name="sets" type="number" required /></div>
-                  <div style={fld}><label style={lbl}>التكرار</label><input style={inp} name="reps" type="number" required /></div>
-                  <div style={fld}><label style={lbl}>الشدة (1-10)</label><input style={inp} name="intensity" type="number" min="1" max="10" required /></div>
-                </div>
-
-                {/* Pain slider */}
-                <div>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
-                    <label style={lbl}>مستوى الألم (VAS)</label>
-                    <span style={{
-                      fontSize: 16, fontFamily: 'var(--font-d)', fontWeight: 900,
-                      color: painLevel >= 7 ? 'var(--danger)' : painLevel >= 4 ? 'var(--warning)' : 'var(--success)',
-                      minWidth: 52, textAlign: 'center',
-                      padding: '2px 10px', borderRadius: 8,
-                      background: painLevel >= 7 ? 'rgba(248,113,113,.12)' : painLevel >= 4 ? 'rgba(251,191,36,.12)' : 'rgba(52,211,153,.12)',
-                    }}>{painLevel}/10</span>
-                  </div>
-                  {/* Custom slider */}
-                  <div style={{ padding: '8px 0', position: 'relative' }}>
-                    <div style={{ position: 'relative', height: 6, borderRadius: 99, background: 'var(--surface3)', cursor: 'pointer' }}
-                      onClick={e => {
-                        const rect = (e.currentTarget as HTMLElement).getBoundingClientRect();
-                        const pct = 1 - (e.clientX - rect.left) / rect.width;
-                        setPainLevel(Math.round(Math.max(0, Math.min(10, pct * 10))));
-                      }}>
-                      <div style={{ width: `${painLevel * 10}%`, height: '100%', borderRadius: 99, background: painLevel >= 7 ? 'linear-gradient(90deg,#F87171,#F43F5E)' : painLevel >= 4 ? 'linear-gradient(90deg,#FBBF24,#F59E0B)' : 'linear-gradient(90deg,#34D399,#2DD4BF)', transition: 'width .1s', position: 'absolute', right: 0 }} />
-                      <div style={{ position: 'absolute', right: `${painLevel * 10}%`, top: '50%', transform: 'translate(50%,-50%)', width: 18, height: 18, borderRadius: '50%', background: 'var(--gold)', border: '2px solid var(--surface)', boxShadow: '0 0 0 3px rgba(200,168,75,.3)', cursor: 'grab', transition: 'box-shadow .1s' }} />
-                    </div>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 8 }}>
-                      {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(n => (
-                        <span key={n} onClick={() => setPainLevel(n)} style={{ fontSize: 10, color: n === painLevel ? 'var(--gold)' : 'var(--text-dim)', cursor: 'pointer', fontFamily: 'var(--font-b)', fontWeight: n === painLevel ? 700 : 400 }}>{n}</span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-
                 {/* Package checkbox */}
                 <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '12px 14px', borderRadius: 'var(--r-xs)', background: 'rgba(79,142,247,.07)', border: '1px solid rgba(79,142,247,.18)' }}>
                   <input type="checkbox" name="usePackage" id="usePackage" defaultChecked style={{ width: 16, height: 16, accentColor: 'var(--gold)', cursor: 'pointer' }} />
@@ -274,7 +236,7 @@ const Rehab = () => {
                 </div>
 
                 <div style={{ display: 'flex', gap: 10, marginTop: 4 }}>
-                  <button type="button" onClick={() => { setIsAddOpen(false); setPainLevel(0); }} style={{ flex: 1, padding: '10px', borderRadius: 'var(--r-xs)', background: 'transparent', border: '1px solid var(--border2)', color: 'var(--text-muted)', cursor: 'pointer', fontFamily: 'var(--font-b)', fontSize: 13, fontWeight: 700 }}>إلغاء</button>
+                  <button type="button" onClick={() => { setIsAddOpen(false); }} style={{ flex: 1, padding: '10px', borderRadius: 'var(--r-xs)', background: 'transparent', border: '1px solid var(--border2)', color: 'var(--text-muted)', cursor: 'pointer', fontFamily: 'var(--font-b)', fontSize: 13, fontWeight: 700 }}>إلغاء</button>
                   <button type="submit" style={{ flex: 2, padding: '10px', borderRadius: 'var(--r-xs)', background: 'linear-gradient(135deg,var(--gold),var(--gold-b))', color: '#1a0f00', border: 'none', cursor: 'pointer', fontFamily: 'var(--font-b)', fontSize: 14, fontWeight: 700 }}>حفظ الجلسة</button>
                 </div>
               </form>
@@ -283,22 +245,6 @@ const Rehab = () => {
         )}
 
         {/* Link to Add Page */}
-        <div style={{ marginTop: 24, textAlign: 'center' }}>
-          <button
-            onClick={() => navigate('/rehab/add')}
-            style={{
-              display: 'inline-flex', alignItems: 'center', gap: 8,
-              padding: '12px 24px', borderRadius: 10,
-              background: 'linear-gradient(135deg, var(--teal), var(--success))',
-              color: '#1a1a1a', border: 'none',
-              fontFamily: 'var(--font-b)', fontSize: 14, fontWeight: 700,
-              cursor: 'pointer', boxShadow: '0 4px 14px rgba(45,212,191,.28)'
-            }}
-          >
-            <span style={{ width: 18, height: 18 }}><Ic.Plus /></span>
-            إضافة صفحة جديدة كاملة
-          </button>
-        </div>
       </div>
     </Layout>
   );

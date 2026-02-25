@@ -262,8 +262,8 @@ const PainBar = ({ level }: { level: number }) => {
           background: isHigh
             ? "linear-gradient(90deg,#F87171,#F43F5E)"
             : level >= 4
-            ? "linear-gradient(90deg,#FBBF24,#F59E0B)"
-            : "linear-gradient(90deg,#34D399,#2DD4BF)",
+              ? "linear-gradient(90deg,#FBBF24,#F59E0B)"
+              : "linear-gradient(90deg,#34D399,#2DD4BF)",
           borderRadius: 99,
           boxShadow: isHigh ? "0 0 8px rgba(248,113,113,.45)" : "0 0 6px rgba(52,211,153,.3)",
           transition: "width .5s ease",
@@ -282,19 +282,19 @@ const Index = () => {
     monthlyRevenue: 0,
     pendingInvoices: 0,
   });
-  const [alerts, setAlerts]             = useState<any[]>([]);
+  const [alerts, setAlerts] = useState<any[]>([]);
   const [recentActivity, setRecentActivity] = useState<any[]>([]);
-  const [chartMode, setChartMode]       = useState<string>("sessions"); // 'sessions' | 'revenue'
+  const [chartMode, setChartMode] = useState<string>("sessions"); // 'sessions' | 'revenue'
   const [alertsExpanded, setAlertsExpanded] = useState(true);
 
   // ── Original data logic (untouched) ────────────────────────────────────────
   useEffect(() => {
-    const db  = getDB();
+    const db = getDB();
     const now = new Date();
     const currentMonth = now.getMonth();
 
     // Stats
-    const active         = db.patients.filter((p) => p.status === "active");
+    const active = db.patients.filter((p) => p.status === "active");
     const monthlyInvoices = db.invoices.filter(
       (i) => new Date(i.date).getMonth() === currentMonth
     );
@@ -307,7 +307,7 @@ const Index = () => {
 
     setStats({
       activePatients: active.length,
-      totalSessions:  db.sessions.length,
+      totalSessions: db.sessions.length,
       monthlyRevenue: revenue,
       pendingInvoices: pending,
     });
@@ -321,7 +321,7 @@ const Index = () => {
         newAlerts.push({
           type: "package",
           title: "رصيد باقة منخفض",
-          desc: `المريض ${p.name} متبقي له ${p.packageBalance} جلسات فقط.`,
+          desc: `المصاب ${p.name} متبقي له ${p.packageBalance} جلسات فقط.`,
           patientId: p.id,
           severity: "warning",
         });
@@ -371,58 +371,58 @@ const Index = () => {
 
   // ── Original chart data (untouched) ────────────────────────────────────────
   const chartData = [
-    { name: "السبت",    sessions: 4, revenue: 1200 },
-    { name: "الأحد",   sessions: 7, revenue: 2100 },
-    { name: "الاثنين",  sessions: 5, revenue: 1500 },
+    { name: "السبت", sessions: 4, revenue: 1200 },
+    { name: "الأحد", sessions: 7, revenue: 2100 },
+    { name: "الاثنين", sessions: 5, revenue: 1500 },
     { name: "الثلاثاء", sessions: 9, revenue: 2700 },
     { name: "الأربعاء", sessions: 6, revenue: 1800 },
-    { name: "الخميس",  sessions: 8, revenue: 2400 },
+    { name: "الخميس", sessions: 8, revenue: 2400 },
   ];
 
   const maxSessions = Math.max(...chartData.map((d) => d.sessions));
 
   // ── Alert severity colours ─────────────────────────────────────────────────
   const alertColor: Record<string, any> = {
-    danger:  { c: "var(--rp-danger)",  bg: "rgba(248,113,113,.07)",  border: "rgba(248,113,113,.2)"  },
-    warning: { c: "var(--rp-warning)", bg: "rgba(251,191,36,.07)",   border: "rgba(251,191,36,.2)"   },
-    info:    { c: "var(--rp-info)",    bg: "rgba(96,165,250,.07)",   border: "rgba(96,165,250,.2)"   },
+    danger: { c: "var(--rp-danger)", bg: "rgba(248,113,113,.07)", border: "rgba(248,113,113,.2)" },
+    warning: { c: "var(--rp-warning)", bg: "rgba(251,191,36,.07)", border: "rgba(251,191,36,.2)" },
+    info: { c: "var(--rp-info)", bg: "rgba(96,165,250,.07)", border: "rgba(96,165,250,.2)" },
   };
 
   // ── Stat card definitions (same values as original) ────────────────────────
   const statCards = [
     {
-      title: "المرضى النشطين",
+      title: "المصابين النشطين",
       value: stats.activePatients,
-      icon:  Ic.Users,
+      icon: Ic.Users,
       color: "var(--rp-blue)",
-      bg:    "rgba(79,142,247,.12)",
+      bg: "rgba(79,142,247,.12)",
       trend: "+2 هذا الأسبوع",
       delay: "rp-d1",
     },
     {
       title: "إجمالي الجلسات",
       value: stats.totalSessions,
-      icon:  Ic.Activity,
+      icon: Ic.Activity,
       color: "var(--rp-teal)",
-      bg:    "rgba(45,212,191,.12)",
+      bg: "rgba(45,212,191,.12)",
       trend: "نمو ١٥٪",
       delay: "rp-d2",
     },
     {
       title: "إيرادات الشهر",
       value: `${stats.monthlyRevenue.toLocaleString()} ج.م`,
-      icon:  Ic.TrendingUp,
+      icon: Ic.TrendingUp,
       color: "var(--rp-gold)",
-      bg:    "rgba(200,168,75,.12)",
+      bg: "rgba(200,168,75,.12)",
       trend: "المحصل فعلياً",
       delay: "rp-d3",
     },
     {
       title: "مستحقات معلقة",
       value: `${stats.pendingInvoices.toLocaleString()} ج.م`,
-      icon:  Ic.CreditCard,
+      icon: Ic.CreditCard,
       color: "var(--rp-danger)",
-      bg:    "rgba(248,113,113,.12)",
+      bg: "rgba(248,113,113,.12)",
       trend: "تحتاج تحصيل",
       delay: "rp-d4",
     },
@@ -430,12 +430,11 @@ const Index = () => {
 
   // ── Quick-action definitions (same paths as original) ─────────────────────
   const quickActions = [
-    { icon: Ic.Plus,      label: "مريض جديد",       path: "/patients?action=add", color: "var(--rp-success)", bg: "rgba(52,211,153,.07)" },
-    { icon: Ic.Users,      label: "قائمة المرضى",    path: "/patients", color: "var(--rp-blue)",    bg: "rgba(79,142,247,.07)"  },
-    { icon: Ic.CreditCard, label: "التقارير المالية", path: "/finance",  color: "var(--rp-gold)",    bg: "rgba(200,168,75,.07)"  },
-    { icon: Ic.Activity,   label: "سجل الجلسات",      path: "/rehab",    color: "var(--rp-teal)",    bg: "rgba(45,212,191,.07)"  },
-    { icon: Ic.Clock,      label: "الأرشيف",          path: "/archive",  color: "var(--rp-text-muted)", bg: "rgba(107,122,153,.07)" },
-    { icon: Ic.Settings,   label: "الإعدادات",        path: "/settings", color: "#8B5CF6", bg: "rgba(139,92,246,.07)" },
+    { icon: Ic.Users, label: "قائمة المصابين", path: "/patients", color: "var(--rp-blue)", bg: "rgba(79,142,247,.07)" },
+    { icon: Ic.CreditCard, label: "التقارير المالية", path: "/finance", color: "var(--rp-gold)", bg: "rgba(200,168,75,.07)" },
+    { icon: Ic.Activity, label: "سجل الجلسات اليومي", path: "/rehab/daily", color: "var(--rp-teal)", bg: "rgba(45,212,191,.07)" },
+    { icon: Ic.Clock, label: "الأرشيف", path: "/archive", color: "var(--rp-text-muted)", bg: "rgba(107,122,153,.07)" },
+    { icon: Ic.Settings, label: "الإعدادات", path: "/settings", color: "#8B5CF6", bg: "rgba(139,92,246,.07)" },
   ];
 
   // ──────────────────────────────────────────────────────────────────────────
@@ -456,20 +455,6 @@ const Index = () => {
               لوحة التحكم
             </h1>
           </div>
-          <Link
-            to="/rehab/add"
-            className="rp-glow-btn"
-            style={{
-              display: "flex", alignItems: "center", gap: 8,
-              padding: "10px 20px", borderRadius: "var(--rp-r-sm)",
-              background: "linear-gradient(135deg,var(--rp-gold),var(--rp-gold-bright))",
-              color: "#1a0f00", fontFamily: "var(--rp-font-d)", fontWeight: 700, fontSize: 14,
-              textDecoration: "none", letterSpacing: "0.02em",
-            }}
-          >
-            <span style={{ width: 16, height: 16 }}><Ic.Zap /></span>
-            جلسة جديدة
-          </Link>
         </div>
 
         {/* ── Stats grid ── */}
@@ -517,7 +502,7 @@ const Index = () => {
                         padding: "6px 14px", borderRadius: 7, border: "none", cursor: "pointer",
                         fontFamily: "var(--rp-font-b)", fontSize: 12, fontWeight: 700,
                         background: chartMode === mode ? "var(--rp-gold)" : "transparent",
-                        color:      chartMode === mode ? "#1a0f00" : "var(--rp-text-muted)",
+                        color: chartMode === mode ? "#1a0f00" : "var(--rp-text-muted)",
                         transition: "all .2s",
                       }}
                     >{label}</button>
@@ -548,12 +533,12 @@ const Index = () => {
                     />
                     <defs>
                       <linearGradient id="barGradSession" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%"   stopColor="var(--rp-blue)"  stopOpacity={0.9} />
-                        <stop offset="100%" stopColor="var(--rp-blue)"  stopOpacity={0.3} />
+                        <stop offset="0%" stopColor="var(--rp-blue)" stopOpacity={0.9} />
+                        <stop offset="100%" stopColor="var(--rp-blue)" stopOpacity={0.3} />
                       </linearGradient>
                       <linearGradient id="barGradRevenue" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%"   stopColor="var(--rp-gold)"  stopOpacity={0.9} />
-                        <stop offset="100%" stopColor="var(--rp-gold)"  stopOpacity={0.3} />
+                        <stop offset="0%" stopColor="var(--rp-gold)" stopOpacity={0.9} />
+                        <stop offset="100%" stopColor="var(--rp-gold)" stopOpacity={0.3} />
                       </linearGradient>
                     </defs>
                   </BarChart>
@@ -568,8 +553,8 @@ const Index = () => {
               }}>
                 {[
                   { label: "إجمالي الأسبوع", val: `${chartData.reduce((a, c) => a + c.sessions, 0)} جلسة`, color: "var(--rp-blue)" },
-                  { label: "أعلى يوم",       val: `الثلاثاء ${maxSessions}`,                                 color: "var(--rp-gold)" },
-                  { label: "متوسط يومي",     val: (chartData.reduce((a, c) => a + c.sessions, 0) / chartData.length).toFixed(1), color: "var(--rp-teal)" },
+                  { label: "أعلى يوم", val: `الثلاثاء ${maxSessions}`, color: "var(--rp-gold)" },
+                  { label: "متوسط يومي", val: (chartData.reduce((a, c) => a + c.sessions, 0) / chartData.length).toFixed(1), color: "var(--rp-teal)" },
                 ].map((s, i) => (
                   <div key={i} style={{ textAlign: "center" }}>
                     <div style={{ fontFamily: "var(--rp-font-d)", fontWeight: 900, fontSize: 20, color: s.color }}>{s.val}</div>
@@ -615,7 +600,7 @@ const Index = () => {
                   padding: "0 14px 10px", gap: 12,
                   borderBottom: "1px solid var(--rp-border)",
                 }}>
-                  {["المريض", "التمرين", "المجموعات", "مستوى الألم", ""].map((h, i) => (
+                  {["المصاب", "التمرين", "المجموعات", "مستوى الألم", ""].map((h, i) => (
                     <span key={i} style={{ fontSize: 10, color: "var(--rp-text-dim)", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.07em", fontFamily: "var(--rp-font-b)" }}>{h}</span>
                   ))}
                 </div>
@@ -847,8 +832,8 @@ const Index = () => {
                   <AreaChart data={chartData} margin={{ top: 4, right: 0, left: -28, bottom: 0 }}>
                     <defs>
                       <linearGradient id="revGrad" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%"   stopColor="var(--rp-teal)" stopOpacity={0.4} />
-                        <stop offset="100%" stopColor="var(--rp-teal)" stopOpacity={0}   />
+                        <stop offset="0%" stopColor="var(--rp-teal)" stopOpacity={0.4} />
+                        <stop offset="100%" stopColor="var(--rp-teal)" stopOpacity={0} />
                       </linearGradient>
                     </defs>
                     <XAxis dataKey="name" hide />

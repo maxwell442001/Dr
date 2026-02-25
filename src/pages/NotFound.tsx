@@ -42,7 +42,7 @@ const Archive = () => {
     );
     saveDB(db);
     setArchivedPatients(db.patients.filter((p: Patient) => p.status === 'archived'));
-    showSuccess('تم استعادة المريض للقائمة النشطة');
+    showSuccess('تم استعادة المصاب للقائمة النشطة');
   };
 
   const filtered = archivedPatients.filter(p => p.name.includes(searchTerm));
@@ -64,7 +64,7 @@ const Archive = () => {
           <div>
             <h1 style={{ fontFamily: 'var(--font-d)', fontWeight: 900, fontSize: 22, color: 'var(--text)', lineHeight: 1 }}>الأرشيف</h1>
             <p style={{ fontSize: 12, color: 'var(--text-muted)', marginTop: 5, fontFamily: 'var(--font-b)' }}>
-              {archivedPatients.length} مريض مؤرشف
+              {archivedPatients.length} مصاب مؤرشف
             </p>
           </div>
           {/* Search */}
@@ -82,7 +82,7 @@ const Archive = () => {
         {/* ── Info banner ── */}
         <div className="fu d2" style={{ background: 'rgba(200,168,75,.07)', border: '1px solid rgba(200,168,75,.18)', borderRadius: 'var(--r)', padding: '14px 18px', marginBottom: 22, display: 'flex', alignItems: 'center', gap: 10 }}>
           <span style={{ width: 16, height: 16, color: 'var(--gold)', flexShrink: 0 }}><Ic.Archive /></span>
-          <p style={{ fontSize: 13, color: 'var(--gold)', fontFamily: 'var(--font-b)' }}>المرضى المؤرشفون لا يظهرون في قائمة المرضى النشطين. يمكن استعادتهم في أي وقت.</p>
+          <p style={{ fontSize: 13, color: 'var(--gold)', fontFamily: 'var(--font-b)' }}>المصابون المؤرشفون لا يظهرون في قائمة المصابون النشطين. يمكن استعادتهم في أي وقت.</p>
         </div>
 
         {/* ── Table ── */}
@@ -94,14 +94,14 @@ const Archive = () => {
                 {searchTerm ? 'لا يوجد نتائج مطابقة' : 'الأرشيف فارغ حالياً'}
               </p>
               <p style={{ fontSize: 12, color: 'var(--text-dim)', fontFamily: 'var(--font-b)', marginTop: 6 }}>
-                يمكنك أرشفة المرضى من صفحة ملف المريض
+                يمكنك أرشفة المصابين من صفحة ملف المصاب
               </p>
             </div>
           ) : (
             <table style={{ width: '100%', borderCollapse: 'collapse' }}>
               <thead>
                 <tr style={{ background: 'var(--surface2)', borderBottom: '1px solid var(--border)' }}>
-                  {['المريض', 'الرقم التعريفي', 'الرياضة', 'تاريخ الإضافة', 'استعادة'].map((h, i) => (
+                  {['المصاب', 'الرقم التعريفي', 'الرياضة', 'تاريخ الإضافة', 'استعادة'].map((h, i) => (
                     <th key={i} style={{ padding: '12px 16px', textAlign: 'right', fontSize: 10, fontWeight: 700, color: 'var(--text-muted)', fontFamily: 'var(--font-b)', letterSpacing: '.06em', textTransform: 'uppercase', whiteSpace: 'nowrap' }}>{h}</th>
                   ))}
                 </tr>

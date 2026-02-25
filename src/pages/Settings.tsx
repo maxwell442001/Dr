@@ -2,9 +2,10 @@
 
 import React, { useState, useEffect } from 'react';
 import Layout from "@/components/Layout";
-import { Settings as SettingsIcon, Save, User, Database, Shield, Activity, CreditCard, Users } from 'lucide-react';
+import { Settings as SettingsIcon, Save, User, Database, Shield, Activity, CreditCard, Users, Download } from 'lucide-react';
 import { showSuccess, showError } from '@/utils/toast';
 import { getCurrentAdmin, isSuperAdmin } from '@/lib/admin-auth';
+import { PWAStatusCard, PWAInstallButton } from '@/components/PWAInstall';
 
 const CSS = `
   @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@400;500;700&display=swap');
@@ -252,7 +253,7 @@ const Settings = () => {
               }}>
                 <Users size={24} color="var(--rp-blue)" style={{ marginBottom: 8 }} />
                 <div style={{ fontSize: 24, fontWeight: 900, color: "var(--rp-text)", fontFamily: "var(--rp-font-d)" }}>24</div>
-                <div style={{ fontSize: 11, color: "var(--rp-text-muted)" }}>المرضى النشطون</div>
+                <div style={{ fontSize: 11, color: "var(--rp-text-muted)" }}>المصابون النشطون</div>
               </div>
               <div style={{
                 padding: 16, background: "var(--rp-surface2)", borderRadius: 12, textAlign: "center"
@@ -261,6 +262,33 @@ const Settings = () => {
                 <div style={{ fontSize: 24, fontWeight: 900, color: "var(--rp-text)", fontFamily: "var(--rp-font-d)" }}>12</div>
                 <div style={{ fontSize: 11, color: "var(--rp-text-muted)" }}>الجلسات اليوم</div>
               </div>
+            </div>
+          </div>
+
+          {/* PWA Section */}
+          <div style={{
+            background: "var(--rp-surface)", border: "1px solid var(--rp-border)", 
+            borderRadius: 16, padding: 24, marginTop: 24
+          }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 20 }}>
+              <div style={{
+                width: 44, height: 44, borderRadius: 12, background: "rgba(34, 197, 94, 0.1)",
+                display: "flex", alignItems: "center", justifyContent: "center", color: "#22C55E"
+              }}>
+                <Download size={20} />
+              </div>
+              <h2 style={{ fontFamily: "var(--rp-font-d)", fontWeight: 700, fontSize: 18, color: "var(--rp-text)", margin: 0 }}>
+                تطبيق الويب (PWA)
+              </h2>
+            </div>
+            
+            <PWAStatusCard />
+            
+            <div style={{ marginTop: 16, paddingTop: 16, borderTop: "1px solid var(--rp-border)" }}>
+              <PWAInstallButton />
+              <p style={{ fontSize: 12, color: "var(--rp-text-muted)", marginTop: 12 }}>
+                يمكنك تثبيت التطبيق على جهازك (الهاتف أو الحاسوب) والعمل به بدون الاتصال بالإنترنت.
+              </p>
             </div>
           </div>
 

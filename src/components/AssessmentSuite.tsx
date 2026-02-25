@@ -25,6 +25,7 @@ import {
 import { Plus, TrendingUp, TrendingDown, Activity } from 'lucide-react';
 import { getDB, saveDB, ClinicalMetric } from '@/lib/db';
 import { showSuccess } from '@/utils/toast';
+import { GlowCard, GlassBadge } from './GlowCard';
 
 interface AssessmentSuiteProps {
   patientId: string;
@@ -110,12 +111,10 @@ const AssessmentSuite = ({ patientId }: AssessmentSuiteProps) => {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <Card className="lg:col-span-1 border-none shadow-sm">
-          <CardHeader>
-            <CardTitle className="text-sm font-bold">إدخال قياس جديد</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <form onSubmit={handleAddMetric} className="space-y-4">
+        <GlowCard className="lg:col-span-1">
+          <div className="space-y-4">
+            <GlassBadge>إدخال قياس جديد</GlassBadge>
+            <form onSubmit={handleAddMetric} className="space-y-4 mt-4">
               <div className="space-y-2">
                 <label className="text-xs font-medium">اسم القياس / الاختبار</label>
                 <Input name="name" placeholder="مثال: Knee Flexion" required />
@@ -136,14 +135,13 @@ const AssessmentSuite = ({ patientId }: AssessmentSuiteProps) => {
               </div>
               <Button type="submit" className="w-full bg-blue-600">حفظ القياس</Button>
             </form>
-          </CardContent>
-        </Card>
+          </div>
+        </GlowCard>
 
-        <Card className="lg:col-span-2 border-none shadow-sm">
-          <CardHeader>
-            <CardTitle className="text-sm font-bold">منحنى التطور</CardTitle>
-          </CardHeader>
-          <CardContent className="h-[300px]">
+        <GlowCard className="lg:col-span-2" variant="hue">
+          <div className="space-y-4">
+            <GlassBadge>منحنى التطور</GlassBadge>
+            <div className="h-[300px]">
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={chartData}>
                 <CartesianGrid strokeDasharray="3 3" vertical={false} />
@@ -162,15 +160,13 @@ const AssessmentSuite = ({ patientId }: AssessmentSuiteProps) => {
                 ))}
               </LineChart>
             </ResponsiveContainer>
-          </CardContent>
-        </Card>
+          </div>
+        </GlowCard>
       </div>
 
-      <Card className="border-none shadow-sm">
-        <CardHeader>
-          <CardTitle className="text-sm font-bold">المقارنة التلقائية ونسب التحسن</CardTitle>
-        </CardHeader>
-        <CardContent>
+      <GlowCard>
+        <div className="space-y-4">
+          <GlassBadge>المقارنة التلقائية ونسب التحسن</GlassBadge>
           <Table>
             <TableHeader>
               <TableRow>
@@ -225,8 +221,8 @@ const AssessmentSuite = ({ patientId }: AssessmentSuiteProps) => {
               )}
             </TableBody>
           </Table>
-        </CardContent>
-      </Card>
+        </div>
+      </GlowCard>
     </div>
   );
 };

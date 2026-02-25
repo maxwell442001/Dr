@@ -7,6 +7,7 @@
  */
 
 import { supabase } from './supabase';
+import { getEgyptDate, getEgyptTime } from './db';
 
 // ============================================================================
 // 1. EMAIL NOTIFICATION SERVICE
@@ -551,7 +552,7 @@ export async function sendAllOverduePaymentNotifications() {
       .from('invoices')
       .select('id, patient_id, patients(email, first_name), invoice_number, amount')
       .eq('paid', false)
-      .lt('due_date', new Date().toISOString().split('T')[0]);
+      .lt('due_date', getEgyptDate());
 
     if (error) throw error;
 
@@ -567,7 +568,7 @@ export async function sendAllOverduePaymentNotifications() {
           invoice.amount,
           Math.floor(
             (new Date().getTime() - new Date((invoice as any).due_date).getTime()) /
-              (1000 * 60 * 60 * 24)
+            (1000 * 60 * 60 * 24)
           )
         );
       }
@@ -645,13 +646,10 @@ export function shouldSendNotification(preferences: NotificationPreferences): bo
     return true;
   }
 
-  const now = new Date();
-  const currentTime = `${String(now.getHours()).padStart(2, '0')}:${String(
-    now.getMinutes()
-  ).padStart(2, '0')}`;
+  const currentTime = getEgyptTime();
 
-  const isInQuietHours = 
-    currentTime >= preferences.quiet_hours_start && 
+  const isInQuietHours =
+    currentTime >= preferences.quiet_hours_start &&
     currentTime <= preferences.quiet_hours_end;
 
   return !isInQuietHours;

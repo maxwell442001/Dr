@@ -25,7 +25,7 @@ import { showSuccess, showError } from "@/utils/toast";
 const getCategoryLabel = (category: string): string => {
   const labels: Record<string, string> = {
     dashboard: "لوحة التحكم",
-    patients: "المرضى",
+    patients: "المصابون",
     rehab: "الجلسات",
     finance: "المالية",
     archive: "الأرشيف",
@@ -569,7 +569,7 @@ const AdminManagement = () => {
                       }}
                     >
                       <option value="dashboard">لوحة التحكم</option>
-                      <option value="patients">المرضى</option>
+                      <option value="patients">المصابون</option>
                       <option value="rehab">الجلسات</option>
                       <option value="finance">المالية</option>
                       <option value="archive">الأرشيف</option>

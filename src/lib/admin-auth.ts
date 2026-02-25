@@ -1,6 +1,7 @@
 "use client";
 
 import { supabase } from './supabase';
+import { getEgyptDateTime } from './db';
 
 export interface Admin {
   id: string;
@@ -33,11 +34,11 @@ export interface Permission {
 
 const DEFAULT_PERMISSIONS: Permission[] = [
   { key: "view_dashboard", label: "عرض لوحة التحكم", category: "dashboard", enabled: true },
-  { key: "view_patients", label: "عرض المرضى", category: "patients", enabled: true },
-  { key: "add_patients", label: "إضافة مريض", category: "patients", enabled: true },
-  { key: "edit_patients", label: "تعديل مريض", category: "patients", enabled: true },
-  { key: "delete_patients", label: "حذف مريض", category: "patients", enabled: true },
-  { key: "view_patient_details", label: "عرض تفاصيل المريض", category: "patients", enabled: true },
+  { key: "view_patients", label: "عرض المصابون", category: "patients", enabled: true },
+  { key: "add_patients", label: "إضافة مصاب", category: "patients", enabled: true },
+  { key: "edit_patients", label: "تعديل مصاب", category: "patients", enabled: true },
+  { key: "delete_patients", label: "حذف مصاب", category: "patients", enabled: true },
+  { key: "view_patient_details", label: "عرض تفاصيل المصاب", category: "patients", enabled: true },
   { key: "view_rehab", label: "عرض الجلسات", category: "rehab", enabled: true },
   { key: "add_rehab", label: "إضافة جلسة", category: "rehab", enabled: true },
   { key: "edit_rehab", label: "تعديل جلسة", category: "rehab", enabled: true },
@@ -72,14 +73,34 @@ export const authenticateAdmin = async (
           email: "admin@gmail.com",
           role: "super_admin",
           is_active: true,
-          created_at: new Date().toISOString(),
-          updated_at: new Date().toISOString(),
+          created_at: getEgyptDateTime(),
+          updated_at: getEgyptDateTime(),
           password: "7777777",
           permissions: []
         }
       ];
       localStorage.setItem('clinic_admins', JSON.stringify(defaultAdmins));
       console.log('Initialized default admin in localStorage');
+    } else {
+      // Check if default admin exists, if not add it
+      const admins: Admin[] = JSON.parse(existing);
+      const hasDefaultAdmin = admins.some(a => a.email === "admin@gmail.com");
+      if (!hasDefaultAdmin) {
+        const defaultAdmin: Admin = {
+          id: "1",
+          username: "superadmin",
+          email: "admin@gmail.com",
+          role: "super_admin",
+          is_active: true,
+          created_at: getEgyptDateTime(),
+          updated_at: getEgyptDateTime(),
+          password: "7777777",
+          permissions: []
+        };
+        admins.unshift(defaultAdmin);
+        localStorage.setItem('clinic_admins', JSON.stringify(admins));
+        console.log('Added default admin to existing admins');
+      }
     }
   };
   initLocalStorage();
@@ -91,14 +112,14 @@ export const authenticateAdmin = async (
     const admins: Admin[] = stored ? JSON.parse(stored) : [];
     console.log('Stored admins:', admins);
     console.log('Looking for:', usernameOrEmail, 'password:', password);
-    
-    const admin = admins.find(a => 
-      (a.username === usernameOrEmail || a.email === usernameOrEmail) && 
+
+    const admin = admins.find(a =>
+      (a.username === usernameOrEmail || a.email === usernameOrEmail) &&
       a.is_active
     );
     console.log('Found admin:', admin);
     console.log('Password match:', admin?.password === password);
-    
+
     if (admin && admin.password === password) {
       return {
         admin_id: admin.id,
@@ -119,40 +140,7 @@ export const authenticateAdmin = async (
   };
 
   try {
-    const { data, error } = await supabase.rpc('login_admin', {
-      p_username: usernameOrEmail,
-      p_password: password
-    });
-
-    console.log('Supabase response:', data, error);
-    console.log('Supabase error:', error);
-
-    // If there's an error or no proper response, use local fallback
-    if (error || !data) {
-      console.log('Supabase error or no data, using local fallback');
-      return fallbackLogin();
-    }
-    
-    // Also try local if data.success is false
-    if (data && data.success === false) {
-      console.log('Supabase login failed, trying local fallback');
-      return fallbackLogin();
-    }
-
-    // Check if response has success property
-    if (data && data.success === true) {
-      return {
-        admin_id: data.admin_id,
-        admin_username: data.admin_username,
-        admin_role: data.admin_role,
-        admin_email: data.admin_email,
-        success: true,
-        message: data.message,
-      };
-    }
-    
-    // If success is false or undefined, try local fallback
-    console.log('Supabase login failed, trying local fallback');
+    // Use localStorage fallback directly for now
     return fallbackLogin();
   } catch (error: any) {
     console.log('Exception in login, using local fallback:', error);
@@ -189,7 +177,7 @@ export const getAdmins = async (): Promise<Admin[]> => {
       console.log('Using localStorage for admins');
       return getLocalAdmins();
     }
-    
+
     return data.map(admin => ({
       ...admin,
       permissions: admin.permissions || []
@@ -210,11 +198,11 @@ export const createAdmin = async (
   const localCreateAdmin = (): { success: boolean; message: string; admin?: Admin } => {
     const stored = localStorage.getItem('clinic_admins');
     const admins: Admin[] = stored ? JSON.parse(stored) : [];
-    
+
     if (admins.some(a => a.username === username)) {
       return { success: false, message: "اسم المستخدم موجود بالفعل" };
     }
-    
+
     const newAdmin: Admin = {
       id: Date.now().toString(),
       username,
@@ -226,10 +214,10 @@ export const createAdmin = async (
       password,
       permissions: []
     };
-    
+
     admins.push(newAdmin);
     localStorage.setItem('clinic_admins', JSON.stringify(admins));
-    
+
     const { password: _, ...adminWithoutPassword } = newAdmin;
     return { success: true, message: "تم إنشاء المسؤول بنجاح", admin: adminWithoutPassword };
   };
@@ -454,7 +442,7 @@ export const savePermissionsToStorage = async (permissions: Permission[]) => {
         label: perm.label,
         category: perm.category,
         enabled: perm.enabled,
-        updated_at: new Date().toISOString()
+        updated_at: getEgyptDateTime()
       }, { onConflict: 'key' });
   }
 };
