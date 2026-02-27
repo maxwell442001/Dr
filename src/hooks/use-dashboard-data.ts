@@ -1,19 +1,25 @@
 import { useState, useEffect, useCallback } from 'react';
 import { getClinicDashboardMetrics, getFinancialDashboard } from '@/lib/backend-rpc';
 import { getPatients, getSessionsSupabase } from '@/lib/supabase-client';
+import { mainSupabase } from '@/lib/main-supabase';
 import { format, subDays, startOfMonth, endOfMonth } from 'date-fns';
 
 export const useDashboardData = () => {
     const [stats, setStats] = useState({
         activePatients: 0,
+        activePatientsTrend: 0,
         totalSessions: 0,
+        totalSessionsTrend: 0,
         monthlyRevenue: 0,
+        monthlyRevenueTrend: 0,
         pendingInvoices: 0,
         newPatients: 0,
+        newPatientsTrend: 0,
     });
     const [alerts, setAlerts] = useState<any[]>([]);
     const [recentActivity, setRecentActivity] = useState<any[]>([]);
     const [chartData, setChartData] = useState<any[]>([]);
+    const [globalAnnouncements, setGlobalAnnouncements] = useState<any[]>([]);
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
 
@@ -38,24 +44,41 @@ export const useDashboardData = () => {
             // 4. Fetch recent sessions
             const sessions = await getSessionsSupabase(5);
 
+            // 5. Fetch Global Announcements
+            const { data: announcementsData } = await mainSupabase
+                .from('platform_announcements')
+                .select('*')
+                .eq('is_active', true)
+                .order('created_at', { ascending: false });
+
+            setGlobalAnnouncements(announcementsData || []);
+
             // Aggregating Stats
             if (metrics && metrics.length > 0) {
                 const m = metrics[0];
                 setStats({
                     activePatients: m.active_patients || 0,
+                    activePatientsTrend: m.active_patients_trend || 0,
                     totalSessions: m.total_sessions || 0,
+                    totalSessionsTrend: m.sessions_trend || 0,
                     monthlyRevenue: m.total_revenue || 0,
+                    monthlyRevenueTrend: m.revenue_trend || 0,
                     pendingInvoices: m.pending_revenue || 0,
                     newPatients: m.new_patients || 0,
+                    newPatientsTrend: m.new_patients_trend || 0,
                 });
             } else {
                 // Fallback or handle empty metrics
                 setStats({
                     activePatients: activePatients.length,
-                    totalSessions: 0, // Should fetch total sessions count
+                    activePatientsTrend: 0,
+                    totalSessions: 0,
+                    totalSessionsTrend: 0,
                     monthlyRevenue: 0,
+                    monthlyRevenueTrend: 0,
                     pendingInvoices: 0,
                     newPatients: 0,
+                    newPatientsTrend: 0,
                 });
             }
 
@@ -149,5 +172,5 @@ export const useDashboardData = () => {
         fetchData();
     }, [fetchData]);
 
-    return { stats, alerts, recentActivity, chartData, isLoading, error, refetch: fetchData };
+    return { stats, alerts, recentActivity, chartData, globalAnnouncements, isLoading, error, refetch: fetchData };
 };

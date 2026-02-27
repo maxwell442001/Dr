@@ -6,7 +6,7 @@ import { showSuccess } from '@/utils/toast';
 
 const CSS = `
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@400;500;700&display=swap');
-:root{--bg:#F3F4F6;--surface:#FFFFFF;--surface2:#E5E7EB;--surface3:#D1D5DB;--border:rgba(11,31,58,0.12);--border2:rgba(11,31,58,0.18);--gold:#2563EB;--gold-b:#2563EB;--blue:#2563EB;--teal:#10B981;--danger:#EF4444;--warning:#F59E0B;--success:#10B981;--text:#0B1F3A;--text-muted:#6B7280;--font-d:'Cairo',sans-serif;--font-b:'Tajawal',sans-serif;--r:16px;--r-sm:10px;--r-xs:7px;}
+:root{--bg:#0B1426;--surface:#142442;--surface2:#1B3158;--surface3:#264174;--border:rgba(255,255,255,0.08);--border2:rgba(255,255,255,0.12);--gold:#5D8B37;--gold-b:#5D8B37;--gold-dim:rgba(93,139,55,0.15);--blue:#5D8B37;--teal:#5D8B37;--danger:#EF4444;--warning:#FBBF24;--success:#5D8B37;--info:#5D8B37;--text:#FFFFFF;--text-muted:rgba(255,255,255,0.6);--font-d:'Cairo',sans-serif;--font-b:'Tajawal',sans-serif;--r:16px;--r-sm:10px;--r-xs:7px;}
 *,*::before,*::after{box-sizing:border-box;}
 .ar-root{font-family:var(--font-b);color:var(--text);direction:rtl;}
 @keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
@@ -61,16 +61,16 @@ const Archive = () => {
         {/* ── Header ── */}
         <div className="fu d1" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 28, flexWrap: 'wrap', gap: 12 }}>
           <div>
-            <h1 style={{ fontFamily: 'var(--font-d)', fontWeight: 900, fontSize: 22, color: '#0B1F3A', lineHeight: 1 }}>الأرشيف</h1>
-            <p style={{ fontSize: 12, color: '#374151', marginTop: 5, fontFamily: 'var(--font-b)' }}>
+            <h1 style={{ fontFamily: 'var(--font-d)', fontWeight: 900, fontSize: 22, color: 'var(--text)', lineHeight: 1 }}>الأرشيف</h1>
+            <p style={{ fontSize: 12, color: 'var(--text-muted)', marginTop: 5, fontFamily: 'var(--font-b)' }}>
               {archivedPatients.length} مصاب مؤرشف
             </p>
           </div>
           {/* Search */}
           <div style={{ position: 'relative', width: 280 }}>
-            <span style={{ position: 'absolute', right: 12, top: '50%', transform: 'translateY(-50%)', width: 15, height: 15, color: '#374151', pointerEvents: 'none' }}><Ic.Search /></span>
+            <span style={{ position: 'absolute', right: 12, top: '50%', transform: 'translateY(-50%)', width: 15, height: 15, color: 'var(--text-muted)', pointerEvents: 'none' }}><Ic.Search /></span>
             <input
-              style={{ width: '100%', height: 40, paddingRight: 38, paddingLeft: 13, background: '#2563EB', border: '1px solid rgba(11,31,58,0.18)', borderRadius: 'var(--r-xs)', color: '#0B1F3A', fontFamily: 'var(--font-b)', fontSize: 13, outline: 'none' }}
+              style={{ width: '100%', height: 40, paddingRight: 38, paddingLeft: 13, background: '#1B3158', border: '1px solid rgba(11,31,58,0.18)', borderRadius: 'var(--r-xs)', color: 'var(--text)', fontFamily: 'var(--font-b)', fontSize: 13, outline: 'none' }}
               placeholder="بحث في الأرشيف..."
               value={searchTerm}
               onChange={e => setSearchTerm(e.target.value)}
@@ -85,11 +85,11 @@ const Archive = () => {
         </div>
 
         {/* ── Table ── */}
-        <div className="fu d3" style={{ background: '#2563EB', border: '1px solid rgba(11,31,58,0.12)', borderRadius: 'var(--r)', overflow: 'hidden' }}>
+        <div className="fu d3" style={{ background: '#1B3158', border: '1px solid rgba(11,31,58,0.12)', borderRadius: 'var(--r)', overflow: 'hidden' }}>
           {filtered.length === 0 ? (
             <div style={{ textAlign: 'center', padding: '70px 20px' }}>
               <span style={{ display: 'block', width: 52, height: 52, margin: '0 auto 16px', opacity: .15 }}><Ic.Archive /></span>
-              <p style={{ fontSize: 15, color: '#374151', fontFamily: 'var(--font-b)', fontWeight: 600 }}>
+              <p style={{ fontSize: 15, color: 'var(--text-muted)', fontFamily: 'var(--font-b)', fontWeight: 600 }}>
                 {searchTerm ? 'لا يوجد نتائج مطابقة' : 'الأرشيف فارغ حالياً'}
               </p>
               <p style={{ fontSize: 12, color: 'var(--text-dim)', fontFamily: 'var(--font-b)', marginTop: 6 }}>
@@ -99,15 +99,15 @@ const Archive = () => {
           ) : (
             <table style={{ width: '100%', borderCollapse: 'collapse' }}>
               <thead>
-                <tr style={{ background: '#E5E7EB', borderBottom: '1px solid var(--border)' }}>
+                <tr style={{ background: 'rgba(255,255,255,0.05)', borderBottom: '1px solid var(--border)' }}>
                   {['المصاب', 'الرقم التعريفي', 'الرياضة', 'تاريخ الإضافة', 'استعادة'].map((h, i) => (
-                    <th key={i} style={{ padding: '12px 16px', textAlign: 'right', fontSize: 10, fontWeight: 700, color: '#374151', fontFamily: 'var(--font-b)', letterSpacing: '.06em', textTransform: 'uppercase', whiteSpace: 'nowrap' }}>{h}</th>
+                    <th key={i} style={{ padding: '12px 16px', textAlign: 'right', fontSize: 10, fontWeight: 700, color: 'var(--text-muted)', fontFamily: 'var(--font-b)', letterSpacing: '.06em', textTransform: 'uppercase', whiteSpace: 'nowrap' }}>{h}</th>
                   ))}
                 </tr>
               </thead>
               <tbody>
                 {filtered.map((p, idx) => (
-                  <tr key={p.id} className="rh" style={{ background: '#2563EB', borderBottom: '1px solid var(--border)' }}>
+                  <tr key={p.id} className="rh" style={{ background: '#1B3158', borderBottom: '1px solid var(--border)' }}>
                     {/* Patient */}
                     <td style={{ padding: '13px 16px' }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
@@ -119,17 +119,17 @@ const Archive = () => {
                           filter: 'grayscale(0.4)',
                         }}>{p.name?.charAt(0)}</div>
                         <div>
-                          <p style={{ fontSize: 14, fontWeight: 700, color: '#374151', fontFamily: 'var(--font-b)' }}>{p.name}</p>
+                          <p style={{ fontSize: 14, fontWeight: 700, color: 'var(--text-muted)', fontFamily: 'var(--font-b)' }}>{p.name}</p>
                           {p.injuryType && <p style={{ fontSize: 11, color: 'var(--text-dim)', fontFamily: 'var(--font-b)' }}>{p.injuryType}</p>}
                         </div>
                       </div>
                     </td>
                     {/* ID */}
                     <td style={{ padding: '13px 16px' }}>
-                      <span style={{ fontFamily: 'monospace', fontSize: 11, color: 'var(--text-dim)', background: '#E5E7EB', padding: '3px 8px', borderRadius: 5, letterSpacing: '.04em' }}>{p.id.slice(-8)}</span>
+                      <span style={{ fontFamily: 'monospace', fontSize: 11, color: 'var(--text-dim)', background: 'rgba(255,255,255,0.05)', padding: '3px 8px', borderRadius: 5, letterSpacing: '.04em' }}>{p.id.slice(-8)}</span>
                     </td>
                     {/* Sport */}
-                    <td style={{ padding: '13px 16px', fontSize: 13, color: '#374151', fontFamily: 'var(--font-b)' }}>{p.sport || '—'}</td>
+                    <td style={{ padding: '13px 16px', fontSize: 13, color: 'var(--text-muted)', fontFamily: 'var(--font-b)' }}>{p.sport || '—'}</td>
                     {/* Date */}
                     <td style={{ padding: '13px 16px', fontSize: 12, color: 'var(--text-dim)', fontFamily: 'var(--font-b)' }}>
                       {p.createdAt ? new Date(p.createdAt).toLocaleDateString('ar-EG') : '—'}

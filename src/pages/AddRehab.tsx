@@ -7,7 +7,7 @@ import { useNavigate } from 'react-router-dom';
 
 const CSS = `
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@400;500;700&display=swap');
-:root{--bg:#F3F4F6;--surface:#FFFFFF;--surface2:#E5E7EB;--surface3:#D1D5DB;--border:rgba(11,31,58,0.12);--border2:rgba(11,31,58,0.18);--gold:#2563EB;--gold-b:#2563EB;--blue:#2563EB;--teal:#10B981;--danger:#EF4444;--warning:#F59E0B;--success:#10B981;--text:#0B1F3A;--text-muted:#6B7280;--font-d:'Cairo',sans-serif;--font-b:'Tajawal',sans-serif;--r:16px;--r-sm:10px;--r-xs:7px;}
+:root{--bg:#0B1426;--surface:#142442;--surface2:#1B3158;--surface3:#264174;--border:rgba(255,255,255,0.08);--border2:rgba(255,255,255,0.12);--gold:#5D8B37;--gold-b:#5D8B37;--gold-dim:rgba(93,139,55,0.15);--blue:#5D8B37;--teal:#5D8B37;--danger:#EF4444;--warning:#FBBF24;--success:#5D8B37;--info:#5D8B37;--text:#FFFFFF;--text-muted:rgba(255,255,255,0.6);--font-d:'Cairo',sans-serif;--font-b:'Tajawal',sans-serif;--r:16px;--r-sm:10px;--r-xs:7px;}
 *,*::before,*::after{box-sizing:border-box;}
 .ar-root{font-family:var(--font-b);color:var(--text);direction:rtl;}
 @keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
@@ -101,10 +101,10 @@ const AddRehab = () => {
             </svg>
           </div>
           <div>
-            <h1 style={{ fontFamily: 'var(--font-d)', fontWeight: 900, fontSize: 26, color: '#0B1F3A', margin: 0 }}>
+            <h1 style={{ fontFamily: 'var(--font-d)', fontWeight: 900, fontSize: 26, color: 'var(--text)', margin: 0 }}>
               إضافة جلسة جديدة
             </h1>
-            <p style={{ color: '#374151', fontSize: 13, margin: '4px 0 0' }}>
+            <p style={{ color: 'var(--text-muted)', fontSize: 13, margin: '4px 0 0' }}>
               إضافة جلسة تأهيلية جديدة للمصاب
             </p>
           </div>
@@ -113,20 +113,20 @@ const AddRehab = () => {
         {/* Form */}
         <form onSubmit={handleSubmit} className="fu" style={{ maxWidth: 800 }}>
           <div style={{
-            background: '#FFFFFF', border: '1px solid rgba(11,31,58,0.12)',
+            background: 'var(--surface)', border: '1px solid rgba(11,31,58,0.12)',
             borderRadius: 16, padding: 24
           }}>
             {/* Patient Selection */}
             <div style={{ marginBottom: 24 }}>
-              <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', marginBottom: 8, display: 'block' }}>
+              <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 8, display: 'block' }}>
                 اختيار المصاب *
               </label>
               <select
                 value={form.patientId}
                 onChange={(e) => setForm({ ...form, patientId: e.target.value })}
                 style={{
-                  width: '100%', height: 48, padding: '0 16px', background: '#E5E7EB',
-                  border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: '#0B1F3A',
+                  width: '100%', height: 48, padding: '0 16px', background: 'rgba(255,255,255,0.05)',
+                  border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: 'var(--text)',
                   fontFamily: 'var(--font-b)', fontSize: 14, outline: 'none'
                 }}
               >
@@ -139,7 +139,7 @@ const AddRehab = () => {
 
             {/* Exercise Name */}
             <div style={{ marginBottom: 24 }}>
-              <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', marginBottom: 8, display: 'block' }}>
+              <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 8, display: 'block' }}>
                 اسم التمرين / النشاط
               </label>
               <input
@@ -148,8 +148,8 @@ const AddRehab = () => {
                 onChange={(e) => setForm({ ...form, exercise: e.target.value })}
                 placeholder="مثال: تقوية العضلة الرباعية"
                 style={{
-                  width: '100%', height: 48, padding: '0 16px', background: '#E5E7EB',
-                  border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: '#0B1F3A',
+                  width: '100%', height: 48, padding: '0 16px', background: 'rgba(255,255,255,0.05)',
+                  border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: 'var(--text)',
                   fontFamily: 'var(--font-b)', fontSize: 14, outline: 'none'
                 }}
               />
@@ -158,7 +158,7 @@ const AddRehab = () => {
             {/* Sets, Reps, Intensity */}
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 16, marginBottom: 24 }}>
               <div>
-                <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', marginBottom: 8, display: 'block' }}>
+                <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 8, display: 'block' }}>
                   المجموعات
                 </label>
                 <input
@@ -166,14 +166,14 @@ const AddRehab = () => {
                   value={form.sets}
                   onChange={(e) => setForm({ ...form, sets: parseInt(e.target.value) || 0 })}
                   style={{
-                    width: '100%', height: 48, padding: '0 16px', background: '#E5E7EB',
-                    border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: '#0B1F3A',
+                    width: '100%', height: 48, padding: '0 16px', background: 'rgba(255,255,255,0.05)',
+                    border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: 'var(--text)',
                     fontFamily: 'var(--font-b)', fontSize: 14, outline: 'none'
                   }}
                 />
               </div>
               <div>
-                <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', marginBottom: 8, display: 'block' }}>
+                <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 8, display: 'block' }}>
                   التكرارات
                 </label>
                 <input
@@ -181,14 +181,14 @@ const AddRehab = () => {
                   value={form.reps}
                   onChange={(e) => setForm({ ...form, reps: parseInt(e.target.value) || 0 })}
                   style={{
-                    width: '100%', height: 48, padding: '0 16px', background: '#E5E7EB',
-                    border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: '#0B1F3A',
+                    width: '100%', height: 48, padding: '0 16px', background: 'rgba(255,255,255,0.05)',
+                    border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: 'var(--text)',
                     fontFamily: 'var(--font-b)', fontSize: 14, outline: 'none'
                   }}
                 />
               </div>
               <div>
-                <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', marginBottom: 8, display: 'block' }}>
+                <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 8, display: 'block' }}>
                   الشدة (1-10)
                 </label>
                 <input
@@ -198,8 +198,8 @@ const AddRehab = () => {
                   min={1}
                   max={10}
                   style={{
-                    width: '100%', height: 48, padding: '0 16px', background: '#E5E7EB',
-                    border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: '#0B1F3A',
+                    width: '100%', height: 48, padding: '0 16px', background: 'rgba(255,255,255,0.05)',
+                    border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: 'var(--text)',
                     fontFamily: 'var(--font-b)', fontSize: 14, outline: 'none'
                   }}
                 />
@@ -209,7 +209,7 @@ const AddRehab = () => {
             {/* Date & Time */}
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, marginBottom: 24 }}>
               <div>
-                <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', marginBottom: 8, display: 'block' }}>
+                <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 8, display: 'block' }}>
                   التاريخ
                 </label>
                 <input
@@ -217,14 +217,14 @@ const AddRehab = () => {
                   value={form.date}
                   onChange={(e) => setForm({ ...form, date: e.target.value })}
                   style={{
-                    width: '100%', height: 48, padding: '0 16px', background: '#E5E7EB',
-                    border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: '#0B1F3A',
+                    width: '100%', height: 48, padding: '0 16px', background: 'rgba(255,255,255,0.05)',
+                    border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: 'var(--text)',
                     fontFamily: 'var(--font-b)', fontSize: 14, outline: 'none'
                   }}
                 />
               </div>
               <div>
-                <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', marginBottom: 8, display: 'block' }}>
+                <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 8, display: 'block' }}>
                   الوقت
                 </label>
                 <input
@@ -232,8 +232,8 @@ const AddRehab = () => {
                   value={form.time}
                   onChange={(e) => setForm({ ...form, time: e.target.value })}
                   style={{
-                    width: '100%', height: 48, padding: '0 16px', background: '#E5E7EB',
-                    border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: '#0B1F3A',
+                    width: '100%', height: 48, padding: '0 16px', background: 'rgba(255,255,255,0.05)',
+                    border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: 'var(--text)',
                     fontFamily: 'var(--font-b)', fontSize: 14, outline: 'none'
                   }}
                 />
@@ -242,7 +242,7 @@ const AddRehab = () => {
 
             {/* Pain Level */}
             <div style={{ marginBottom: 24 }}>
-              <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', marginBottom: 12, display: 'block' }}>
+              <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 12, display: 'block' }}>
                 مستوى الألم (VAS): {form.painLevel}
               </label>
               <input
@@ -253,7 +253,7 @@ const AddRehab = () => {
                 max={10}
                 style={{ width: '100%', accentColor: 'var(--gold)' }}
               />
-              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 11, color: '#374151', marginTop: 4 }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 11, color: 'var(--text-muted)', marginTop: 4 }}>
                 <span>لا ألم</span>
                 <span>ألم شديد</span>
               </div>
@@ -261,7 +261,7 @@ const AddRehab = () => {
 
             {/* Notes */}
             <div style={{ marginBottom: 24 }}>
-              <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', marginBottom: 8, display: 'block' }}>
+              <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 8, display: 'block' }}>
                 ملاحظات
               </label>
               <textarea
@@ -270,8 +270,8 @@ const AddRehab = () => {
                 rows={3}
                 placeholder="ملاحظات حول الجلسة..."
                 style={{
-                  width: '100%', padding: 16, background: '#E5E7EB',
-                  border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: '#0B1F3A',
+                  width: '100%', padding: 16, background: 'rgba(255,255,255,0.05)',
+                  border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: 'var(--text)',
                   fontFamily: 'var(--font-b)', fontSize: 14, outline: 'none', resize: 'vertical'
                 }}
               />
@@ -298,8 +298,8 @@ const AddRehab = () => {
                 onClick={() => navigate('/rehab')}
                 style={{
                   display: 'flex', alignItems: 'center', gap: 8,
-                  background: '#E5E7EB', border: '1px solid rgba(11,31,58,0.18)',
-                  borderRadius: 10, padding: '14px 28px', color: '#374151',
+                  background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(11,31,58,0.18)',
+                  borderRadius: 10, padding: '14px 28px', color: 'var(--text-muted)',
                   fontFamily: 'var(--font-b)', fontWeight: 700, fontSize: 14, cursor: 'pointer'
                 }}
               >

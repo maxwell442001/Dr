@@ -7,7 +7,7 @@ import { showSuccess, showError } from '@/utils/toast';
 
 const CSS = `
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@400;500;700&display=swap');
-:root{--bg:#F3F4F6;--surface:#FFFFFF;--surface2:#E5E7EB;--surface3:#D1D5DB;--border:rgba(11,31,58,0.12);--border2:rgba(11,31,58,0.18);--gold:#2563EB;--gold-b:#2563EB;--blue:#2563EB;--teal:#10B981;--danger:#EF4444;--warning:#F59E0B;--success:#10B981;--text:#0B1F3A;--text-muted:#6B7280;--font-d:'Cairo',sans-serif;--font-b:'Tajawal',sans-serif;--r:16px;--r-sm:10px;--r-xs:7px;}
+:root{--bg:#0B1426;--surface:#142442;--surface2:#1B3158;--surface3:#264174;--border:rgba(255,255,255,0.08);--border2:rgba(255,255,255,0.12);--gold:#5D8B37;--gold-b:#5D8B37;--gold-dim:rgba(93,139,55,0.15);--blue:#5D8B37;--teal:#5D8B37;--danger:#EF4444;--warning:#FBBF24;--success:#5D8B37;--info:#5D8B37;--text:#FFFFFF;--text-muted:rgba(255,255,255,0.6);--font-d:'Cairo',sans-serif;--font-b:'Tajawal',sans-serif;--r:16px;--r-sm:10px;--r-xs:7px;}
 *,*::before,*::after{box-sizing:border-box;}
 .rh-root{font-family:var(--font-b);color:var(--text);direction:rtl;}
 @keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
@@ -40,7 +40,7 @@ const Rehab = () => {
     padding: '10px 12px',
     borderRadius: 'var(--r-sm)',
     border: '1px solid rgba(11,31,58,0.12)',
-    color: '#0B1F3A',
+    color: 'var(--text)',
     fontFamily: 'var(--font-b)',
     fontSize: 13,
     outline: 'none',
@@ -82,14 +82,14 @@ const Rehab = () => {
         {/* ── Header ── */}
         <div className="fu d1" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 28, flexWrap: 'wrap', gap: 12 }}>
           <div>
-            <h1 style={{ fontFamily: 'var(--font-d)', fontWeight: 900, fontSize: 22, color: '#0B1F3A', lineHeight: 1 }}>سجل الجلسات</h1>
-            <p style={{ fontSize: 12, color: '#374151', marginTop: 5, fontFamily: 'var(--font-b)' }}>{filteredSessions.length} جلسة مسجلة</p>
+            <h1 style={{ fontFamily: 'var(--font-d)', fontWeight: 900, fontSize: 22, color: 'var(--text)', lineHeight: 1 }}>سجل الجلسات</h1>
+            <p style={{ fontSize: 12, color: 'var(--text-muted)', marginTop: 5, fontFamily: 'var(--font-b)' }}>{filteredSessions.length} جلسة مسجلة</p>
           </div>
           <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
             <div style={{ position: 'relative', width: 320 }}>
-              <span style={{ position: 'absolute', right: 12, top: '50%', transform: 'translateY(-50%)', width: 15, height: 15, color: '#374151', pointerEvents: 'none' }}><Ic.Search /></span>
+              <span style={{ position: 'absolute', right: 12, top: '50%', transform: 'translateY(-50%)', width: 15, height: 15, color: 'var(--text-muted)', pointerEvents: 'none' }}><Ic.Search /></span>
               <input
-                style={{ ...inp, background: '#2563EB', paddingRight: 38 }}
+                style={{ ...inp, background: '#1B3158', paddingRight: 38 }}
                 placeholder="بحث بالاسم، التمرين، الملاحظات، أو ID..."
                 value={searchTerm}
                 onChange={e => setSearchTerm(e.target.value)}
@@ -111,7 +111,7 @@ const Rehab = () => {
                     alignItems: 'center',
                     justifyContent: 'center',
                     cursor: 'pointer',
-                    color: '#374151',
+                    color: 'var(--text-muted)',
                     fontSize: 12
                   }}
                 >
@@ -128,33 +128,33 @@ const Rehab = () => {
             { label: 'إجمالي الجلسات', val: sessions.length, color: 'var(--blue)' },
             { label: 'نتائج البحث', val: filteredSessions.length, color: 'var(--gold)' },
           ].map((st, i) => (
-            <div key={i} className="hl" style={{ background: '#2563EB', border: '1px solid rgba(11,31,58,0.12)', borderRadius: 'var(--r)', padding: '16px 18px' }}>
-              <p style={{ fontSize: 11, color: '#374151', fontFamily: 'var(--font-b)', marginBottom: 6 }}>{st.label}</p>
+            <div key={i} className="hl" style={{ background: '#1B3158', border: '1px solid rgba(11,31,58,0.12)', borderRadius: 'var(--r)', padding: '16px 18px' }}>
+              <p style={{ fontSize: 11, color: 'var(--text-muted)', fontFamily: 'var(--font-b)', marginBottom: 6 }}>{st.label}</p>
               <p style={{ fontFamily: 'var(--font-d)', fontWeight: 900, fontSize: 22, color: st.color }}>{st.val}</p>
             </div>
           ))}
         </div>
 
         {/* ── Sessions table ── */}
-        <div className="fu d3" style={{ background: '#2563EB', border: '1px solid rgba(11,31,58,0.12)', borderRadius: 'var(--r)', overflow: 'hidden' }}>
+        <div className="fu d3" style={{ background: '#1B3158', border: '1px solid rgba(11,31,58,0.12)', borderRadius: 'var(--r)', overflow: 'hidden' }}>
           {filteredSessions.length === 0 ? (
-            <div style={{ textAlign: 'center', padding: '60px 20px', color: '#374151' }}>
+            <div style={{ textAlign: 'center', padding: '60px 20px', color: 'var(--text-muted)' }}>
               <span style={{ display: 'block', width: 44, height: 44, margin: '0 auto 14px', opacity: .2 }}><Ic.Activity /></span>
               <p style={{ fontSize: 14, fontFamily: 'var(--font-b)' }}>لا توجد جلسات مسجلة حالياً</p>
             </div>
           ) : (
             <table style={{ width: '100%', borderCollapse: 'collapse' }}>
               <thead>
-                <tr style={{ background: '#E5E7EB', borderBottom: '1px solid var(--border)' }}>
+                <tr style={{ background: 'rgba(255,255,255,0.05)', borderBottom: '1px solid var(--border)' }}>
                   {['التاريخ', 'المصاب', 'التمرين', 'الباقة', 'سعر الجلسة', 'التعليق', ''].map((h, i) => (
-                    <th key={i} style={{ padding: '12px 14px', textAlign: 'right', fontSize: 10, fontWeight: 700, color: '#374151', fontFamily: 'var(--font-b)', letterSpacing: '.06em', textTransform: 'uppercase', whiteSpace: 'nowrap' }}>{h}</th>
+                    <th key={i} style={{ padding: '12px 14px', textAlign: 'right', fontSize: 10, fontWeight: 700, color: 'var(--text-muted)', fontFamily: 'var(--font-b)', letterSpacing: '.06em', textTransform: 'uppercase', whiteSpace: 'nowrap' }}>{h}</th>
                   ))}
                 </tr>
               </thead>
               <tbody>
                 {filteredSessions.map(s => (
-                  <tr key={s.id} className="rh" style={{ background: '#2563EB', borderBottom: '1px solid var(--border)' }}>
-                    <td style={{ padding: '12px 14px', fontSize: 12, color: '#374151', fontFamily: 'var(--font-b)', whiteSpace: 'nowrap' }}>
+                  <tr key={s.id} className="rh" style={{ background: '#1B3158', borderBottom: '1px solid var(--border)' }}>
+                    <td style={{ padding: '12px 14px', fontSize: 12, color: 'var(--text-muted)', fontFamily: 'var(--font-b)', whiteSpace: 'nowrap' }}>
                       {new Date(s.date).toLocaleDateString('ar-EG')}
                     </td>
                     <td style={{ padding: '12px 14px' }}>
@@ -182,7 +182,7 @@ const Rehab = () => {
                         </Link>
                       </div>
                     </td>
-                    <td style={{ padding: '12px 14px', fontSize: 13, color: '#0B1F3A', fontFamily: 'var(--font-b)', fontWeight: 600 }}>{s.exercise}</td>
+                    <td style={{ padding: '12px 14px', fontSize: 13, color: 'var(--text)', fontFamily: 'var(--font-b)', fontWeight: 600 }}>{s.exercise}</td>
                     <td style={{ padding: '12px 14px' }}>
                       {s.isPackageSession ? (
                         <span style={{ padding: '3px 10px', borderRadius: 99, fontSize: 11, fontWeight: 700, background: 'var(--gold-dim)', color: 'var(--gold)', fontFamily: 'var(--font-b)' }}>باقة ✓</span>
@@ -193,7 +193,7 @@ const Rehab = () => {
                     <td style={{ padding: '12px 14px', fontFamily: 'var(--font-d)', fontWeight: 700, fontSize: 13, color: s.price && !s.isPackageSession ? 'var(--success)' : 'var(--text-muted)', whiteSpace: 'nowrap' }}>
                       {s.price ? `${s.price} ج.م` : '—'}
                     </td>
-                    <td style={{ padding: '12px 14px', fontSize: 12, color: '#374151', fontFamily: 'var(--font-b)', maxWidth: '250px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={s.notes}>
+                    <td style={{ padding: '12px 14px', fontSize: 12, color: 'var(--text-muted)', fontFamily: 'var(--font-b)', maxWidth: '250px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={s.notes}>
                       {s.notes || '—'}
                     </td>
                     <td style={{ padding: '12px 14px', textAlign: 'center' }}>

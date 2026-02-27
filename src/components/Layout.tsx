@@ -1,27 +1,35 @@
 "use client";
 
-import React, { useRef, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import React, { useState } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
   Users, Activity, CreditCard, Archive,
-  LayoutDashboard, DatabaseBackup, FileUp, Shield, LogOut,
-  Search, Calendar, Bell, Settings, FileDown, Download, Check
+  LayoutDashboard, Shield, LogOut,
+  Search, Calendar, Bell, Settings, Download
 } from 'lucide-react';
-import { exportElementToPDF } from '@/utils/pdf-export';
-import { useNavigate } from 'react-router-dom';
-import { cn } from '@/lib/utils';
-import { saveDB, getDB, getEgyptDate } from '@/lib/db';
-import { showSuccess, showError } from '@/utils/toast';
-import { isSuperAdmin, clearAdminSession, getCurrentAdmin } from '@/lib/admin-auth';
+import { showSuccess } from '@/utils/toast';
+import { clearAdminSession, getCurrentAdmin } from '@/lib/admin-auth';
+import AIChatWidget from '@/components/AIChatWidget';
+import { PWAInstallBanner } from '@/components/PWAInstall';
 import { usePWAInstall } from '@/hooks/usePWAInstall';
+import NotificationCenter from '@/components/NotificationCenter';
+import { useNotifications } from '@/hooks/use-notifications';
+
+interface MenuItem {
+  icon: React.ElementType;
+  label: string;
+  path: string;
+  subItems?: { label: string; path: string }[];
+}
 
 const Layout = ({ children }: { children: React.ReactNode }) => {
   const location = useLocation();
   const navigate = useNavigate();
-  const fileInputRef = useRef<HTMLInputElement>(null);
   const [searchQuery, setSearchQuery] = useState('');
   const currentAdmin = getCurrentAdmin();
-  const { installPromptVisible, isInstalled, handleInstall, handleDismiss } = usePWAInstall();
+  const { isInstalled, handleInstall } = usePWAInstall();
+  const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
+  const { unreadCount } = useNotifications();
 
   const handleLogout = () => {
     clearAdminSession();
@@ -37,80 +45,44 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
     }
   };
 
-  const menuItems = [
+
+
+  const menuItems: MenuItem[] = [
     { icon: LayoutDashboard, label: 'لوحة التحكم', path: '/' },
-    {
-      icon: Users, label: 'المصابون', path: '/patients', subItems: [
-        { label: 'إضافة مصاب جديد', path: '/patients/add' },
-        { label: 'قائمة المصابين', path: '/patients' },
-      ]
-    },
-    {
-      icon: Activity, label: 'الجلسات', path: '/rehab', subItems: [
-        { label: 'سجل الجلسات اليومي', path: '/rehab/daily' },
-        { label: 'جدول الجلسات', path: '/rehab' },
-      ]
-    },
-    {
-      icon: CreditCard, label: 'النظام المالي', path: '/finance', subItems: [
-        { label: 'التقارير المـالية', path: '/finance' },
-      ]
-    },
+    { icon: Users, label: 'قائمة المصابين', path: '/patients' },
+    { icon: Activity, label: 'الجلسات والتمارين', path: '/rehab' },
+    { icon: Calendar, label: 'المواعيد والحضور', path: '/calendar' },
+    { icon: CreditCard, label: 'المالية والفواتير', path: '/finance' },
     { icon: Archive, label: 'الأرشيف', path: '/archive' },
     { icon: Settings, label: 'الإعدادات', path: '/settings' },
   ];
 
-  const isSuperAdminUser = isSuperAdmin();
+  menuItems.push({ icon: Shield, label: 'إدارة المسؤولين', path: '/admin' });
 
-  if (isSuperAdminUser) {
-    menuItems.push({ icon: Shield, label: 'إدارة المسؤولين', path: '/admin' });
-  }
-
-  const handleExport = () => {
-    const data = localStorage.getItem('rehab_pro_db');
-    const blob = new Blob([data || ''], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `rehab-backup-${getEgyptDate()}.json`;
-    a.click();
-    showSuccess('تم تصدير النسخة الاحتياطية بنجاح');
-  };
-
-  const handleImport = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
-    if (file) {
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        try {
-          const content = e.target?.result as string;
-          JSON.parse(content);
-          localStorage.setItem('rehab_pro_db', content);
-          showSuccess('تم استيراد البيانات بنجاح! سيتم تحديث الصفحة.');
-          setTimeout(() => window.location.reload(), 1500);
-        } catch (err) {
-          showError('ملف غير صالح');
-        }
-      };
-      reader.readAsText(file);
-    }
-  };
 
   return (
-    <div className="flex min-h-screen font-sans" dir="rtl" style={{ background: '#F3F4F6' }}>
-      <aside className="w-64 flex flex-col shadow-lg" style={{ background: '#0B1F3A', borderLeft: '1px solid rgba(255,255,255,0.08)' }}>
-        <div className="p-6" style={{ textAlign: 'center', borderBottom: '1px solid rgba(255,255,255,0.1)' }}>
-          <div style={{ marginBottom: 8 }}>
-            <img
-              src="/logo2.png"
-              alt="Logo"
-              style={{ width: "180px", height: "180px" }}
-              onError={(e) => {
-                (e.target as HTMLImageElement).style.display = 'none';
-              }}
-            />
+    <div className="flex h-screen bg-[#F3F4F6] font-tajawal rtl" dir="rtl">
+      {/* Sidebar */}
+      <aside style={{
+        width: 280,
+        background: '#0B1F3A',
+        color: '#FFFFFF',
+        flexShrink: 0,
+        display: 'flex',
+        flexDirection: 'column',
+        boxShadow: '4px 0 20px rgba(0,0,0,0.1)'
+      }}>
+        <div style={{ padding: '32px 24px', borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 8 }}>
+            <div style={{ width: 42, height: 42, background: '#2563EB', borderRadius: 12, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <Activity className="w-6 h-6 text-white" />
+            </div>
+            <div>
+              <span style={{ display: 'block', fontSize: 18, fontWeight: 900, fontFamily: 'Cairo', letterSpacing: -0.5 }}>REHAB PRO</span>
+              <span style={{ fontSize: 10, color: '#2563EB', fontWeight: 700, textTransform: 'uppercase' }}>Performance Center</span>
+            </div>
           </div>
-          <h1 style={{ fontSize: 13, fontWeight: 700, color: 'rgba(255,255,255,0.8)', lineHeight: 1.5, marginTop: 8 }}>
+          <h1 style={{ fontSize: 12, color: 'rgba(255,255,255,0.5)', fontWeight: 500, lineHeight: 1.4 }}>
             DR.Mohammed Elhamady Rehab & performance specialist
           </h1>
         </div>
@@ -125,11 +97,11 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
                   style={{
                     display: 'flex', alignItems: 'center', gap: 12, padding: '10px 16px',
                     borderRadius: 10, transition: 'all 0.2s ease',
-                    background: isActive ? 'rgba(37,99,235,0.2)' : 'transparent',
-                    color: isActive ? '#FFFFFF' : 'rgba(255,255,255,0.65)',
-                    fontWeight: isActive ? 600 : 400,
+                    background: isActive ? '#5D8B37' : 'transparent',
+                    color: '#FFFFFF',
+                    fontWeight: isActive ? 700 : 400,
                     fontSize: 14,
-                    borderRight: isActive ? '3px solid #2563EB' : '3px solid transparent'
+                    borderRight: isActive ? '4px solid #FFFFFF' : '3px solid transparent'
                   }}
                   onMouseEnter={(e) => { if (!isActive) e.currentTarget.style.background = 'rgba(255,255,255,0.06)'; }}
                   onMouseLeave={(e) => { if (!isActive) e.currentTarget.style.background = 'transparent'; }}
@@ -144,16 +116,14 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
                         key={idx}
                         to={subItem.path}
                         style={{
-                          display: 'flex', alignItems: 'center', gap: 8, padding: '8px 12px',
-                          fontSize: 13, borderRadius: 8, transition: 'all 0.2s ease',
-                          color: location.pathname + location.search === subItem.path ? '#60A5FA' : 'rgba(255,255,255,0.5)',
-                          fontWeight: location.pathname + location.search === subItem.path ? 600 : 400
+                          display: 'block',
+                          padding: '8px 16px',
+                          fontSize: 13,
+                          color: location.pathname === subItem.path ? '#2563EB' : 'rgba(255,255,255,0.6)',
+                          fontWeight: location.pathname === subItem.path ? 600 : 400,
+                          transition: 'all 0.2s'
                         }}
                       >
-                        <span style={{
-                          width: 6, height: 6, borderRadius: '50%',
-                          background: location.pathname + location.search === subItem.path ? '#2563EB' : 'rgba(255,255,255,0.25)'
-                        }} />
                         {subItem.label}
                       </Link>
                     ))}
@@ -165,25 +135,13 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
         </nav>
 
         <div style={{ padding: 16, borderTop: '1px solid rgba(255,255,255,0.08)' }} className="space-y-1">
-          <button onClick={handleExport} style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '8px 16px', width: '100%', fontSize: 13, color: 'rgba(255,255,255,0.6)', background: 'transparent', border: 'none', borderRadius: 8, cursor: 'pointer', transition: 'all 0.2s ease' }}
-            onMouseEnter={e => e.currentTarget.style.background = 'rgba(255,255,255,0.06)'}
-            onMouseLeave={e => e.currentTarget.style.background = 'transparent'}>
-            <DatabaseBackup className="w-4 h-4" />
-            تصدير البيانات
-          </button>
-          <button onClick={() => fileInputRef.current?.click()} style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '8px 16px', width: '100%', fontSize: 13, color: 'rgba(255,255,255,0.6)', background: 'transparent', border: 'none', borderRadius: 8, cursor: 'pointer', transition: 'all 0.2s ease' }}
-            onMouseEnter={e => e.currentTarget.style.background = 'rgba(255,255,255,0.06)'}
-            onMouseLeave={e => e.currentTarget.style.background = 'transparent'}>
-            <FileUp className="w-4 h-4" />
-            استيراد بيانات
-          </button>
-          <input type="file" ref={fileInputRef} onChange={handleImport} className="hidden" accept=".json" />
+
 
           {/* PWA Install Button - Sidebar */}
           {!isInstalled && (
             <button
               onClick={handleInstall}
-              style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, padding: '10px 16px', width: '100%', fontSize: 13, color: '#fff', background: '#2563EB', border: 'none', borderRadius: 8, cursor: 'pointer', fontWeight: 600 }}
+              style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, padding: '10px 16px', width: '100%', fontSize: 13, color: '#fff', background: '#5D8B37', border: 'none', borderRadius: 8, cursor: 'pointer', fontWeight: 600 }}
               title="تثبيت التطبيق"
             >
               <Download className="w-4 h-4" />
@@ -193,58 +151,88 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
 
           <button
             onClick={handleLogout}
-            style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '8px 16px', width: '100%', fontSize: 13, color: '#F87171', background: 'transparent', border: 'none', borderRadius: 8, cursor: 'pointer', transition: 'all 0.2s ease', marginTop: 8 }}
-            onMouseEnter={e => e.currentTarget.style.background = 'rgba(248,113,113,0.1)'}
+            style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '10px 16px', width: '100%', fontSize: 13, color: '#EF4444', background: 'transparent', border: 'none', borderRadius: 8, cursor: 'pointer', fontWeight: 600, transition: 'all 0.2s' }}
+            onMouseEnter={e => e.currentTarget.style.background = 'rgba(239,68,68,0.1)'}
             onMouseLeave={e => e.currentTarget.style.background = 'transparent'}
           >
             <LogOut className="w-4 h-4" />
             تسجيل الخروج
           </button>
         </div>
-      </aside>
 
-      <main className="flex-1 overflow-auto">
-        <header style={{ height: 64, background: '#FFFFFF', borderBottom: '1px solid rgba(11,31,58,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 32px', position: 'sticky', top: 0, zIndex: 10, boxShadow: '0 1px 8px rgba(11,31,58,0.06)' }}>
-          <h2 style={{ fontSize: 18, fontWeight: 700, color: '#0B1F3A', margin: 0 }}>
-            {menuItems.find(i => i.path === location.pathname)?.label || 'التفاصيل'}
-          </h2>
-
-          <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-            <form onSubmit={handleSearch} style={{ position: 'relative' }}>
-              <input
-                type="text"
-                placeholder="بحث عن مصاب..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                style={{ width: 240, padding: '8px 16px 8px 40px', fontSize: 13, border: '1px solid rgba(11,31,58,0.15)', borderRadius: 8, outline: 'none', color: '#0B1F3A', background: '#F3F4F6' }}
-              />
-              <Search style={{ width: 16, height: 16, position: 'absolute', left: 12, top: '50%', transform: 'translateY(-50%)', color: '#9CA3AF' }} />
-            </form>
-
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-              <button
-                onClick={() => exportElementToPDF('main-content', `report-${getEgyptDate()}`)}
-                style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '7px 14px', background: '#F3F4F6', color: '#374151', fontSize: 13, borderRadius: 8, border: '1px solid rgba(11,31,58,0.12)', cursor: 'pointer' }}
-                title="تحميل التقرير (PDF)"
-              >
-                <FileDown style={{ width: 16, height: 16 }} />
-                PDF
-              </button>
+        {currentAdmin && (
+          <div style={{ padding: '16px 24px', background: 'rgba(0,0,0,0.2)', display: 'flex', alignItems: 'center', gap: 12 }}>
+            <div style={{ width: 36, height: 36, background: '#2563EB', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 14, fontWeight: 700 }}>
+              {currentAdmin.username[0].toUpperCase()}
             </div>
-
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, color: '#374151' }}>
-              <div style={{ width: 34, height: 34, background: '#0B1F3A', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <span style={{ color: '#FFFFFF', fontWeight: 700, fontSize: 14 }}>
-                  {currentAdmin?.username?.charAt(0).toUpperCase() || 'A'}
-                </span>
-              </div>
-              <span className="hidden md:inline">{currentAdmin?.username || 'Admin'}</span>
+            <div style={{ flex: 1, overflow: 'hidden' }}>
+              <p style={{ margin: 0, fontSize: 13, fontWeight: 700, color: '#FFFFFF', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                {currentAdmin.username}
+              </p>
+              <p style={{ margin: 0, fontSize: 11, color: 'rgba(255,255,255,0.5)', textTransform: 'capitalize' }}>
+                Admin
+              </p>
             </div>
           </div>
+        )}
+      </aside>
+
+      {/* Main Content */}
+      <main className="flex-1 overflow-y-auto bg-[#F3F4F6] relative">
+        {/* Header Bar */}
+        <header style={{
+          height: 70,
+          background: '#FFFFFF',
+          borderBottom: '1px solid #E5E7EB',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          padding: '0 32px',
+          position: 'sticky',
+          top: 0,
+          zIndex: 10
+        }}>
+          <form onSubmit={handleSearch} style={{ flex: 1, maxWidth: 500, position: 'relative' }}>
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 w-4 h-4" />
+            <input
+              type="text"
+              placeholder="البحث عن مريض بالاسم أو الكود..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              style={{
+                width: '100%', padding: '10px 10px 10px 40px', background: '#F9FAFB',
+                border: '1px solid #E5E7EB', borderRadius: 12, fontSize: 14, outline: 'none'
+              }}
+            />
+          </form>
+
+          <div style={{ display: 'flex', alignItems: 'center', gap: 16, position: 'relative' }}>
+            <button
+              onClick={() => setIsNotificationsOpen(!isNotificationsOpen)}
+              style={{ position: 'relative', width: 40, height: 40, borderRadius: 10, background: '#F9FAFB', border: '1px solid #E5E7EB', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#6B7280' }}
+            >
+              <Bell className="w-5 h-5" />
+              {unreadCount > 0 && (
+                <span style={{ position: 'absolute', top: 10, right: 10, width: 8, height: 8, background: '#EF4444', border: '2px solid #FFFFFF', borderRadius: '50%' }}></span>
+              )}
+            </button>
+            <NotificationCenter isOpen={isNotificationsOpen} onClose={() => setIsNotificationsOpen(false)} />
+            <div style={{ width: 1, height: 24, background: '#E5E7EB' }}></div>
+            <button
+              onClick={() => navigate('/settings')}
+              style={{ padding: '8px 16px', borderRadius: 10, background: '#F9FAFB', border: '1px solid #E5E7EB', display: 'flex', alignItems: 'center', gap: 8, color: '#374151', fontSize: 14, fontWeight: 500 }}
+            >
+              <Settings className="w-4 h-4" />
+              الإعدادات
+            </button>
+          </div>
         </header>
+
         <div id="main-content" className="p-8">{children}</div>
       </main>
-    </div >
+      <AIChatWidget />
+      <PWAInstallBanner />
+    </div>
   );
 };
 

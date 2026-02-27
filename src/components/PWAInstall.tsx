@@ -1,10 +1,10 @@
-import { useState, useEffect } from 'react';
-import { Download, Check } from 'lucide-react';
+"use client";
+import React from 'react';
+import { Download, X, Share, PlusSquare, Check } from 'lucide-react';
 import { usePWAInstall } from '@/hooks/usePWAInstall';
 
 export const PWAInstallButton = () => {
-  const { installPromptVisible, isInstalled, handleInstall, handleDismiss } = usePWAInstall();
-  const [showInstallInfo, setShowInstallInfo] = useState(false);
+  const { installPromptVisible, isInstalled, handleInstall } = usePWAInstall();
 
   if (!installPromptVisible && !isInstalled) {
     return null;
@@ -12,48 +12,156 @@ export const PWAInstallButton = () => {
 
   if (isInstalled) {
     return (
-      <div className="flex items-center gap-2 text-green-600 text-sm px-4 py-2 bg-green-50 rounded-lg border border-green-200">
-        <Check className="w-4 h-4" />
+      <div style={{
+        display: 'flex', alignItems: 'center', gap: 8, color: '#5D8B37',
+        fontSize: 14, fontWeight: 700, background: 'rgba(93,139,55,0.1)',
+        padding: '10px 16px', borderRadius: 10, border: '1px solid rgba(93,139,55,0.2)'
+      }}>
+        <Check size={18} />
         التطبيق مثبت ✓
       </div>
     );
   }
 
   return (
-    <div className="relative">
-      <button
-        onClick={handleInstall}
-        className="flex items-center gap-2 px-4 py-2 bg-green-600 text-white text-sm rounded-lg hover:bg-green-700 transition-colors animate-pulse"
-      >
-        <Download className="w-4 h-4" />
-        تثبيت التطبيق
-      </button>
-      {showInstallInfo && (
-        <div className="absolute top-full left-0 mt-2 bg-gray-800 text-white text-xs p-3 rounded-lg w-64 z-50">
-          <p>يمكنك الآن تثبيت التطبيق على جهازك والعمل به بدون الاتصال بالإنترنت.</p>
-          <button onClick={() => setShowInstallInfo(false)} className="mt-2 text-blue-300 hover:text-blue-200">
-            حسناً
+    <button
+      onClick={handleInstall}
+      style={{
+        display: 'flex', alignItems: 'center', gap: 8, padding: '10px 20px',
+        background: '#5D8B37', border: 'none', color: '#FFFFFF',
+        borderRadius: 10, fontWeight: 700, fontSize: 14, cursor: 'pointer',
+        fontFamily: "'Cairo', sans-serif",
+      }}
+    >
+      <Download size={18} />
+      تثبيت التطبيق
+    </button>
+  );
+};
+
+export const PWAInstallBanner = () => {
+  const { installPromptVisible, isInstalled, isIOS, handleInstall, handleDismiss } = usePWAInstall();
+
+  if (!installPromptVisible || isInstalled) {
+    return null;
+  }
+
+  return (
+    <div style={{
+      position: 'fixed',
+      bottom: 24,
+      right: 24,
+      zIndex: 10000,
+      width: 'calc(100% - 48px)',
+      maxWidth: 400,
+      background: '#1B3158',
+      border: '1px solid rgba(93, 139, 55, 0.4)',
+      borderRadius: 20,
+      padding: 24,
+      boxShadow: '0 24px 80px rgba(0,0,0,0.6), 0 0 40px rgba(93,139,55,0.1)',
+      color: '#FFFFFF',
+      fontFamily: "'Tajawal', sans-serif",
+      direction: 'rtl',
+      animation: 'slideUp 0.4s ease-out',
+    }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 16 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+          <div style={{
+            width: 48,
+            height: 48,
+            borderRadius: 12,
+            background: 'linear-gradient(135deg, #5D8B37, #3D6B1F)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            boxShadow: '0 8px 16px rgba(93,139,55,0.3)',
+          }}>
+            <Download size={24} color="#FFFFFF" />
+          </div>
+          <div>
+            <h3 style={{ margin: 0, fontSize: 16, fontWeight: 700, fontFamily: "'Cairo', sans-serif" }}>
+              تثبيت تأهيل برو
+            </h3>
+            <p style={{ margin: '4px 0 0', fontSize: 13, color: 'rgba(255,255,255,0.6)' }}>
+              استخدم التطبيق بشكل أسرع وعلى كامل الشاشة
+            </p>
+          </div>
+        </div>
+        <button onClick={handleDismiss} style={{ background: 'none', border: 'none', color: 'rgba(255,255,255,0.4)', cursor: 'pointer', padding: 4 }}>
+          <X size={20} />
+        </button>
+      </div>
+
+      {isIOS ? (
+        <div style={{ background: 'rgba(255,255,255,0.05)', borderRadius: 12, padding: 16, fontSize: 13, lineHeight: 1.6 }}>
+          <p style={{ margin: '0 0 12px' }}>لتثبيت التطبيق على جهاز الـ iPad أو iPhone:</p>
+          <ol style={{ paddingRight: 20, margin: 0, display: 'flex', flexDirection: 'column', gap: 8 }}>
+            <li>اضغط على زر المشاركة <Share size={16} style={{ verticalAlign: 'middle', margin: '0 4px' }} /> في الأسفل.</li>
+            <li>اختر "إضافة إلى الشاشة الرئيسية" <PlusSquare size={16} style={{ verticalAlign: 'middle', margin: '0 4px' }} />.</li>
+            <li>ثم اضغط على "إضافة" في الجزء العلوي.</li>
+          </ol>
+        </div>
+      ) : (
+        <div style={{ display: 'flex', gap: 12 }}>
+          <button
+            onClick={handleInstall}
+            style={{
+              flex: 1,
+              padding: '12px',
+              borderRadius: 12,
+              background: '#5D8B37',
+              border: 'none',
+              color: '#FFFFFF',
+              fontWeight: 700,
+              fontSize: 14,
+              cursor: 'pointer',
+              transition: 'all 0.2s',
+              fontFamily: "'Cairo', sans-serif",
+            }}
+          >
+            تثبيت الآن
+          </button>
+          <button
+            onClick={handleDismiss}
+            style={{
+              padding: '12px 20px',
+              borderRadius: 12,
+              background: 'rgba(255,255,255,0.05)',
+              border: '1px solid rgba(255,255,255,0.1)',
+              color: '#FFFFFF',
+              fontWeight: 600,
+              fontSize: 14,
+              cursor: 'pointer',
+            }}
+          >
+            ليس الآن
           </button>
         </div>
       )}
+
+      {/* Animation Styles */}
+      <style>{`
+        @keyframes slideUp {
+          from { opacity: 0; transform: translateY(40px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+      `}</style>
     </div>
   );
 };
 
 export const PWAStatusCard = () => {
   const { isInstalled } = usePWAInstall();
-  const [serviceWorkerActive, setServiceWorkerActive] = useState(false);
-  const [cacheSize, setCacheSize] = useState<string>('');
+  const [serviceWorkerActive, setServiceWorkerActive] = React.useState(false);
+  const [cacheSize, setCacheSize] = React.useState<string>('');
 
-  useEffect(() => {
-    // تحقق من Service Worker
+  React.useEffect(() => {
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.getRegistrations().then(registrations => {
         setServiceWorkerActive(registrations.length > 0);
       });
     }
 
-    // حساب حجم الـ Cache
     if ('caches' in window) {
       caches.keys().then(names => {
         Promise.all(
@@ -64,46 +172,42 @@ export const PWAStatusCard = () => {
           )
         ).then(results => {
           const total = results.reduce((a, b) => a + b, 0);
-          setCacheSize(`${total} ملـــف مخزن`);
+          setCacheSize(`${total} ملف مخزن`);
         });
       });
     }
   }, []);
 
   return (
-    <div className="p-4 bg-slate-50 border border-slate-200 rounded-lg space-y-3">
-      <h3 className="font-semibold text-slate-800">حالة التطبيق (PWA)</h3>
-      
-      <div className="space-y-2 text-sm">
-        <div className="flex items-center justify-between">
-          <span className="text-slate-600">التثبيت:</span>
-          <span className={isInstalled ? 'text-green-600 font-medium' : 'text-slate-500'}>
-            {isInstalled ? '✓ مثبت' : '× غير مثبت'}
-          </span>
-        </div>
+    <div style={{
+      padding: 20,
+      background: '#1B3158',
+      border: '1px solid rgba(255,255,255,0.08)',
+      borderRadius: 16,
+      color: '#FFFFFF',
+      fontFamily: "'Tajawal', sans-serif",
+      direction: 'rtl',
+    }}>
+      <h3 style={{ margin: '0 0 16px', fontSize: 16, fontWeight: 700, color: '#5D8B37', fontFamily: "'Cairo', sans-serif" }}>
+        🚀 حالة التطبيق (PWA)
+      </h3>
 
-        <div className="flex items-center justify-between">
-          <span className="text-slate-600">Service Worker:</span>
-          <span className={serviceWorkerActive ? 'text-green-600 font-medium' : 'text-slate-500'}>
-            {serviceWorkerActive ? '✓ نشط' : '× غير نشط'}
-          </span>
-        </div>
-
-        <div className="flex items-center justify-between">
-          <span className="text-slate-600">التخزين المؤقت:</span>
-          <span className="text-slate-700 font-medium">{cacheSize || 'جـاري التحميل...'}</span>
-        </div>
-
-        <div className="flex items-center justify-between">
-          <span className="text-slate-600">الوضع:</span>
-          <span className="text-slate-700 font-medium">
-            {navigator.onLine ? '🟢 متصل' : '🔴 غير متصل'}
-          </span>
-        </div>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+        {[
+          { label: 'حالة التثبيت:', value: isInstalled ? 'مثبت بنجاح ✓' : 'غير مثبت', color: isInstalled ? '#5D8B37' : '#rgba(255,255,255,0.4)' },
+          { label: 'نظام التشغيل المنفصل:', value: serviceWorkerActive ? 'نشط ويعمل ✓' : 'غير فعال', color: serviceWorkerActive ? '#5D8B37' : '#rgba(255,255,255,0.4)' },
+          { label: 'التخزين السحابي:', value: cacheSize || 'جاري الحساب...', color: '#FFFFFF' },
+          { label: 'الاتصال بالشبكة:', value: navigator.onLine ? 'متصل 🟢' : 'غير متصل (الوضع الأوفلاين) 🔴', color: navigator.onLine ? '#5D8B37' : '#EF4444' },
+        ].map((item, i) => (
+          <div key={i} style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13 }}>
+            <span style={{ color: 'rgba(255,255,255,0.5)' }}>{item.label}</span>
+            <span style={{ fontWeight: 600, color: item.color }}>{item.value}</span>
+          </div>
+        ))}
       </div>
 
-      <div className="text-xs text-slate-500 pt-2 border-t border-slate-200">
-        <p>التطبيق يعمل بكامل قوته. يمكنك استخدامه بدون إنترنت بعد تحميله.</p>
+      <div style={{ marginTop: 16, paddingTop: 16, borderTop: '1px solid rgba(255,255,255,0.06)', fontSize: 11, color: 'rgba(255,255,255,0.4)', lineHeight: 1.6 }}>
+        <p style={{ margin: 0 }}>التطبيق يدعم العمل بدون إنترنت (Offline Mode). جميع بياناتك ستكون متاحة حتى في حال عدم وجود شبكة.</p>
       </div>
     </div>
   );

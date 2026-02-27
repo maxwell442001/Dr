@@ -7,7 +7,7 @@ import { useNavigate, useLocation } from 'react-router-dom';
 
 const CSS = `
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@400;500;700&display=swap');
-:root{--bg:#F3F4F6;--surface:#FFFFFF;--surface2:#E5E7EB;--surface3:#d1d5db;--border:rgba(11,31,58,0.12);--border2:rgba(11,31,58,0.18);--gold:#2563EB;--gold-b:#2563EB;--blue:#2563EB;--teal:#10B981;--danger:#EF4444;--success:#10B981;--text:#0B1F3A;--text-muted:#6B7280;--font-d:'Cairo',sans-serif;--font-b:'Tajawal',sans-serif;--r:16px;--r-sm:10px;}
+:root{--bg:#0B1426;--surface:#142442;--surface2:#1B3158;--surface3:#264174;--border:rgba(255,255,255,0.08);--border2:rgba(255,255,255,0.12);--gold:#5D8B37;--gold-b:#5D8B37;--gold-dim:rgba(93,139,55,0.15);--blue:#5D8B37;--teal:#5D8B37;--danger:#EF4444;--warning:#FBBF24;--success:#5D8B37;--info:#5D8B37;--text:#FFFFFF;--text-muted:rgba(255,255,255,0.6);--font-d:'Cairo',sans-serif;--font-b:'Tajawal',sans-serif;--r:16px;--r-sm:10px;--r-xs:7px;}
 *,*::before,*::after{box-sizing:border-box;}
 .ap-root{font-family:var(--font-b);color:var(--text);direction:rtl;}
 @keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
@@ -659,7 +659,7 @@ const AddPatient = () => {
           <div style={{
             width: 48, height: 48, borderRadius: 14,
             background: 'rgba(37,99,235,0.1)', border: '1px solid rgba(37,99,235,0.3)',
-            display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#2563EB'
+            display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--text)'
           }}>
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
@@ -669,10 +669,10 @@ const AddPatient = () => {
             </svg>
           </div>
           <div>
-            <h1 style={{ fontFamily: 'var(--font-d)', fontWeight: 900, fontSize: 26, color: '#0B1F3A', margin: 0 }}>
+            <h1 style={{ fontFamily: 'var(--font-d)', fontWeight: 900, fontSize: 26, color: 'var(--text)', margin: 0 }}>
               {activeTab === 'recovery' ? 'طلب استشفاف جديد' : 'إضافة مصاب جديد'}
             </h1>
-            <p style={{ color: '#374151', fontSize: 13, margin: '4px 0 0' }}>
+            <p style={{ color: 'var(--text-muted)', fontSize: 13, margin: '4px 0 0' }}>
               اختر الفئة وأكمل البيانات المطلوبة
             </p>
           </div>
@@ -691,8 +691,8 @@ const AddPatient = () => {
               key={tab.id}
               onClick={() => setActiveTab(tab.id as any)}
               style={{
-                background: activeTab === tab.id ? '#0B1F3A' : '#FFFFFF',
-                border: activeTab === tab.id ? '2px solid #2563EB' : '1px solid rgba(11,31,58,0.12)',
+                background: activeTab === tab.id ? '#1B3158' : '#FFFFFF',
+                border: activeTab === tab.id ? '2px solid #5D8B37' : '1px solid rgba(27,49,88,0.1)',
                 borderRadius: 16,
                 padding: '20px',
                 textAlign: 'right',
@@ -702,7 +702,7 @@ const AddPatient = () => {
                 flexDirection: 'column',
                 gap: 8,
                 outline: 'none',
-                boxShadow: activeTab === tab.id ? '0 4px 12px rgba(37,99,235,0.25)' : 'none'
+                boxShadow: activeTab === tab.id ? '0 10px 20px rgba(27,49,88,0.2)' : '0 2px 8px rgba(0,0,0,0.02)'
               }}
             >
               <span style={{ fontSize: 24 }}>{tab.icon}</span>
@@ -710,7 +710,7 @@ const AddPatient = () => {
                 fontFamily: 'var(--font-d)',
                 fontWeight: 800,
                 fontSize: 18,
-                color: activeTab === tab.id ? '#FFFFFF' : '#0B1F3A'
+                color: activeTab === tab.id ? '#FFFFFF' : '#1B3158'
               }}>
                 {tab.label}
               </span>
@@ -722,7 +722,7 @@ const AddPatient = () => {
         {/* Form */}
         <form onSubmit={handleSubmit} className="fu" style={{ maxWidth: 800 }}>
           <div style={{
-            background: '#FFFFFF', border: '1px solid rgba(11,31,58,0.1)',
+            background: 'var(--surface)', border: '1px solid rgba(11,31,58,0.1)',
             borderRadius: 16, padding: 32,
             boxShadow: '0 4px 24px rgba(11,31,58,0.06)'
           }}>
@@ -731,7 +731,7 @@ const AddPatient = () => {
             <h3 style={{ fontFamily: 'var(--font-d)', fontSize: 16, marginBottom: 20, color: 'var(--teal)' }}>البحث عن حساب قديم (اختياري)</h3>
 
             <div style={{ marginBottom: 24, position: 'relative' }}>
-              <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', marginBottom: 8, display: 'block' }}>
+              <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 8, display: 'block' }}>
                 ابدأ بكتابة الاسم لإيجاد حسابات قديمة
               </label>
               <div style={{ position: 'relative' }}>
@@ -745,8 +745,8 @@ const AddPatient = () => {
                   onFocus={() => setShowSuggestions(true)}
                   placeholder="مثال: أح (لإيجاد أحمد محمد)..."
                   style={{
-                    width: '100%', height: 48, padding: '0 16px', background: '#E5E7EB',
-                    border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: '#0B1F3A',
+                    width: '100%', height: 48, padding: '0 16px', background: 'rgba(255,255,255,0.05)',
+                    border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: 'var(--text)',
                     fontFamily: 'var(--font-b)', fontSize: 14, outline: 'none'
                   }}
                 />
@@ -758,7 +758,7 @@ const AddPatient = () => {
                     top: '100%',
                     right: 0,
                     left: 0,
-                    background: '#E5E7EB',
+                    background: 'rgba(255,255,255,0.05)',
                     border: '1px solid rgba(11,31,58,0.12)',
                     borderRadius: 10,
                     marginTop: 4,
@@ -784,14 +784,14 @@ const AddPatient = () => {
                           display: 'flex',
                           justifyContent: 'space-between',
                           alignItems: 'center',
-                          color: '#0B1F3A',
+                          color: 'var(--text)',
                           fontFamily: 'var(--font-b)',
                           outline: 'none'
                         }}
                         onMouseEnter={(e) => (e.currentTarget.style.background = '#D1D5DB')}
                         onMouseLeave={(e) => (e.currentTarget.style.background = 'transparent')}
                       >
-                        <span style={{ fontSize: 12, color: '#374151' }}>
+                        <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>
                           {patient.age} سنة • {patient.sport || 'بدون رياضة'}
                         </span>
                         <span style={{ fontWeight: 700 }}>{patient.name}</span>
@@ -802,7 +802,7 @@ const AddPatient = () => {
               </div>
 
               {suggestions.length > 0 && (
-                <p style={{ fontSize: 11, color: '#374151', marginTop: 8, margin: 0 }}>
+                <p style={{ fontSize: 11, color: 'var(--text-muted)', marginTop: 8, margin: 0 }}>
                   {suggestions.length} حساب قديم متاح
                 </p>
               )}
@@ -812,7 +812,7 @@ const AddPatient = () => {
             <h3 style={{ fontFamily: 'var(--font-d)', fontSize: 16, marginBottom: 20, marginTop: 40, color: 'var(--blue)' }}>البيانات الأساسية</h3>
 
             <div style={{ marginBottom: 24 }}>
-              <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', marginBottom: 8, display: 'block' }}>
+              <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 8, display: 'block' }}>
                 الاسم الثلاثي *
               </label>
               <input
@@ -821,8 +821,8 @@ const AddPatient = () => {
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
                 placeholder="أدخل الاسم الثلاثي بالكامل"
                 style={{
-                  width: '100%', height: 48, padding: '0 16px', background: '#E5E7EB',
-                  border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: '#0B1F3A',
+                  width: '100%', height: 48, padding: '0 16px', background: 'rgba(255,255,255,0.05)',
+                  border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: 'var(--text)',
                   fontFamily: 'var(--font-b)', fontSize: 14, outline: 'none'
                 }}
               />
@@ -831,7 +831,7 @@ const AddPatient = () => {
             <div style={{ display: 'grid', gridTemplateColumns: 'minmax(250px, 2fr) 1fr 1fr 1fr', gap: 16, marginBottom: 24 }}>
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
                 <div>
-                  <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', marginBottom: 8, display: 'block' }}>تاريخ الميلاد</label>
+                  <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 8, display: 'block' }}>تاريخ الميلاد</label>
                   <input
                     type="date"
                     value={form.dateOfBirth}
@@ -850,14 +850,14 @@ const AddPatient = () => {
                       setForm({ ...form, dateOfBirth: dob, age });
                     }}
                     style={{
-                      width: '100%', height: 48, padding: '0 16px', background: '#E5E7EB',
-                      border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: '#0B1F3A',
+                      width: '100%', height: 48, padding: '0 16px', background: 'rgba(255,255,255,0.05)',
+                      border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: 'var(--text)',
                       fontFamily: 'var(--font-b)', outline: 'none'
                     }}
                   />
                 </div>
                 <div>
-                  <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', marginBottom: 8, display: 'block' }}>العمر (يُحسب تلقائيًا)</label>
+                  <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 8, display: 'block' }}>العمر (يُحسب تلقائيًا)</label>
                   <input
                     type="number"
                     value={form.age}
@@ -865,7 +865,7 @@ const AddPatient = () => {
                     placeholder="سيتم الحساب بناءً على تاريخ الميلاد"
                     style={{
                       width: '100%', height: 48, padding: '0 16px', background: 'rgba(216,210,200,0.1)',
-                      border: '1px solid var(--border2)', borderRadius: 10, color: '#374151',
+                      border: '1px solid var(--border2)', borderRadius: 10, color: 'var(--text-muted)',
                       fontFamily: 'var(--font-b)', outline: 'none'
                     }}
                   />
@@ -873,13 +873,13 @@ const AddPatient = () => {
               </div>
 
               <div>
-                <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', marginBottom: 8, display: 'block' }}>الجنس</label>
+                <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 8, display: 'block' }}>الجنس</label>
                 <select
                   value={form.gender}
                   onChange={(e) => setForm({ ...form, gender: e.target.value as any })}
                   style={{
-                    width: '100%', height: 48, padding: '0 16px', background: '#E5E7EB',
-                    border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: '#0B1F3A',
+                    width: '100%', height: 48, padding: '0 16px', background: 'rgba(255,255,255,0.05)',
+                    border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: 'var(--text)',
                     fontFamily: 'var(--font-b)', outline: 'none'
                   }}
                 >
@@ -890,28 +890,28 @@ const AddPatient = () => {
               </div>
 
               <div>
-                <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', marginBottom: 8, display: 'block' }}>الوزن (كجم)</label>
+                <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 8, display: 'block' }}>الوزن (كجم)</label>
                 <input
                   type="number"
                   value={form.weight}
                   onChange={(e) => setForm({ ...form, weight: parseInt(e.target.value) || 0 })}
                   style={{
-                    width: '100%', height: 48, padding: '0 16px', background: '#E5E7EB',
-                    border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: '#0B1F3A',
+                    width: '100%', height: 48, padding: '0 16px', background: 'rgba(255,255,255,0.05)',
+                    border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: 'var(--text)',
                     fontFamily: 'var(--font-b)', outline: 'none'
                   }}
                 />
               </div>
 
               <div>
-                <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', marginBottom: 8, display: 'block' }}>الطول (سم)</label>
+                <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 8, display: 'block' }}>الطول (سم)</label>
                 <input
                   type="number"
                   value={form.height}
                   onChange={(e) => setForm({ ...form, height: parseInt(e.target.value) || 0 })}
                   style={{
-                    width: '100%', height: 48, padding: '0 16px', background: '#E5E7EB',
-                    border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: '#0B1F3A',
+                    width: '100%', height: 48, padding: '0 16px', background: 'rgba(255,255,255,0.05)',
+                    border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: 'var(--text)',
                     fontFamily: 'var(--font-b)', outline: 'none'
                   }}
                 />
@@ -920,21 +920,21 @@ const AddPatient = () => {
 
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, marginBottom: 24 }}>
               <div>
-                <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', marginBottom: 8, display: 'block' }}>المهنة</label>
+                <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 8, display: 'block' }}>المهنة</label>
                 <input
                   type="text"
                   value={form.profession}
                   onChange={(e) => setForm({ ...form, profession: e.target.value })}
                   placeholder="مثال: طالب، رياضي محترف..."
                   style={{
-                    width: '100%', height: 48, padding: '0 16px', background: '#E5E7EB',
-                    border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: '#0B1F3A',
+                    width: '100%', height: 48, padding: '0 16px', background: 'rgba(255,255,255,0.05)',
+                    border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: 'var(--text)',
                     fontFamily: 'var(--font-b)', outline: 'none'
                   }}
                 />
               </div>
               <div>
-                <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', marginBottom: 8, display: 'block' }}>
+                <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 8, display: 'block' }}>
                   مؤشر كتلة الجسم BMI (يُحسب تلقائيًا)
                 </label>
                 <div style={{
@@ -950,29 +950,29 @@ const AddPatient = () => {
 
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, marginBottom: 24 }}>
               <div>
-                <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', marginBottom: 8, display: 'block' }}>الدولة</label>
+                <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 8, display: 'block' }}>الدولة</label>
                 <input
                   type="text"
                   value={form.country}
                   onChange={(e) => setForm({ ...form, country: e.target.value })}
                   placeholder="مثال: مصر"
                   style={{
-                    width: '100%', height: 48, padding: '0 16px', background: '#E5E7EB',
-                    border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: '#0B1F3A',
+                    width: '100%', height: 48, padding: '0 16px', background: 'rgba(255,255,255,0.05)',
+                    border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: 'var(--text)',
                     fontFamily: 'var(--font-b)', outline: 'none'
                   }}
                 />
               </div>
               <div>
-                <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', marginBottom: 8, display: 'block' }}>المدينة</label>
+                <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 8, display: 'block' }}>المدينة</label>
                 <input
                   type="text"
                   value={form.city}
                   onChange={(e) => setForm({ ...form, city: e.target.value })}
                   placeholder="مثال: القاهرة"
                   style={{
-                    width: '100%', height: 48, padding: '0 16px', background: '#E5E7EB',
-                    border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: '#0B1F3A',
+                    width: '100%', height: 48, padding: '0 16px', background: 'rgba(255,255,255,0.05)',
+                    border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: 'var(--text)',
                     fontFamily: 'var(--font-b)', outline: 'none'
                   }}
                 />
@@ -981,29 +981,29 @@ const AddPatient = () => {
 
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, marginBottom: 24 }}>
               <div>
-                <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', marginBottom: 8, display: 'block' }}>رقم الهاتف</label>
+                <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 8, display: 'block' }}>رقم الهاتف</label>
                 <input
                   type="tel"
                   value={form.phone}
                   onChange={(e) => setForm({ ...form, phone: e.target.value })}
                   placeholder="رقم الهاتف للتواصل"
                   style={{
-                    width: '100%', height: 48, padding: '0 16px', background: '#E5E7EB',
-                    border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: '#0B1F3A',
+                    width: '100%', height: 48, padding: '0 16px', background: 'rgba(255,255,255,0.05)',
+                    border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: 'var(--text)',
                     fontFamily: 'var(--font-b)', outline: 'none'
                   }}
                 />
               </div>
               <div>
-                <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', marginBottom: 8, display: 'block' }}>البريد الإلكتروني</label>
+                <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 8, display: 'block' }}>البريد الإلكتروني</label>
                 <input
                   type="email"
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
                   placeholder="البريد الإلكتروني"
                   style={{
-                    width: '100%', height: 48, padding: '0 16px', background: '#E5E7EB',
-                    border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: '#0B1F3A',
+                    width: '100%', height: 48, padding: '0 16px', background: 'rgba(255,255,255,0.05)',
+                    border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: 'var(--text)',
                     fontFamily: 'var(--font-b)', outline: 'none'
                   }}
                 />
@@ -1011,15 +1011,15 @@ const AddPatient = () => {
             </div>
 
             <div style={{ marginBottom: 24 }}>
-              <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', marginBottom: 8, display: 'block' }}>هو عرف المكان منين</label>
+              <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 8, display: 'block' }}>هو عرف المكان منين</label>
               <input
                 type="text"
                 value={form.howDidTheyKnow}
                 onChange={(e) => setForm({ ...form, howDidTheyKnow: e.target.value })}
                 placeholder="مثال: صديق، فيسبوك، جوجل، طبيب..."
                 style={{
-                  width: '100%', height: 48, padding: '0 16px', background: '#E5E7EB',
-                  border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: '#0B1F3A',
+                  width: '100%', height: 48, padding: '0 16px', background: 'rgba(255,255,255,0.05)',
+                  border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: 'var(--text)',
                   fontFamily: 'var(--font-b)', outline: 'none'
                 }}
               />
@@ -1031,7 +1031,7 @@ const AddPatient = () => {
             <h3 style={{ fontFamily: 'var(--font-d)', fontSize: 16, marginBottom: 20, marginTop: 40, color: 'var(--teal)' }}>صور المصاب (اختياري)</h3>
 
             <div style={{ marginBottom: 24 }}>
-              <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', marginBottom: 8, display: 'block' }}>
+              <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 8, display: 'block' }}>
                 صورة الحالة / الإصابة
               </label>
               <input
@@ -1041,10 +1041,10 @@ const AddPatient = () => {
                 style={{
                   width: '100%',
                   padding: '10px',
-                  background: '#E5E7EB',
+                  background: 'rgba(255,255,255,0.05)',
                   border: '1px solid rgba(11,31,58,0.18)',
                   borderRadius: 10,
-                  color: '#0B1F3A',
+                  color: 'var(--text)',
                   fontFamily: 'var(--font-b)',
                   fontSize: 14,
                   outline: 'none',
@@ -1058,22 +1058,22 @@ const AddPatient = () => {
                   </p>
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
                     <div>
-                      <label style={{ fontSize: 10, fontWeight: 700, color: '#374151', marginBottom: 4, display: 'block' }}>تعليق / وصف التعليق</label>
+                      <label style={{ fontSize: 10, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 4, display: 'block' }}>تعليق / وصف التعليق</label>
                       <input
                         type="text"
                         value={selectedImage.caption}
                         onChange={e => setSelectedImage({ ...selectedImage, caption: e.target.value })}
                         placeholder="أضف تعليق للصورة"
-                        style={{ width: '100%', padding: '6px 12px', background: '#E5E7EB', border: '1px solid rgba(11,31,58,0.12)', borderRadius: 6, fontSize: 12, outline: 'none', color: '#0B1F3A' }}
+                        style={{ width: '100%', padding: '6px 12px', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(11,31,58,0.12)', borderRadius: 6, fontSize: 12, outline: 'none', color: 'var(--text)' }}
                       />
                     </div>
                     <div>
-                      <label style={{ fontSize: 10, fontWeight: 700, color: '#374151', marginBottom: 4, display: 'block' }}>تاريخ الصورة</label>
+                      <label style={{ fontSize: 10, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 4, display: 'block' }}>تاريخ الصورة</label>
                       <input
                         type="date"
                         value={selectedImage.date}
                         onChange={e => setSelectedImage({ ...selectedImage, date: e.target.value })}
-                        style={{ width: '100%', padding: '6px 12px', background: '#E5E7EB', border: '1px solid rgba(11,31,58,0.12)', borderRadius: 6, fontSize: 12, outline: 'none', color: '#0B1F3A' }}
+                        style={{ width: '100%', padding: '6px 12px', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(11,31,58,0.12)', borderRadius: 6, fontSize: 12, outline: 'none', color: 'var(--text)' }}
                       />
                     </div>
                   </div>
@@ -1085,14 +1085,14 @@ const AddPatient = () => {
             <h3 style={{ fontFamily: 'var(--font-d)', fontSize: 16, marginBottom: 20, marginTop: 40, color: 'var(--blue)' }}>ملفات الإصابة (صور، تقارير، أشعة)</h3>
 
             <div style={{ marginBottom: 24 }}>
-              <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', marginBottom: 8, display: 'block' }}>
+              <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 8, display: 'block' }}>
                 أرفق ملفات الإصابة (PDF، صور،Screenshots، PNG، JPG)
               </label>
               <div style={{
                 border: '2px dashed var(--border2)',
                 borderRadius: 12,
                 padding: 24,
-                background: '#E5E7EB',
+                background: 'rgba(255,255,255,0.05)',
                 textAlign: 'center',
                 marginBottom: 16
               }}>
@@ -1115,10 +1115,10 @@ const AddPatient = () => {
                   }}
                 >
                   <div style={{ fontSize: 48, opacity: 0.5 }}>📁</div>
-                  <div style={{ color: '#0B1F3A', fontFamily: 'var(--font-b)', fontSize: 14 }}>
+                  <div style={{ color: 'var(--text)', fontFamily: 'var(--font-b)', fontSize: 14 }}>
                     <span style={{ fontWeight: 700, color: 'var(--blue)' }}>اضغط لاختيار الملفات</span> أو اسحبها وأفلتها هنا
                   </div>
-                  <div style={{ fontSize: 11, color: '#374151' }}>
+                  <div style={{ fontSize: 11, color: 'var(--text-muted)' }}>
                     PDF، PNG، JPG، JPEG، GIF، WebP
                   </div>
                 </label>
@@ -1156,7 +1156,7 @@ const AddPatient = () => {
                           <p style={{
                             fontSize: 11,
                             fontWeight: 700,
-                            color: '#0B1F3A',
+                            color: 'var(--text)',
                             fontFamily: 'var(--font-b)',
                             margin: 0,
                             whiteSpace: 'nowrap',
@@ -1167,7 +1167,7 @@ const AddPatient = () => {
                           </p>
                           <p style={{
                             fontSize: 10,
-                            color: '#374151',
+                            color: 'var(--text-muted)',
                             fontFamily: 'var(--font-b)',
                             margin: 0
                           }}>
@@ -1181,13 +1181,13 @@ const AddPatient = () => {
                           value={item.caption}
                           onChange={e => handleUpdateFileProps(index, 'caption', e.target.value)}
                           placeholder="أضف تعليق للملف"
-                          style={{ width: '100%', padding: '4px 8px', background: '#E5E7EB', border: '1px solid rgba(11,31,58,0.12)', borderRadius: 4, fontSize: 10, outline: 'none', color: '#0B1F3A' }}
+                          style={{ width: '100%', padding: '4px 8px', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(11,31,58,0.12)', borderRadius: 4, fontSize: 10, outline: 'none', color: 'var(--text)' }}
                         />
                         <input
                           type="date"
                           value={item.date}
                           onChange={e => handleUpdateFileProps(index, 'date', e.target.value)}
-                          style={{ width: '100%', padding: '4px 8px', background: '#E5E7EB', border: '1px solid rgba(11,31,58,0.12)', borderRadius: 4, fontSize: 10, outline: 'none', color: '#0B1F3A' }}
+                          style={{ width: '100%', padding: '4px 8px', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(11,31,58,0.12)', borderRadius: 4, fontSize: 10, outline: 'none', color: 'var(--text)' }}
                         />
                       </div>
                       <button
@@ -1240,7 +1240,7 @@ const AddPatient = () => {
                     <div
                       key={session.id}
                       style={{
-                        background: '#E5E7EB',
+                        background: 'rgba(255,255,255,0.05)',
                         border: '1px solid rgba(11,31,58,0.12)',
                         borderRadius: 10,
                         padding: '12px 16px',
@@ -1250,10 +1250,10 @@ const AddPatient = () => {
                       }}
                     >
                       <div>
-                        <p style={{ fontSize: 13, fontWeight: 700, color: '#0B1F3A', fontFamily: 'var(--font-b)', margin: 0 }}>
+                        <p style={{ fontSize: 13, fontWeight: 700, color: 'var(--text)', fontFamily: 'var(--font-b)', margin: 0 }}>
                           {session.exercise || 'جلسة علاجية'}
                         </p>
-                        <p style={{ fontSize: 11, color: '#374151', fontFamily: 'var(--font-b)', margin: '4px 0 0' }}>
+                        <p style={{ fontSize: 11, color: 'var(--text-muted)', fontFamily: 'var(--font-b)', margin: '4px 0 0' }}>
                           {session.date} {session.sets > 0 && `• ${session.sets} مجموعات × ${session.reps} تكرار`}
                           {session.price > 0 && <span style={{ color: 'var(--blue)', fontWeight: 700, marginRight: 8 }}>{session.price} ج.م</span>}
                         </p>
@@ -1273,7 +1273,7 @@ const AddPatient = () => {
                     </div>
                   ))}
                   {oldSessions.length > 5 && (
-                    <p style={{ fontSize: 11, color: '#374151', fontFamily: 'var(--font-b)', margin: '8px 0 0', textAlign: 'center' }}>
+                    <p style={{ fontSize: 11, color: 'var(--text-muted)', fontFamily: 'var(--font-b)', margin: '8px 0 0', textAlign: 'center' }}>
                       ... و{oldSessions.length - 5} جلسات أخرى
                     </p>
                   )}
@@ -1287,13 +1287,13 @@ const AddPatient = () => {
                 <h3 style={{ fontFamily: 'var(--font-d)', fontSize: 16, marginBottom: 20, marginTop: 40, color: 'var(--blue)' }}>النشاط الرياضي</h3>
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, marginBottom: 24 }}>
                   <div>
-                    <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', marginBottom: 8, display: 'block' }}>الرياضة</label>
+                    <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 8, display: 'block' }}>الرياضة</label>
                     <select
                       value={form.sport}
                       onChange={(e) => setForm({ ...form, sport: e.target.value })}
                       style={{
-                        width: '100%', height: 48, padding: '0 16px', background: '#E5E7EB',
-                        border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: '#0B1F3A',
+                        width: '100%', height: 48, padding: '0 16px', background: 'rgba(255,255,255,0.05)',
+                        border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: 'var(--text)',
                         fontFamily: 'var(--font-b)', outline: 'none'
                       }}
                     >
@@ -1304,15 +1304,15 @@ const AddPatient = () => {
                     </select>
                   </div>
                   <div>
-                    <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', marginBottom: 8, display: 'block' }}>المركز</label>
+                    <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 8, display: 'block' }}>المركز</label>
                     <input
                       type="text"
                       value={form.position}
                       onChange={(e) => setForm({ ...form, position: e.target.value })}
                       placeholder="مركز اللعب"
                       style={{
-                        width: '100%', height: 48, padding: '0 16px', background: '#E5E7EB',
-                        border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: '#0B1F3A',
+                        width: '100%', height: 48, padding: '0 16px', background: 'rgba(255,255,255,0.05)',
+                        border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: 'var(--text)',
                         fontFamily: 'var(--font-b)', outline: 'none'
                       }}
                     />
@@ -1321,29 +1321,29 @@ const AddPatient = () => {
                   {(activeTab === 'club' || activeTab === 'recovery') && (
                     <>
                       <div>
-                        <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', marginBottom: 8, display: 'block' }}>النادي</label>
+                        <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 8, display: 'block' }}>النادي</label>
                         <input
                           type="text"
                           value={form.club}
                           onChange={(e) => setForm({ ...form, club: e.target.value })}
                           placeholder="اسم النادي"
                           style={{
-                            width: '100%', height: 48, padding: '0 16px', background: '#E5E7EB',
-                            border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: '#0B1F3A',
+                            width: '100%', height: 48, padding: '0 16px', background: 'rgba(255,255,255,0.05)',
+                            border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: 'var(--text)',
                             fontFamily: 'var(--font-b)', outline: 'none'
                           }}
                         />
                       </div>
                       <div>
-                        <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', marginBottom: 8, display: 'block' }}>الفريق / الدوري</label>
+                        <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 8, display: 'block' }}>الفريق / الدوري</label>
                         <input
                           type="text"
                           value={form.clubTeam}
                           onChange={(e) => setForm({ ...form, clubTeam: e.target.value })}
                           placeholder="اسم الفريق أو الدوري"
                           style={{
-                            width: '100%', height: 48, padding: '0 16px', background: '#E5E7EB',
-                            border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: '#0B1F3A',
+                            width: '100%', height: 48, padding: '0 16px', background: 'rgba(255,255,255,0.05)',
+                            border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: 'var(--text)',
                             fontFamily: 'var(--font-b)', outline: 'none'
                           }}
                         />
@@ -1353,13 +1353,13 @@ const AddPatient = () => {
 
                   {(activeTab === 'performance' || activeTab === 'club') && (
                     <div>
-                      <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', marginBottom: 8, display: 'block' }}>المستوى</label>
+                      <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 8, display: 'block' }}>المستوى</label>
                       <select
                         value={form.performanceLevel}
                         onChange={(e) => setForm({ ...form, performanceLevel: e.target.value as any })}
                         style={{
-                          width: '100%', height: 48, padding: '0 16px', background: '#E5E7EB',
-                          border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: '#0B1F3A',
+                          width: '100%', height: 48, padding: '0 16px', background: 'rgba(255,255,255,0.05)',
+                          border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: 'var(--text)',
                           fontFamily: 'var(--font-b)', outline: 'none'
                         }}
                       >
@@ -1378,7 +1378,7 @@ const AddPatient = () => {
 
                     {/* ٢- ملف الإصابة */}
                     <div style={{ marginBottom: 24 }}>
-                      <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', marginBottom: 8, display: 'block' }}>نوع الإصابة / البرنامج</label>
+                      <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 8, display: 'block' }}>نوع الإصابة / البرنامج</label>
                       <select
                         value={showNewInjury ? '__add_new__' : form.injuryType}
                         onChange={(e) => {
@@ -1391,8 +1391,8 @@ const AddPatient = () => {
                           }
                         }}
                         style={{
-                          width: '100%', height: 48, padding: '0 16px', background: '#E5E7EB',
-                          border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: '#0B1F3A',
+                          width: '100%', height: 48, padding: '0 16px', background: 'rgba(255,255,255,0.05)',
+                          border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: 'var(--text)',
                           fontFamily: 'var(--font-b)', outline: 'none', cursor: 'pointer'
                         }}
                       >
@@ -1400,7 +1400,7 @@ const AddPatient = () => {
                         {commonInjuries.map((injury) => (
                           <option key={injury} value={injury}>{injury}</option>
                         ))}
-                        <option value="__add_new__" style={{ background: '#2563EB' }}>➕ إضافة إصابة جديدة</option>
+                        <option value="__add_new__" style={{ background: '#1B3158' }}>➕ إضافة إصابة جديدة</option>
                       </select>
 
                       {showNewInjury && (
@@ -1411,8 +1411,8 @@ const AddPatient = () => {
                             onChange={(e) => setNewInjuryInput(e.target.value)}
                             placeholder="أدخل اسم الإصابة الجديدة..."
                             style={{
-                              flex: 1, height: 48, padding: '0 16px', background: '#E5E7EB',
-                              border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: '#0B1F3A',
+                              flex: 1, height: 48, padding: '0 16px', background: 'rgba(255,255,255,0.05)',
+                              border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: 'var(--text)',
                               fontFamily: 'var(--font-b)', outline: 'none'
                             }}
                           />
@@ -1443,7 +1443,7 @@ const AddPatient = () => {
                             style={{
                               padding: '0 20px', height: 48,
                               background: '#D1D5DB', border: '1px solid rgba(11,31,58,0.18)',
-                              borderRadius: 10, color: '#374151', fontFamily: 'var(--font-b)',
+                              borderRadius: 10, color: 'var(--text-muted)', fontFamily: 'var(--font-b)',
                               fontWeight: 700, cursor: 'pointer', transition: 'all 0.2s ease'
                             }}
                           >
@@ -1457,15 +1457,15 @@ const AddPatient = () => {
                     <h3 style={{ fontFamily: 'var(--font-d)', fontSize: 16, marginBottom: 20, marginTop: 40, color: 'var(--teal)' }}>٢- ملف الإصابة</h3>
 
                     <div style={{ marginBottom: 24 }}>
-                      <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', marginBottom: 8, display: 'block' }}>التشخيص الطبي</label>
+                      <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 8, display: 'block' }}>التشخيص الطبي</label>
                       <input
                         type="text"
                         value={form.medicalDiagnosis}
                         onChange={(e) => setForm({ ...form, medicalDiagnosis: e.target.value })}
                         placeholder="أدخل التشخيص الطبي..."
                         style={{
-                          width: '100%', height: 48, padding: '0 16px', background: '#E5E7EB',
-                          border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: '#0B1F3A',
+                          width: '100%', height: 48, padding: '0 16px', background: 'rgba(255,255,255,0.05)',
+                          border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: 'var(--text)',
                           fontFamily: 'var(--font-b)', outline: 'none'
                         }}
                       />
@@ -1473,13 +1473,13 @@ const AddPatient = () => {
 
                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, marginBottom: 24 }}>
                       <div>
-                        <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', marginBottom: 8, display: 'block' }}>جهة الإصابة</label>
+                        <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 8, display: 'block' }}>جهة الإصابة</label>
                         <select
                           value={form.injurySide}
                           onChange={(e) => setForm({ ...form, injurySide: e.target.value as any })}
                           style={{
-                            width: '100%', height: 48, padding: '0 16px', background: '#E5E7EB',
-                            border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: '#0B1F3A',
+                            width: '100%', height: 48, padding: '0 16px', background: 'rgba(255,255,255,0.05)',
+                            border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: 'var(--text)',
                             fontFamily: 'var(--font-b)', outline: 'none'
                           }}
                         >
@@ -1489,14 +1489,14 @@ const AddPatient = () => {
                         </select>
                       </div>
                       <div>
-                        <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', marginBottom: 8, display: 'block' }}>تاريخ الإصابة</label>
+                        <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 8, display: 'block' }}>تاريخ الإصابة</label>
                         <input
                           type="date"
                           value={form.injuryDate}
                           onChange={(e) => setForm({ ...form, injuryDate: e.target.value })}
                           style={{
-                            width: '100%', height: 48, padding: '0 16px', background: '#E5E7EB',
-                            border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: '#0B1F3A',
+                            width: '100%', height: 48, padding: '0 16px', background: 'rgba(255,255,255,0.05)',
+                            border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: 'var(--text)',
                             fontFamily: 'var(--font-b)', outline: 'none'
                           }}
                         />
@@ -1504,13 +1504,13 @@ const AddPatient = () => {
                     </div>
 
                     <div style={{ marginBottom: 24 }}>
-                      <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', marginBottom: 8, display: 'block' }}>نوع الإصابة</label>
+                      <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 8, display: 'block' }}>نوع الإصابة</label>
                       <select
                         value={form.injuryTypeDetail}
                         onChange={(e) => setForm({ ...form, injuryTypeDetail: e.target.value as any })}
                         style={{
-                          width: '100%', height: 48, padding: '0 16px', background: '#E5E7EB',
-                          border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: '#0B1F3A',
+                          width: '100%', height: 48, padding: '0 16px', background: 'rgba(255,255,255,0.05)',
+                          border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: 'var(--text)',
                           fontFamily: 'var(--font-b)', outline: 'none'
                         }}
                       >
@@ -1524,13 +1524,13 @@ const AddPatient = () => {
                     </div>
 
                     <div style={{ marginBottom: 24 }}>
-                      <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', marginBottom: 8, display: 'block' }}>طريقة حدوث الإصابة</label>
+                      <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 8, display: 'block' }}>طريقة حدوث الإصابة</label>
                       <select
                         value={form.injuryMechanism}
                         onChange={(e) => setForm({ ...form, injuryMechanism: e.target.value as any })}
                         style={{
-                          width: '100%', height: 48, padding: '0 16px', background: '#E5E7EB',
-                          border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: '#0B1F3A',
+                          width: '100%', height: 48, padding: '0 16px', background: 'rgba(255,255,255,0.05)',
+                          border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: 'var(--text)',
                           fontFamily: 'var(--font-b)', outline: 'none'
                         }}
                       >
@@ -1542,13 +1542,13 @@ const AddPatient = () => {
                     </div>
 
                     <div style={{ marginBottom: 24 }}>
-                      <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', marginBottom: 8, display: 'block' }}>هل تكررت الإصابة من قبل؟</label>
+                      <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 8, display: 'block' }}>هل تكررت الإصابة من قبل؟</label>
                       <select
                         value={form.injuryRecurred}
                         onChange={(e) => setForm({ ...form, injuryRecurred: e.target.value as any })}
                         style={{
-                          width: '100%', height: 48, padding: '0 16px', background: '#E5E7EB',
-                          border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: '#0B1F3A',
+                          width: '100%', height: 48, padding: '0 16px', background: 'rgba(255,255,255,0.05)',
+                          border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: 'var(--text)',
                           fontFamily: 'var(--font-b)', outline: 'none'
                         }}
                       >
@@ -1560,29 +1560,29 @@ const AddPatient = () => {
 
                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, marginBottom: 24 }}>
                       <div>
-                        <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', marginBottom: 8, display: 'block' }}>تعليق على الإصابة</label>
+                        <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 8, display: 'block' }}>تعليق على الإصابة</label>
                         <textarea
                           value={form.injuryComment}
                           onChange={(e) => setForm({ ...form, injuryComment: e.target.value })}
                           rows={3}
                           placeholder="أي تعليق إضافي حول الإصابة..."
                           style={{
-                            width: '100%', padding: 16, background: '#E5E7EB',
-                            border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: '#0B1F3A',
+                            width: '100%', padding: 16, background: 'rgba(255,255,255,0.05)',
+                            border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: 'var(--text)',
                             fontFamily: 'var(--font-b)', fontSize: 14, outline: 'none', resize: 'vertical'
                           }}
                         />
                       </div>
                       <div>
-                        <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', marginBottom: 8, display: 'block' }}>٣- قسم التقييم</label>
+                        <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 8, display: 'block' }}>٣- قسم التقييم</label>
                         <textarea
                           value={form.assessment}
                           onChange={(e) => setForm({ ...form, assessment: e.target.value })}
                           rows={3}
                           placeholder="أدخل التقييم..."
                           style={{
-                            width: '100%', padding: 16, background: '#E5E7EB',
-                            border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: '#0B1F3A',
+                            width: '100%', padding: 16, background: 'rgba(255,255,255,0.05)',
+                            border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: 'var(--text)',
                             fontFamily: 'var(--font-b)', fontSize: 14, outline: 'none', resize: 'vertical'
                           }}
                         />
@@ -1593,13 +1593,13 @@ const AddPatient = () => {
                     <h3 style={{ fontFamily: 'var(--font-d)', fontSize: 16, marginBottom: 20, marginTop: 40, color: 'var(--blue)' }}>٤- خطة التأهيل</h3>
 
                     <div style={{ marginBottom: 24 }}>
-                      <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', marginBottom: 8, display: 'block' }}>الهدف الأساسي</label>
+                      <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 8, display: 'block' }}>الهدف الأساسي</label>
                       <select
                         value={form.primaryGoal}
                         onChange={(e) => setForm({ ...form, primaryGoal: e.target.value as any })}
                         style={{
-                          width: '100%', height: 48, padding: '0 16px', background: '#E5E7EB',
-                          border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: '#0B1F3A',
+                          width: '100%', height: 48, padding: '0 16px', background: 'rgba(255,255,255,0.05)',
+                          border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: 'var(--text)',
                           fontFamily: 'var(--font-b)', outline: 'none'
                         }}
                       >
@@ -1613,13 +1613,13 @@ const AddPatient = () => {
                     </div>
 
                     <div style={{ marginBottom: 24 }}>
-                      <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', marginBottom: 8, display: 'block' }}>نوع البرنامج</label>
+                      <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 8, display: 'block' }}>نوع البرنامج</label>
                       <select
                         value={form.programType}
                         onChange={(e) => setForm({ ...form, programType: e.target.value as any })}
                         style={{
-                          width: '100%', height: 48, padding: '0 16px', background: '#E5E7EB',
-                          border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: '#0B1F3A',
+                          width: '100%', height: 48, padding: '0 16px', background: 'rgba(255,255,255,0.05)',
+                          border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: 'var(--text)',
                           fontFamily: 'var(--font-b)', outline: 'none'
                         }}
                       >
@@ -1634,13 +1634,13 @@ const AddPatient = () => {
 
                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, marginBottom: 24 }}>
                       <div>
-                        <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', marginBottom: 8, display: 'block' }}>نظام المتابعة</label>
+                        <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 8, display: 'block' }}>نظام المتابعة</label>
                         <select
                           value={form.treatmentType}
                           onChange={(e) => setForm({ ...form, treatmentType: e.target.value as any })}
                           style={{
-                            width: '100%', height: 48, padding: '0 16px', background: '#E5E7EB',
-                            border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: '#0B1F3A',
+                            width: '100%', height: 48, padding: '0 16px', background: 'rgba(255,255,255,0.05)',
+                            border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: 'var(--text)',
                             fontFamily: 'var(--font-b)', outline: 'none'
                           }}
                         >
@@ -1649,7 +1649,7 @@ const AddPatient = () => {
                         </select>
                       </div>
                       <div>
-                        <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', marginBottom: 8, display: 'block' }}>
+                        <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 8, display: 'block' }}>
                           {form.treatmentType === 'sessions' ? 'الكمية (جلسة)' : 'المدة (يوم/أسبوع)'}
                         </label>
                         <input
@@ -1658,8 +1658,8 @@ const AddPatient = () => {
                           onChange={(e) => setForm({ ...form, treatmentValue: e.target.value })}
                           placeholder={form.treatmentType === 'sessions' ? 'مثال: 12 جلسة' : 'مثال: 4 أسابيع'}
                           style={{
-                            width: '100%', height: 48, padding: '0 16px', background: '#E5E7EB',
-                            border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: '#0B1F3A',
+                            width: '100%', height: 48, padding: '0 16px', background: 'rgba(255,255,255,0.05)',
+                            border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: 'var(--text)',
                             fontFamily: 'var(--font-b)', outline: 'none'
                           }}
                         />
@@ -1672,10 +1672,10 @@ const AddPatient = () => {
                     <h3 style={{ fontFamily: 'var(--font-d)', fontSize: 16, marginBottom: 20, marginTop: 40, color: 'var(--blue)' }}>٢️⃣ الهدف من الاشتراك</h3>
 
                     <div style={{ marginBottom: 24 }}>
-                      <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', marginBottom: 12, display: 'block' }}>اختر أهدافك (يمكنك اختيار أكثر من هدف)</label>
+                      <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 12, display: 'block' }}>اختر أهدافك (يمكنك اختيار أكثر من هدف)</label>
                       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: 12 }}>
                         {['زيادة القوة', 'زيادة السرعة', 'تحسين الرشاقة', 'زيادة القدرة العضلية', 'تحسين التحمل', 'تقليل الإصابات', 'تحسين المستوى العام'].map((goal) => (
-                          <label key={goal} style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer', background: '#E5E7EB', padding: '12px', borderRadius: 8, border: '1px solid rgba(11,31,58,0.18)' }}>
+                          <label key={goal} style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer', background: 'rgba(255,255,255,0.05)', padding: '12px', borderRadius: 8, border: '1px solid rgba(11,31,58,0.18)' }}>
                             <input
                               type="checkbox"
                               checked={form.performanceGoals.includes(goal)}
@@ -1685,22 +1685,22 @@ const AddPatient = () => {
                               }}
                               style={{ width: 16, height: 16, accentColor: 'var(--blue)' }}
                             />
-                            <span style={{ fontSize: 13, color: '#0B1F3A', fontFamily: 'var(--font-b)' }}>{goal}</span>
+                            <span style={{ fontSize: 13, color: 'var(--text)', fontFamily: 'var(--font-b)' }}>{goal}</span>
                           </label>
                         ))}
                       </div>
                     </div>
 
                     <div style={{ marginBottom: 24 }}>
-                      <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', marginBottom: 8, display: 'block' }}>اكتب هدفك بالتحديد</label>
+                      <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 8, display: 'block' }}>اكتب هدفك بالتحديد</label>
                       <textarea
                         value={form.performanceGoalText}
                         onChange={(e) => setForm({ ...form, performanceGoalText: e.target.value })}
                         rows={3}
                         placeholder="ما الذي تطمح للوصول إليه من خلال البرنامج؟"
                         style={{
-                          width: '100%', padding: 16, background: '#E5E7EB',
-                          border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: '#0B1F3A',
+                          width: '100%', padding: 16, background: 'rgba(255,255,255,0.05)',
+                          border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: 'var(--text)',
                           fontFamily: 'var(--font-b)', fontSize: 14, outline: 'none', resize: 'vertical'
                         }}
                       />
@@ -1710,13 +1710,13 @@ const AddPatient = () => {
 
                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, marginBottom: 24 }}>
                       <div>
-                        <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', marginBottom: 8, display: 'block' }}>هل تعاني من إصابة حالية؟</label>
+                        <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 8, display: 'block' }}>هل تعاني من إصابة حالية؟</label>
                         <select
                           value={form.currentInjury}
                           onChange={(e) => setForm({ ...form, currentInjury: e.target.value as any })}
                           style={{
-                            width: '100%', height: 48, padding: '0 16px', background: '#E5E7EB',
-                            border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: '#0B1F3A',
+                            width: '100%', height: 48, padding: '0 16px', background: 'rgba(255,255,255,0.05)',
+                            border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: 'var(--text)',
                             fontFamily: 'var(--font-b)', outline: 'none'
                           }}
                         >
@@ -1727,15 +1727,15 @@ const AddPatient = () => {
                       </div>
                       {form.currentInjury === 'نعم' && (
                         <div>
-                          <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', marginBottom: 8, display: 'block' }}>تحديد مكان الإصابة</label>
+                          <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 8, display: 'block' }}>تحديد مكان الإصابة</label>
                           <input
                             type="text"
                             value={form.injuryLocation}
                             onChange={(e) => setForm({ ...form, injuryLocation: e.target.value })}
                             placeholder="مثال: الركبة اليمنى"
                             style={{
-                              width: '100%', height: 48, padding: '0 16px', background: '#E5E7EB',
-                              border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: '#0B1F3A',
+                              width: '100%', height: 48, padding: '0 16px', background: 'rgba(255,255,255,0.05)',
+                              border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: 'var(--text)',
                               fontFamily: 'var(--font-b)', outline: 'none'
                             }}
                           />
@@ -1745,13 +1745,13 @@ const AddPatient = () => {
 
                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, marginBottom: 24 }}>
                       <div>
-                        <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', marginBottom: 8, display: 'block' }}>هل أجريت عملية جراحية سابقًا؟</label>
+                        <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 8, display: 'block' }}>هل أجريت عملية جراحية سابقًا؟</label>
                         <select
                           value={form.previousSurgeries}
                           onChange={(e) => setForm({ ...form, previousSurgeries: e.target.value as any })}
                           style={{
-                            width: '100%', height: 48, padding: '0 16px', background: '#E5E7EB',
-                            border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: '#0B1F3A',
+                            width: '100%', height: 48, padding: '0 16px', background: 'rgba(255,255,255,0.05)',
+                            border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: 'var(--text)',
                             fontFamily: 'var(--font-b)', outline: 'none'
                           }}
                         >
@@ -1761,13 +1761,13 @@ const AddPatient = () => {
                         </select>
                       </div>
                       <div>
-                        <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', marginBottom: 8, display: 'block' }}>هل تعاني من أمراض مزمنة؟</label>
+                        <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 8, display: 'block' }}>هل تعاني من أمراض مزمنة؟</label>
                         <select
                           value={form.chronicDiseases}
                           onChange={(e) => setForm({ ...form, chronicDiseases: e.target.value as any })}
                           style={{
-                            width: '100%', height: 48, padding: '0 16px', background: '#E5E7EB',
-                            border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: '#0B1F3A',
+                            width: '100%', height: 48, padding: '0 16px', background: 'rgba(255,255,255,0.05)',
+                            border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: 'var(--text)',
                             fontFamily: 'var(--font-b)', outline: 'none'
                           }}
                         >
@@ -1782,29 +1782,29 @@ const AddPatient = () => {
 
                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, marginBottom: 24 }}>
                       <div>
-                        <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', marginBottom: 8, display: 'block' }}>عدد سنوات التدريب</label>
+                        <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 8, display: 'block' }}>عدد سنوات التدريب</label>
                         <input
                           type="number"
                           value={form.trainingYears}
                           onChange={(e) => setForm({ ...form, trainingYears: e.target.value })}
                           placeholder="سنة"
                           style={{
-                            width: '100%', height: 48, padding: '0 16px', background: '#E5E7EB',
-                            border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: '#0B1F3A',
+                            width: '100%', height: 48, padding: '0 16px', background: 'rgba(255,255,255,0.05)',
+                            border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: 'var(--text)',
                             fontFamily: 'var(--font-b)', outline: 'none'
                           }}
                         />
                       </div>
                       <div>
-                        <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', marginBottom: 8, display: 'block' }}>عدد أيام التدريب أسبوعيًا</label>
+                        <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 8, display: 'block' }}>عدد أيام التدريب أسبوعيًا</label>
                         <input
                           type="number"
                           value={form.trainingDaysPerWeek}
                           onChange={(e) => setForm({ ...form, trainingDaysPerWeek: e.target.value })}
                           placeholder="أيام"
                           style={{
-                            width: '100%', height: 48, padding: '0 16px', background: '#E5E7EB',
-                            border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: '#0B1F3A',
+                            width: '100%', height: 48, padding: '0 16px', background: 'rgba(255,255,255,0.05)',
+                            border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: 'var(--text)',
                             fontFamily: 'var(--font-b)', outline: 'none'
                           }}
                         />
@@ -1815,13 +1815,13 @@ const AddPatient = () => {
 
                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, marginBottom: 24 }}>
                       <div>
-                        <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', marginBottom: 8, display: 'block' }}>عدد ساعات النوم</label>
+                        <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 8, display: 'block' }}>عدد ساعات النوم</label>
                         <select
                           value={form.sleepHours}
                           onChange={(e) => setForm({ ...form, sleepHours: e.target.value as any })}
                           style={{
-                            width: '100%', height: 48, padding: '0 16px', background: '#E5E7EB',
-                            border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: '#0B1F3A',
+                            width: '100%', height: 48, padding: '0 16px', background: 'rgba(255,255,255,0.05)',
+                            border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: 'var(--text)',
                             fontFamily: 'var(--font-b)', outline: 'none'
                           }}
                         >
@@ -1832,13 +1832,13 @@ const AddPatient = () => {
                         </select>
                       </div>
                       <div>
-                        <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', marginBottom: 8, display: 'block' }}>النظام الغذائي</label>
+                        <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 8, display: 'block' }}>النظام الغذائي</label>
                         <select
                           value={form.diet}
                           onChange={(e) => setForm({ ...form, diet: e.target.value as any })}
                           style={{
-                            width: '100%', height: 48, padding: '0 16px', background: '#E5E7EB',
-                            border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: '#0B1F3A',
+                            width: '100%', height: 48, padding: '0 16px', background: 'rgba(255,255,255,0.05)',
+                            border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: 'var(--text)',
                             fontFamily: 'var(--font-b)', outline: 'none'
                           }}
                         >
@@ -1851,15 +1851,15 @@ const AddPatient = () => {
                     </div>
 
                     <div style={{ marginBottom: 24 }}>
-                      <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', marginBottom: 8, display: 'block' }}>مكملات غذائية</label>
+                      <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 8, display: 'block' }}>مكملات غذائية</label>
                       <input
                         type="text"
                         value={form.supplements}
                         onChange={(e) => setForm({ ...form, supplements: e.target.value })}
                         placeholder="أدخل المكملات (إن وُجدت)"
                         style={{
-                          width: '100%', height: 48, padding: '0 16px', background: '#E5E7EB',
-                          border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: '#0B1F3A',
+                          width: '100%', height: 48, padding: '0 16px', background: 'rgba(255,255,255,0.05)',
+                          border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: 'var(--text)',
                           fontFamily: 'var(--font-b)', outline: 'none'
                         }}
                       />
@@ -1875,7 +1875,7 @@ const AddPatient = () => {
                         { label: 'مستوى التحمل', key: 'enduranceLevelRating' }
                       ].map((item) => (
                         <div key={item.key}>
-                          <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', marginBottom: 12, display: 'flex', justifyContent: 'space-between' }}>
+                          <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 12, display: 'flex', justifyContent: 'space-between' }}>
                             <span>{item.label}</span>
                             <span style={{ color: 'var(--blue)', fontSize: 14 }}>{form[item.key as keyof typeof form]}/10</span>
                           </label>
@@ -1905,13 +1905,13 @@ const AddPatient = () => {
 
                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, marginBottom: 24 }}>
                       <div>
-                        <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', marginBottom: 8, display: 'block' }}>إصابة حالية؟</label>
+                        <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 8, display: 'block' }}>إصابة حالية؟</label>
                         <select
                           value={form.recoveryCurrentInjury}
                           onChange={(e) => setForm({ ...form, recoveryCurrentInjury: e.target.value as any })}
                           style={{
-                            width: '100%', height: 48, padding: '0 16px', background: '#E5E7EB',
-                            border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: '#0B1F3A',
+                            width: '100%', height: 48, padding: '0 16px', background: 'rgba(255,255,255,0.05)',
+                            border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: 'var(--text)',
                             fontFamily: 'var(--font-b)', outline: 'none'
                           }}
                         >
@@ -1923,15 +1923,15 @@ const AddPatient = () => {
 
                       {form.recoveryCurrentInjury === 'نعم' && (
                         <div>
-                          <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', marginBottom: 8, display: 'block' }}>مكان الإصابة</label>
+                          <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 8, display: 'block' }}>مكان الإصابة</label>
                           <input
                             type="text"
                             value={form.recoveryInjuryLocation}
                             onChange={(e) => setForm({ ...form, recoveryInjuryLocation: e.target.value })}
                             placeholder="حدد مكان الإصابة..."
                             style={{
-                              width: '100%', height: 48, padding: '0 16px', background: '#E5E7EB',
-                              border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: '#0B1F3A',
+                              width: '100%', height: 48, padding: '0 16px', background: 'rgba(255,255,255,0.05)',
+                              border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: 'var(--text)',
                               fontFamily: 'var(--font-b)', outline: 'none'
                             }}
                           />
@@ -1941,13 +1941,13 @@ const AddPatient = () => {
 
                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, marginBottom: 24 }}>
                       <div>
-                        <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', marginBottom: 8, display: 'block' }}>نوع الإصابة</label>
+                        <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 8, display: 'block' }}>نوع الإصابة</label>
                         <select
                           value={form.recoveryInjuryType}
                           onChange={(e) => setForm({ ...form, recoveryInjuryType: e.target.value as any })}
                           style={{
-                            width: '100%', height: 48, padding: '0 16px', background: '#E5E7EB',
-                            border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: '#0B1F3A',
+                            width: '100%', height: 48, padding: '0 16px', background: 'rgba(255,255,255,0.05)',
+                            border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: 'var(--text)',
                             fontFamily: 'var(--font-b)', outline: 'none'
                           }}
                         >
@@ -1961,15 +1961,15 @@ const AddPatient = () => {
                       </div>
                       {form.recoveryInjuryType === 'أخرى' && (
                         <div>
-                          <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', marginBottom: 8, display: 'block' }}>تحديد أخرى</label>
+                          <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 8, display: 'block' }}>تحديد أخرى</label>
                           <input
                             type="text"
                             value={form.recoveryInjuryTypeOther}
                             onChange={(e) => setForm({ ...form, recoveryInjuryTypeOther: e.target.value })}
                             placeholder="حدد نوع الإصابة..."
                             style={{
-                              width: '100%', height: 48, padding: '0 16px', background: '#E5E7EB',
-                              border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: '#0B1F3A',
+                              width: '100%', height: 48, padding: '0 16px', background: 'rgba(255,255,255,0.05)',
+                              border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: 'var(--text)',
                               fontFamily: 'var(--font-b)', outline: 'none'
                             }}
                           />
@@ -1979,13 +1979,13 @@ const AddPatient = () => {
 
                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, marginBottom: 24 }}>
                       <div>
-                        <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', marginBottom: 8, display: 'block' }}>عملية جراحية سابقة؟</label>
+                        <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 8, display: 'block' }}>عملية جراحية سابقة؟</label>
                         <select
                           value={form.recoveryPreviousSurgeries}
                           onChange={(e) => setForm({ ...form, recoveryPreviousSurgeries: e.target.value as any })}
                           style={{
-                            width: '100%', height: 48, padding: '0 16px', background: '#E5E7EB',
-                            border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: '#0B1F3A',
+                            width: '100%', height: 48, padding: '0 16px', background: 'rgba(255,255,255,0.05)',
+                            border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: 'var(--text)',
                             fontFamily: 'var(--font-b)', outline: 'none'
                           }}
                         >
@@ -1996,13 +1996,13 @@ const AddPatient = () => {
                       </div>
 
                       <div>
-                        <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', marginBottom: 8, display: 'block' }}>تورم / التهاب؟</label>
+                        <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 8, display: 'block' }}>تورم / التهاب؟</label>
                         <select
                           value={form.recoveryHasSwelling}
                           onChange={(e) => setForm({ ...form, recoveryHasSwelling: e.target.value as any })}
                           style={{
-                            width: '100%', height: 48, padding: '0 16px', background: '#E5E7EB',
-                            border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: '#0B1F3A',
+                            width: '100%', height: 48, padding: '0 16px', background: 'rgba(255,255,255,0.05)',
+                            border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: 'var(--text)',
                             fontFamily: 'var(--font-b)', outline: 'none'
                           }}
                         >
@@ -2016,28 +2016,28 @@ const AddPatient = () => {
                     {form.recoveryPreviousSurgeries === 'نعم' && (
                       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, marginBottom: 24 }}>
                         <div>
-                          <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', marginBottom: 8, display: 'block' }}>نوع العملية</label>
+                          <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 8, display: 'block' }}>نوع العملية</label>
                           <input
                             type="text"
                             value={form.recoverySurgeryType}
                             onChange={(e) => setForm({ ...form, recoverySurgeryType: e.target.value })}
                             placeholder="حدد نوع العملية..."
                             style={{
-                              width: '100%', height: 48, padding: '0 16px', background: '#E5E7EB',
-                              border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: '#0B1F3A',
+                              width: '100%', height: 48, padding: '0 16px', background: 'rgba(255,255,255,0.05)',
+                              border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: 'var(--text)',
                               fontFamily: 'var(--font-b)', outline: 'none'
                             }}
                           />
                         </div>
                         <div>
-                          <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', marginBottom: 8, display: 'block' }}>تاريخ العملية</label>
+                          <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 8, display: 'block' }}>تاريخ العملية</label>
                           <input
                             type="date"
                             value={form.recoverySurgeryDate}
                             onChange={(e) => setForm({ ...form, recoverySurgeryDate: e.target.value })}
                             style={{
-                              width: '100%', height: 48, padding: '0 16px', background: '#E5E7EB',
-                              border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: '#0B1F3A',
+                              width: '100%', height: 48, padding: '0 16px', background: 'rgba(255,255,255,0.05)',
+                              border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: 'var(--text)',
                               fontFamily: 'var(--font-b)', outline: 'none'
                             }}
                           />
@@ -2050,7 +2050,7 @@ const AddPatient = () => {
                     <div style={{ marginBottom: 24 }}>
                       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: 12 }}>
                         {['تقليل الألم', 'استعادة المدى الحركي', 'تقليل التعب العضلي', 'زيادة القوة العضلية', 'تحسين الأداء بعد التدريب / مباراة'].map((goal) => (
-                          <label key={goal} style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer', background: '#E5E7EB', padding: '12px', borderRadius: 8, border: '1px solid rgba(11,31,58,0.18)' }}>
+                          <label key={goal} style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer', background: 'rgba(255,255,255,0.05)', padding: '12px', borderRadius: 8, border: '1px solid rgba(11,31,58,0.18)' }}>
                             <input
                               type="checkbox"
                               checked={form.recoveryGoals.includes(goal)}
@@ -2060,22 +2060,22 @@ const AddPatient = () => {
                               }}
                               style={{ width: 16, height: 16, accentColor: 'var(--blue)' }}
                             />
-                            <span style={{ fontSize: 13, color: '#0B1F3A', fontFamily: 'var(--font-b)' }}>{goal}</span>
+                            <span style={{ fontSize: 13, color: 'var(--text)', fontFamily: 'var(--font-b)' }}>{goal}</span>
                           </label>
                         ))}
                       </div>
                     </div>
 
                     <div style={{ marginBottom: 24 }}>
-                      <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', marginBottom: 8, display: 'block' }}>أخرى (حدد)</label>
+                      <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 8, display: 'block' }}>أخرى (حدد)</label>
                       <input
                         type="text"
                         value={form.recoveryGoalOther}
                         onChange={(e) => setForm({ ...form, recoveryGoalOther: e.target.value })}
                         placeholder="أهداف أخرى..."
                         style={{
-                          width: '100%', height: 48, padding: '0 16px', background: '#E5E7EB',
-                          border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: '#0B1F3A',
+                          width: '100%', height: 48, padding: '0 16px', background: 'rgba(255,255,255,0.05)',
+                          border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: 'var(--text)',
                           fontFamily: 'var(--font-b)', outline: 'none'
                         }}
                       />
@@ -2084,7 +2084,7 @@ const AddPatient = () => {
                     <h3 style={{ fontFamily: 'var(--font-d)', fontSize: 16, marginBottom: 20, marginTop: 40, color: 'var(--blue)' }}>٤️⃣ تقييم قبل الجلسة</h3>
 
                     <div style={{ marginBottom: 24 }}>
-                      <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', marginBottom: 12, display: 'flex', justifyContent: 'space-between' }}>
+                      <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 12, display: 'flex', justifyContent: 'space-between' }}>
                         <span>الألم قبل الجلسة</span>
                         <span style={{ color: 'var(--blue)', fontSize: 14 }}>{form.recoveryPreSessionPain}/10</span>
                       </label>
@@ -2099,23 +2099,23 @@ const AddPatient = () => {
                     </div>
 
                     <div style={{ marginBottom: 24 }}>
-                      <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', marginBottom: 8, display: 'block' }}>ملاحظات إضافية (قبل الجلسة)</label>
+                      <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 8, display: 'block' }}>ملاحظات إضافية (قبل الجلسة)</label>
                       <textarea
                         value={form.recoveryPreSessionNotes}
                         onChange={(e) => setForm({ ...form, recoveryPreSessionNotes: e.target.value })}
                         rows={2}
                         placeholder="أدخل الملاحظات..."
-                        style={{ width: '100%', padding: 16, background: '#E5E7EB', border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: '#0B1F3A', fontFamily: 'var(--font-b)', resize: 'vertical' }}
+                        style={{ width: '100%', padding: 16, background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: 'var(--text)', fontFamily: 'var(--font-b)', resize: 'vertical' }}
                       />
                     </div>
 
                     <h3 style={{ fontFamily: 'var(--font-d)', fontSize: 16, marginBottom: 20, marginTop: 40, color: 'var(--blue)' }}>٥️⃣ خطة الجلسة</h3>
 
                     <div style={{ marginBottom: 24 }}>
-                      <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', marginBottom: 12, display: 'block' }}>نوع الاستشفاء</label>
+                      <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 12, display: 'block' }}>نوع الاستشفاء</label>
                       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: 12 }}>
                         {['علاج يدوي', 'حجامه', 'Cold / Heat Therapy', 'Stretching & Mobility'].map((type) => (
-                          <label key={type} style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer', background: '#E5E7EB', padding: '12px', borderRadius: 8, border: '1px solid rgba(11,31,58,0.18)' }}>
+                          <label key={type} style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer', background: 'rgba(255,255,255,0.05)', padding: '12px', borderRadius: 8, border: '1px solid rgba(11,31,58,0.18)' }}>
                             <input
                               type="checkbox"
                               checked={form.recoverySessionTypes.includes(type)}
@@ -2125,7 +2125,7 @@ const AddPatient = () => {
                               }}
                               style={{ width: 16, height: 16, accentColor: 'var(--blue)' }}
                             />
-                            <span style={{ fontSize: 13, color: '#0B1F3A', fontFamily: 'var(--font-b)' }}>{type}</span>
+                            <span style={{ fontSize: 13, color: 'var(--text)', fontFamily: 'var(--font-b)' }}>{type}</span>
                           </label>
                         ))}
                       </div>
@@ -2133,32 +2133,32 @@ const AddPatient = () => {
 
                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, marginBottom: 24 }}>
                       <div>
-                        <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', marginBottom: 8, display: 'block' }}>مدة الجلسة (دقائق)</label>
+                        <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 8, display: 'block' }}>مدة الجلسة (دقائق)</label>
                         <input
                           type="number"
                           value={form.recoverySessionDuration}
                           onChange={(e) => setForm({ ...form, recoverySessionDuration: e.target.value })}
                           placeholder="مثال: 45"
-                          style={{ width: '100%', height: 48, padding: '0 16px', background: '#E5E7EB', border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: '#0B1F3A', fontFamily: 'var(--font-b)', outline: 'none' }}
+                          style={{ width: '100%', height: 48, padding: '0 16px', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: 'var(--text)', fontFamily: 'var(--font-b)', outline: 'none' }}
                         />
                       </div>
                     </div>
 
                     <div style={{ marginBottom: 24 }}>
-                      <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', marginBottom: 8, display: 'block' }}>ملاحظات للعميل</label>
+                      <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 8, display: 'block' }}>ملاحظات للعميل</label>
                       <textarea
                         value={form.recoveryClientNotes}
                         onChange={(e) => setForm({ ...form, recoveryClientNotes: e.target.value })}
                         rows={2}
                         placeholder="أدخل الملاحظات..."
-                        style={{ width: '100%', padding: 16, background: '#E5E7EB', border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: '#0B1F3A', fontFamily: 'var(--font-b)', resize: 'vertical' }}
+                        style={{ width: '100%', padding: 16, background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: 'var(--text)', fontFamily: 'var(--font-b)', resize: 'vertical' }}
                       />
                     </div>
 
                     <h3 style={{ fontFamily: 'var(--font-d)', fontSize: 16, marginBottom: 20, marginTop: 40, color: 'var(--blue)' }}>٦️⃣ تقييم بعد الجلسة</h3>
 
                     <div style={{ marginBottom: 24 }}>
-                      <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', marginBottom: 12, display: 'flex', justifyContent: 'space-between' }}>
+                      <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 12, display: 'flex', justifyContent: 'space-between' }}>
                         <span>الألم بعد الجلسة</span>
                         <span style={{ color: 'var(--blue)', fontSize: 14 }}>{form.recoveryPostSessionPain}/10</span>
                       </label>
@@ -2173,13 +2173,13 @@ const AddPatient = () => {
                     </div>
 
                     <div style={{ marginBottom: 24 }}>
-                      <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', marginBottom: 8, display: 'block' }}>ملاحظات إضافية (بعد الجلسة)</label>
+                      <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 8, display: 'block' }}>ملاحظات إضافية (بعد الجلسة)</label>
                       <textarea
                         value={form.recoveryPostSessionNotes}
                         onChange={(e) => setForm({ ...form, recoveryPostSessionNotes: e.target.value })}
                         rows={2}
                         placeholder="أدخل الملاحظات..."
-                        style={{ width: '100%', padding: 16, background: '#E5E7EB', border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: '#0B1F3A', fontFamily: 'var(--font-b)', resize: 'vertical' }}
+                        style={{ width: '100%', padding: 16, background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: 'var(--text)', fontFamily: 'var(--font-b)', resize: 'vertical' }}
                       />
                     </div>
 
@@ -2187,24 +2187,24 @@ const AddPatient = () => {
 
                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, marginBottom: 24 }}>
                       <div>
-                        <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', marginBottom: 8, display: 'block' }}>تاريخ الجلسة القادمة</label>
+                        <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 8, display: 'block' }}>تاريخ الجلسة القادمة</label>
                         <input
                           type="date"
                           value={form.recoveryNextSessionDate}
                           onChange={(e) => setForm({ ...form, recoveryNextSessionDate: e.target.value })}
-                          style={{ width: '100%', height: 48, padding: '0 16px', background: '#E5E7EB', border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: '#0B1F3A', fontFamily: 'var(--font-b)', outline: 'none' }}
+                          style={{ width: '100%', height: 48, padding: '0 16px', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: 'var(--text)', fontFamily: 'var(--font-b)', outline: 'none' }}
                         />
                       </div>
                     </div>
 
                     <div style={{ marginBottom: 24 }}>
-                      <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', marginBottom: 8, display: 'block' }}>ملاحظات للمتابعة</label>
+                      <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 8, display: 'block' }}>ملاحظات للمتابعة</label>
                       <textarea
                         value={form.recoveryFollowUpNotes}
                         onChange={(e) => setForm({ ...form, recoveryFollowUpNotes: e.target.value })}
                         rows={2}
                         placeholder="أدخل الملاحظات..."
-                        style={{ width: '100%', padding: 16, background: '#E5E7EB', border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: '#0B1F3A', fontFamily: 'var(--font-b)', resize: 'vertical' }}
+                        style={{ width: '100%', padding: 16, background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: 'var(--text)', fontFamily: 'var(--font-b)', resize: 'vertical' }}
                       />
                     </div>
                   </>
@@ -2214,13 +2214,13 @@ const AddPatient = () => {
 
                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, marginBottom: 24 }}>
                       <div>
-                        <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', marginBottom: 8, display: 'block' }}>إصابة حالية؟</label>
+                        <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 8, display: 'block' }}>إصابة حالية؟</label>
                         <select
                           value={form.clubInjuryCurrent}
                           onChange={(e) => setForm({ ...form, clubInjuryCurrent: e.target.value as any })}
                           style={{
-                            width: '100%', height: 48, padding: '0 16px', background: '#E5E7EB',
-                            border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: '#0B1F3A',
+                            width: '100%', height: 48, padding: '0 16px', background: 'rgba(255,255,255,0.05)',
+                            border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: 'var(--text)',
                             fontFamily: 'var(--font-b)', outline: 'none'
                           }}
                         >
@@ -2231,15 +2231,15 @@ const AddPatient = () => {
                       </div>
                       {form.clubInjuryCurrent === 'نعم' && (
                         <div>
-                          <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', marginBottom: 8, display: 'block' }}>مكان الإصابة</label>
+                          <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 8, display: 'block' }}>مكان الإصابة</label>
                           <input
                             type="text"
                             value={form.clubInjuryLocation}
                             onChange={(e) => setForm({ ...form, clubInjuryLocation: e.target.value })}
                             placeholder="حدد مكان الإصابة..."
                             style={{
-                              width: '100%', height: 48, padding: '0 16px', background: '#E5E7EB',
-                              border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: '#0B1F3A',
+                              width: '100%', height: 48, padding: '0 16px', background: 'rgba(255,255,255,0.05)',
+                              border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: 'var(--text)',
                               fontFamily: 'var(--font-b)', outline: 'none'
                             }}
                           />
@@ -2249,13 +2249,13 @@ const AddPatient = () => {
 
                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, marginBottom: 24 }}>
                       <div>
-                        <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', marginBottom: 8, display: 'block' }}>نوع الإصابة</label>
+                        <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 8, display: 'block' }}>نوع الإصابة</label>
                         <select
                           value={form.clubInjuryType}
                           onChange={(e) => setForm({ ...form, clubInjuryType: e.target.value as any })}
                           style={{
-                            width: '100%', height: 48, padding: '0 16px', background: '#E5E7EB',
-                            border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: '#0B1F3A',
+                            width: '100%', height: 48, padding: '0 16px', background: 'rgba(255,255,255,0.05)',
+                            border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: 'var(--text)',
                             fontFamily: 'var(--font-b)', outline: 'none'
                           }}
                         >
@@ -2269,15 +2269,15 @@ const AddPatient = () => {
                       </div>
                       {form.clubInjuryType === 'أخرى' && (
                         <div>
-                          <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', marginBottom: 8, display: 'block' }}>تحديد أخرى</label>
+                          <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 8, display: 'block' }}>تحديد أخرى</label>
                           <input
                             type="text"
                             value={form.clubInjuryTypeOther}
                             onChange={(e) => setForm({ ...form, clubInjuryTypeOther: e.target.value })}
                             placeholder="حدد نوع الإصابة..."
                             style={{
-                              width: '100%', height: 48, padding: '0 16px', background: '#E5E7EB',
-                              border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: '#0B1F3A',
+                              width: '100%', height: 48, padding: '0 16px', background: 'rgba(255,255,255,0.05)',
+                              border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: 'var(--text)',
                               fontFamily: 'var(--font-b)', outline: 'none'
                             }}
                           />
@@ -2287,13 +2287,13 @@ const AddPatient = () => {
 
                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, marginBottom: 24 }}>
                       <div>
-                        <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', marginBottom: 8, display: 'block' }}>عملية جراحية سابقة؟</label>
+                        <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 8, display: 'block' }}>عملية جراحية سابقة؟</label>
                         <select
                           value={form.clubSurgery}
                           onChange={(e) => setForm({ ...form, clubSurgery: e.target.value as any })}
                           style={{
-                            width: '100%', height: 48, padding: '0 16px', background: '#E5E7EB',
-                            border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: '#0B1F3A',
+                            width: '100%', height: 48, padding: '0 16px', background: 'rgba(255,255,255,0.05)',
+                            border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: 'var(--text)',
                             fontFamily: 'var(--font-b)', outline: 'none'
                           }}
                         >
@@ -2303,13 +2303,13 @@ const AddPatient = () => {
                         </select>
                       </div>
                       <div>
-                        <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', marginBottom: 8, display: 'block' }}>تورم / التهاب؟</label>
+                        <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 8, display: 'block' }}>تورم / التهاب؟</label>
                         <select
                           value={form.clubHasSwelling}
                           onChange={(e) => setForm({ ...form, clubHasSwelling: e.target.value as any })}
                           style={{
-                            width: '100%', height: 48, padding: '0 16px', background: '#E5E7EB',
-                            border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: '#0B1F3A',
+                            width: '100%', height: 48, padding: '0 16px', background: 'rgba(255,255,255,0.05)',
+                            border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: 'var(--text)',
                             fontFamily: 'var(--font-b)', outline: 'none'
                           }}
                         >
@@ -2323,28 +2323,28 @@ const AddPatient = () => {
                     {form.clubSurgery === 'نعم' && (
                       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, marginBottom: 24 }}>
                         <div>
-                          <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', marginBottom: 8, display: 'block' }}>نوع العملية</label>
+                          <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 8, display: 'block' }}>نوع العملية</label>
                           <input
                             type="text"
                             value={form.clubSurgeryType}
                             onChange={(e) => setForm({ ...form, clubSurgeryType: e.target.value })}
                             placeholder="حدد نوع العملية..."
                             style={{
-                              width: '100%', height: 48, padding: '0 16px', background: '#E5E7EB',
-                              border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: '#0B1F3A',
+                              width: '100%', height: 48, padding: '0 16px', background: 'rgba(255,255,255,0.05)',
+                              border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: 'var(--text)',
                               fontFamily: 'var(--font-b)', outline: 'none'
                             }}
                           />
                         </div>
                         <div>
-                          <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', marginBottom: 8, display: 'block' }}>تاريخ العملية</label>
+                          <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 8, display: 'block' }}>تاريخ العملية</label>
                           <input
                             type="date"
                             value={form.clubSurgeryDate}
                             onChange={(e) => setForm({ ...form, clubSurgeryDate: e.target.value })}
                             style={{
-                              width: '100%', height: 48, padding: '0 16px', background: '#E5E7EB',
-                              border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: '#0B1F3A',
+                              width: '100%', height: 48, padding: '0 16px', background: 'rgba(255,255,255,0.05)',
+                              border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: 'var(--text)',
                               fontFamily: 'var(--font-b)', outline: 'none'
                             }}
                           />
@@ -2353,7 +2353,7 @@ const AddPatient = () => {
                     )}
 
                     <div style={{ marginBottom: 24 }}>
-                      <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', marginBottom: 12, display: 'flex', justifyContent: 'space-between' }}>
+                      <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 12, display: 'flex', justifyContent: 'space-between' }}>
                         <span>مستوى الألم الحالي</span>
                         <span style={{ color: 'var(--blue)', fontSize: 14 }}>{form.clubPainCurrent}/10</span>
                       </label>
@@ -2372,7 +2372,7 @@ const AddPatient = () => {
                     <div style={{ marginBottom: 24 }}>
                       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: 12 }}>
                         {['تقليل الألم', 'استعادة المدى الحركي', 'تقليل التعب العضلي', 'تحسين الأداء قبل المباريات', 'الوقاية من الإصابات', 'زيادة القوة / السرعة / التحمل'].map((goal) => (
-                          <label key={goal} style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer', background: '#E5E7EB', padding: '12px', borderRadius: 8, border: '1px solid rgba(11,31,58,0.18)' }}>
+                          <label key={goal} style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer', background: 'rgba(255,255,255,0.05)', padding: '12px', borderRadius: 8, border: '1px solid rgba(11,31,58,0.18)' }}>
                             <input
                               type="checkbox"
                               checked={form.clubGoals.includes(goal)}
@@ -2382,22 +2382,22 @@ const AddPatient = () => {
                               }}
                               style={{ width: 16, height: 16, accentColor: 'var(--blue)' }}
                             />
-                            <span style={{ fontSize: 13, color: '#0B1F3A', fontFamily: 'var(--font-b)' }}>{goal}</span>
+                            <span style={{ fontSize: 13, color: 'var(--text)', fontFamily: 'var(--font-b)' }}>{goal}</span>
                           </label>
                         ))}
                       </div>
                     </div>
 
                     <div style={{ marginBottom: 24 }}>
-                      <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', marginBottom: 8, display: 'block' }}>أخرى (حدد)</label>
+                      <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 8, display: 'block' }}>أخرى (حدد)</label>
                       <input
                         type="text"
                         value={form.clubGoalOther}
                         onChange={(e) => setForm({ ...form, clubGoalOther: e.target.value })}
                         placeholder="أهداف أخرى..."
                         style={{
-                          width: '100%', height: 48, padding: '0 16px', background: '#E5E7EB',
-                          border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: '#0B1F3A',
+                          width: '100%', height: 48, padding: '0 16px', background: 'rgba(255,255,255,0.05)',
+                          border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: 'var(--text)',
                           fontFamily: 'var(--font-b)', outline: 'none'
                         }}
                       />
@@ -2406,7 +2406,7 @@ const AddPatient = () => {
                     <h3 style={{ fontFamily: 'var(--font-d)', fontSize: 16, marginBottom: 20, marginTop: 40, color: 'var(--blue)' }}>٤️⃣ تقييم سريع قبل الجلسة</h3>
 
                     <div style={{ marginBottom: 24 }}>
-                      <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', marginBottom: 12, display: 'flex', justifyContent: 'space-between' }}>
+                      <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 12, display: 'flex', justifyContent: 'space-between' }}>
                         <span>الألم قبل الجلسة</span>
                         <span style={{ color: 'var(--blue)', fontSize: 14 }}>{form.clubPrePain}/10</span>
                       </label>
@@ -2422,29 +2422,29 @@ const AddPatient = () => {
 
                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, marginBottom: 24 }}>
                       <div>
-                        <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', marginBottom: 8, display: 'block' }}>المدى الحركي (ROM)</label>
+                        <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 8, display: 'block' }}>المدى الحركي (ROM)</label>
                         <input
                           type="text"
                           value={form.clubPreROM}
                           onChange={(e) => setForm({ ...form, clubPreROM: e.target.value })}
                           placeholder="أدخل المدى الحركي..."
                           style={{
-                            width: '100%', height: 48, padding: '0 16px', background: '#E5E7EB',
-                            border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: '#0B1F3A',
+                            width: '100%', height: 48, padding: '0 16px', background: 'rgba(255,255,255,0.05)',
+                            border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: 'var(--text)',
                             fontFamily: 'var(--font-b)', outline: 'none'
                           }}
                         />
                       </div>
                       <div>
-                        <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', marginBottom: 8, display: 'block' }}>القوة العضلية (MMT 0–5)</label>
+                        <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 8, display: 'block' }}>القوة العضلية (MMT 0–5)</label>
                         <input
                           type="text"
                           value={form.clubPreMMT}
                           onChange={(e) => setForm({ ...form, clubPreMMT: e.target.value })}
                           placeholder="مثال: 4/5"
                           style={{
-                            width: '100%', height: 48, padding: '0 16px', background: '#E5E7EB',
-                            border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: '#0B1F3A',
+                            width: '100%', height: 48, padding: '0 16px', background: 'rgba(255,255,255,0.05)',
+                            border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: 'var(--text)',
                             fontFamily: 'var(--font-b)', outline: 'none'
                           }}
                         />
@@ -2452,23 +2452,23 @@ const AddPatient = () => {
                     </div>
 
                     <div style={{ marginBottom: 24 }}>
-                      <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', marginBottom: 8, display: 'block' }}>ملاحظات إضافية</label>
+                      <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 8, display: 'block' }}>ملاحظات إضافية</label>
                       <textarea
                         value={form.clubPreNotes}
                         onChange={(e) => setForm({ ...form, clubPreNotes: e.target.value })}
                         rows={2}
                         placeholder="أدخل الملاحظات..."
-                        style={{ width: '100%', padding: 16, background: '#E5E7EB', border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: '#0B1F3A', fontFamily: 'var(--font-b)', resize: 'vertical' }}
+                        style={{ width: '100%', padding: 16, background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: 'var(--text)', fontFamily: 'var(--font-b)', resize: 'vertical' }}
                       />
                     </div>
 
                     <h3 style={{ fontFamily: 'var(--font-d)', fontSize: 16, marginBottom: 20, marginTop: 40, color: 'var(--blue)' }}>٥️⃣ خطة الجلسة</h3>
 
                     <div style={{ marginBottom: 24 }}>
-                      <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', marginBottom: 12, display: 'block' }}>نوع الاستشفاء</label>
+                      <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 12, display: 'block' }}>نوع الاستشفاء</label>
                       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: 12 }}>
                         {['علاج يدوي', 'تمارين استشفاء', 'حجامه', 'Cold / Heat Therapy', 'air pressure', 'Stretching & Mobility'].map((type) => (
-                          <label key={type} style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer', background: '#E5E7EB', padding: '12px', borderRadius: 8, border: '1px solid rgba(11,31,58,0.18)' }}>
+                          <label key={type} style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer', background: 'rgba(255,255,255,0.05)', padding: '12px', borderRadius: 8, border: '1px solid rgba(11,31,58,0.18)' }}>
                             <input
                               type="checkbox"
                               checked={form.clubSessionTypes.includes(type)}
@@ -2478,7 +2478,7 @@ const AddPatient = () => {
                               }}
                               style={{ width: 16, height: 16, accentColor: 'var(--blue)' }}
                             />
-                            <span style={{ fontSize: 13, color: '#0B1F3A', fontFamily: 'var(--font-b)' }}>{type}</span>
+                            <span style={{ fontSize: 13, color: 'var(--text)', fontFamily: 'var(--font-b)' }}>{type}</span>
                           </label>
                         ))}
                       </div>
@@ -2486,32 +2486,32 @@ const AddPatient = () => {
 
                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, marginBottom: 24 }}>
                       <div>
-                        <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', marginBottom: 8, display: 'block' }}>مدة الجلسة (دقيقة)</label>
+                        <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 8, display: 'block' }}>مدة الجلسة (دقيقة)</label>
                         <input
                           type="number"
                           value={form.clubSessionDuration}
                           onChange={(e) => setForm({ ...form, clubSessionDuration: e.target.value })}
                           placeholder="مثال: 45"
-                          style={{ width: '100%', height: 48, padding: '0 16px', background: '#E5E7EB', border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: '#0B1F3A', fontFamily: 'var(--font-b)', outline: 'none' }}
+                          style={{ width: '100%', height: 48, padding: '0 16px', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: 'var(--text)', fontFamily: 'var(--font-b)', outline: 'none' }}
                         />
                       </div>
                     </div>
 
                     <div style={{ marginBottom: 24 }}>
-                      <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', marginBottom: 8, display: 'block' }}>ملاحظات للأخصائي</label>
+                      <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 8, display: 'block' }}>ملاحظات للأخصائي</label>
                       <textarea
                         value={form.clubSessionNotes}
                         onChange={(e) => setForm({ ...form, clubSessionNotes: e.target.value })}
                         rows={2}
                         placeholder="أدخل الملاحظات..."
-                        style={{ width: '100%', padding: 16, background: '#E5E7EB', border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: '#0B1F3A', fontFamily: 'var(--font-b)', resize: 'vertical' }}
+                        style={{ width: '100%', padding: 16, background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: 'var(--text)', fontFamily: 'var(--font-b)', resize: 'vertical' }}
                       />
                     </div>
 
                     <h3 style={{ fontFamily: 'var(--font-d)', fontSize: 16, marginBottom: 20, marginTop: 40, color: 'var(--blue)' }}>٦️⃣ تقييم بعد الجلسة</h3>
 
                     <div style={{ marginBottom: 24 }}>
-                      <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', marginBottom: 12, display: 'flex', justifyContent: 'space-between' }}>
+                      <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 12, display: 'flex', justifyContent: 'space-between' }}>
                         <span>الألم بعد الجلسة</span>
                         <span style={{ color: 'var(--blue)', fontSize: 14 }}>{form.clubPostPain}/10</span>
                       </label>
@@ -2527,13 +2527,13 @@ const AddPatient = () => {
 
                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, marginBottom: 24 }}>
                       <div>
-                        <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', marginBottom: 8, display: 'block' }}>تحسن المدى الحركي؟</label>
+                        <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 8, display: 'block' }}>تحسن المدى الحركي؟</label>
                         <select
                           value={form.clubPostROMImproved}
                           onChange={(e) => setForm({ ...form, clubPostROMImproved: e.target.value as any })}
                           style={{
-                            width: '100%', height: 48, padding: '0 16px', background: '#E5E7EB',
-                            border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: '#0B1F3A',
+                            width: '100%', height: 48, padding: '0 16px', background: 'rgba(255,255,255,0.05)',
+                            border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: 'var(--text)',
                             fontFamily: 'var(--font-b)', outline: 'none'
                           }}
                         >
@@ -2543,13 +2543,13 @@ const AddPatient = () => {
                         </select>
                       </div>
                       <div>
-                        <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', marginBottom: 8, display: 'block' }}>تحسن القوة؟</label>
+                        <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 8, display: 'block' }}>تحسن القوة؟</label>
                         <select
                           value={form.clubPostStrengthImproved}
                           onChange={(e) => setForm({ ...form, clubPostStrengthImproved: e.target.value as any })}
                           style={{
-                            width: '100%', height: 48, padding: '0 16px', background: '#E5E7EB',
-                            border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: '#0B1F3A',
+                            width: '100%', height: 48, padding: '0 16px', background: 'rgba(255,255,255,0.05)',
+                            border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: 'var(--text)',
                             fontFamily: 'var(--font-b)', outline: 'none'
                           }}
                         >
@@ -2585,29 +2585,29 @@ const AddPatient = () => {
                   {form.logInitialSession && (
                     <div className="fu" style={{ display: 'grid', gridTemplateColumns: '120px 1fr', gap: 16 }}>
                       <div>
-                        <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', marginBottom: 8, display: 'block' }}>سعر الجلسة</label>
+                        <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 8, display: 'block' }}>سعر الجلسة</label>
                         <input
                           type="number"
                           value={form.sessionPrice}
                           onChange={(e) => setForm({ ...form, sessionPrice: e.target.value })}
                           placeholder="0.00"
                           style={{
-                            width: '100%', height: 48, padding: '0 12px', background: '#E5E7EB',
+                            width: '100%', height: 48, padding: '0 12px', background: 'rgba(255,255,255,0.05)',
                             border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: 'var(--success)',
                             fontFamily: 'var(--font-d)', fontWeight: 900, outline: 'none'
                           }}
                         />
                       </div>
                       <div>
-                        <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', marginBottom: 8, display: 'block' }}>ملاحظات الجلسة</label>
+                        <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 8, display: 'block' }}>ملاحظات الجلسة</label>
                         <input
                           type="text"
                           value={form.sessionNotes}
                           onChange={(e) => setForm({ ...form, sessionNotes: e.target.value })}
                           placeholder="مثال: تم تقييم الحالة والبدء في التمرين..."
                           style={{
-                            width: '100%', height: 48, padding: '0 16px', background: '#E5E7EB',
-                            border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: '#0B1F3A',
+                            width: '100%', height: 48, padding: '0 16px', background: 'rgba(255,255,255,0.05)',
+                            border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: 'var(--text)',
                             fontFamily: 'var(--font-b)', fontSize: 13, outline: 'none'
                           }}
                         />
@@ -2627,7 +2627,7 @@ const AddPatient = () => {
                 border: '1px solid rgba(216,210,200,0.1)',
                 marginBottom: 24
               }}>
-                <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', marginBottom: 12, display: 'block' }}>جهة التحويل</label>
+                <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 12, display: 'block' }}>جهة التحويل</label>
                 <div style={{ display: 'flex', gap: 24, marginBottom: form.referralSource === 'doctor' ? 20 : 0 }}>
                   <label style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer' }}>
                     <input
@@ -2651,15 +2651,15 @@ const AddPatient = () => {
 
                 {form.referralSource === 'doctor' && (
                   <div className="fu">
-                    <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', marginBottom: 8, display: 'block' }}>اسم الطبيب</label>
+                    <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 8, display: 'block' }}>اسم الطبيب</label>
                     <input
                       type="text"
                       value={form.referringDoctor}
                       onChange={(e) => setForm({ ...form, referringDoctor: e.target.value })}
                       placeholder="اسم الطبيب المحول"
                       style={{
-                        width: '100%', height: 48, padding: '0 16px', background: '#E5E7EB',
-                        border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: '#0B1F3A',
+                        width: '100%', height: 48, padding: '0 16px', background: 'rgba(255,255,255,0.05)',
+                        border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: 'var(--text)',
                         fontFamily: 'var(--font-b)', outline: 'none'
                       }}
                     />
@@ -2669,15 +2669,15 @@ const AddPatient = () => {
             )}
 
             <div style={{ marginBottom: 24 }}>
-              <label style={{ fontSize: 11, fontWeight: 700, color: '#374151', marginBottom: 8, display: 'block' }}>ملاحظات</label>
+              <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 8, display: 'block' }}>ملاحظات</label>
               <textarea
                 value={form.notes}
                 onChange={(e) => setForm({ ...form, notes: e.target.value })}
                 rows={3}
                 placeholder="ملاحظات إضافية..."
                 style={{
-                  width: '100%', padding: 16, background: '#E5E7EB',
-                  border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: '#0B1F3A',
+                  width: '100%', padding: 16, background: 'rgba(255,255,255,0.05)',
+                  border: '1px solid rgba(11,31,58,0.18)', borderRadius: 10, color: 'var(--text)',
                   fontFamily: 'var(--font-b)', fontSize: 14, outline: 'none', resize: 'vertical'
                 }}
               />
@@ -2690,8 +2690,8 @@ const AddPatient = () => {
                 style={{
                   flex: 1,
                   display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
-                  background: '#2563EB', border: 'none',
-                  borderRadius: 10, padding: '16px 28px', color: '#0B1F3A',
+                  background: '#1B3158', border: 'none',
+                  borderRadius: 10, padding: '16px 28px', color: 'var(--text)',
                   fontFamily: 'var(--font-b)', fontWeight: 700, fontSize: 16, cursor: 'pointer'
                 }}
               >
@@ -2704,8 +2704,8 @@ const AddPatient = () => {
                 type="button"
                 onClick={() => navigate('/patients')}
                 style={{
-                  background: '#E5E7EB', border: '1px solid rgba(11,31,58,0.18)',
-                  borderRadius: 10, padding: '16px 28px', color: '#374151',
+                  background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(11,31,58,0.18)',
+                  borderRadius: 10, padding: '16px 28px', color: 'var(--text-muted)',
                   fontFamily: 'var(--font-b)', fontWeight: 700, fontSize: 14, cursor: 'pointer'
                 }}
               >

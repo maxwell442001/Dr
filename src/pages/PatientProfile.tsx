@@ -7,7 +7,7 @@ import { showSuccess } from '@/utils/toast';
 
 const CSS = `
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@400;500;700&display=swap');
-:root{--bg:#F3F4F6;--surface:#FFFFFF;--surface2:#E5E7EB;--surface3:#D1D5DB;--border:rgba(11,31,58,0.12);--border2:rgba(11,31,58,0.18);--gold:#2563EB;--gold-b:#2563EB;--blue:#2563EB;--teal:#10B981;--danger:#EF4444;--warning:#F59E0B;--success:#10B981;--text:#0B1F3A;--text-muted:#6B7280;--font-d:'Cairo',sans-serif;--font-b:'Tajawal',sans-serif;--r:16px;--r-sm:10px;--r-xs:7px;}
+:root{--bg:#0B1426;--surface:#142442;--surface2:#1B3158;--surface3:#264174;--border:rgba(255,255,255,0.08);--border2:rgba(255,255,255,0.12);--gold:#5D8B37;--gold-b:#5D8B37;--gold-dim:rgba(93,139,55,0.15);--blue:#5D8B37;--teal:#5D8B37;--danger:#EF4444;--warning:#FBBF24;--success:#5D8B37;--info:#5D8B37;--text:#FFFFFF;--text-muted:rgba(255,255,255,0.6);--font-d:'Cairo',sans-serif;--font-b:'Tajawal',sans-serif;--r:16px;--r-sm:10px;--r-xs:7px;}
 *,*::before,*::after{box-sizing:border-box;}
 .pp-root{font-family:var(--font-b);color:var(--text);direction:rtl;}
 @keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
@@ -53,7 +53,7 @@ const PatientProfile = () => {
     return (
       <Layout>
         <style>{CSS}</style>
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '60vh', color: '#374151', fontFamily: 'var(--font-b)' }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '60vh', color: 'var(--text-muted)', fontFamily: 'var(--font-b)' }}>
           <div style={{ textAlign: 'center' }}>
             <div style={{ width: 40, height: 40, border: '3px solid var(--gold)', borderTopColor: 'transparent', borderRadius: '50%', animation: 'spin 1s linear infinite', margin: '0 auto 12px' }} />
             <p>جاري التحميل...</p>
@@ -90,13 +90,13 @@ const PatientProfile = () => {
           <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
             <button
               onClick={() => navigate('/patients')}
-              style={{ width: 36, height: 36, borderRadius: 'var(--r-xs)', background: '#2563EB', border: '1px solid rgba(11,31,58,0.18)', color: '#374151', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+              style={{ width: 36, height: 36, borderRadius: 'var(--r-xs)', background: '#1B3158', border: '1px solid rgba(11,31,58,0.18)', color: 'var(--text-muted)', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
             >
               <span style={{ width: 16, height: 16 }}><Ic.Back /></span>
             </button>
             <div>
-              <h1 style={{ fontFamily: 'var(--font-d)', fontWeight: 900, fontSize: 20, color: '#0B1F3A' }}>الملف الشخصي</h1>
-              <p style={{ fontSize: 12, color: '#374151', marginTop: 4, fontFamily: 'var(--font-b)' }}>{patient.name}</p>
+              <h1 style={{ fontFamily: 'var(--font-d)', fontWeight: 900, fontSize: 20, color: 'var(--text)' }}>الملف الشخصي</h1>
+              <p style={{ fontSize: 12, color: 'var(--text-muted)', marginTop: 4, fontFamily: 'var(--font-b)' }}>{patient.name}</p>
             </div>
           </div>
           <div style={{ display: 'flex', gap: 10 }}>
@@ -120,7 +120,7 @@ const PatientProfile = () => {
         {/* Profile Card */}
         <div className="fu d2" style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: 24, marginBottom: 24 }}>
           {/* Personal Info Card */}
-          <div style={{ background: '#2563EB', border: '1px solid rgba(11,31,58,0.12)', borderRadius: 'var(--r)', padding: 24 }}>
+          <div style={{ background: '#1B3158', border: '1px solid rgba(11,31,58,0.12)', borderRadius: 'var(--r)', padding: 24 }}>
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', marginBottom: 24 }}>
               <div style={{
                 width: 100, height: 100, borderRadius: '50%',
@@ -132,44 +132,44 @@ const PatientProfile = () => {
               }}>
                 {patient.name?.charAt(0)}
               </div>
-              <h2 style={{ fontFamily: 'var(--font-d)', fontWeight: 900, fontSize: 22, color: '#0B1F3A', margin: 0 }}>{patient.name}</h2>
-              <p style={{ fontSize: 13, color: '#374151', marginTop: 4, fontFamily: 'var(--font-b)' }}>
+              <h2 style={{ fontFamily: 'var(--font-d)', fontWeight: 900, fontSize: 22, color: 'var(--text)', margin: 0 }}>{patient.name}</h2>
+              <p style={{ fontSize: 13, color: 'var(--text-muted)', marginTop: 4, fontFamily: 'var(--font-b)' }}>
                 {patient.injuryType || 'بدون إصابة'}
               </p>
               {patient.notes && (
-                <div style={{ marginTop: 12, padding: '10px 14px', background: '#E5E7EB', borderRadius: 8, border: '1px solid rgba(11,31,58,0.18)' }}>
-                  <p style={{ fontSize: 11, color: '#374151', margin: 0, fontFamily: 'var(--font-b)' }}>ملاحظة:</p>
-                  <p style={{ fontSize: 12, color: '#0B1F3A', margin: '4px 0 0', fontFamily: 'var(--font-b)' }}>{patient.notes}</p>
+                <div style={{ marginTop: 12, padding: '10px 14px', background: 'rgba(255,255,255,0.05)', borderRadius: 8, border: '1px solid rgba(11,31,58,0.18)' }}>
+                  <p style={{ fontSize: 11, color: 'var(--text-muted)', margin: 0, fontFamily: 'var(--font-b)' }}>ملاحظة:</p>
+                  <p style={{ fontSize: 12, color: 'var(--text)', margin: '4px 0 0', fontFamily: 'var(--font-b)' }}>{patient.notes}</p>
                 </div>
               )}
             </div>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
               {patient.phone && (
-                <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '10px 14px', background: '#E5E7EB', borderRadius: 8 }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '10px 14px', background: 'rgba(255,255,255,0.05)', borderRadius: 8 }}>
                   <span style={{ width: 16, height: 16, color: 'var(--teal)' }}><Ic.Phone /></span>
                   <div>
-                    <p style={{ fontSize: 10, color: '#374151', margin: 0, fontFamily: 'var(--font-b)' }}>الهاتف</p>
-                    <p style={{ fontSize: 13, color: '#0B1F3A', margin: 0, fontFamily: 'var(--font-d)', direction: 'ltr', textAlign: 'right' }}>{patient.phone}</p>
+                    <p style={{ fontSize: 10, color: 'var(--text-muted)', margin: 0, fontFamily: 'var(--font-b)' }}>الهاتف</p>
+                    <p style={{ fontSize: 13, color: 'var(--text)', margin: 0, fontFamily: 'var(--font-d)', direction: 'ltr', textAlign: 'right' }}>{patient.phone}</p>
                   </div>
                 </div>
               )}
               {(patient.country || patient.city) && (
-                <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '10px 14px', background: '#E5E7EB', borderRadius: 8 }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '10px 14px', background: 'rgba(255,255,255,0.05)', borderRadius: 8 }}>
                   <span style={{ width: 16, height: 16, color: 'var(--blue)' }}><Ic.MapPin /></span>
                   <div>
-                    <p style={{ fontSize: 10, color: '#374151', margin: 0, fontFamily: 'var(--font-b)' }}>العنوان</p>
-                    <p style={{ fontSize: 13, color: '#0B1F3A', margin: 0, fontFamily: 'var(--font-b)' }}>
+                    <p style={{ fontSize: 10, color: 'var(--text-muted)', margin: 0, fontFamily: 'var(--font-b)' }}>العنوان</p>
+                    <p style={{ fontSize: 13, color: 'var(--text)', margin: 0, fontFamily: 'var(--font-b)' }}>
                       {patient.country}{patient.city ? ` - ${patient.city}` : ''}
                     </p>
                   </div>
                 </div>
               )}
-              <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '10px 14px', background: '#E5E7EB', borderRadius: 8 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '10px 14px', background: 'rgba(255,255,255,0.05)', borderRadius: 8 }}>
                 <span style={{ width: 16, height: 16, color: 'var(--gold)' }}><Ic.Calendar /></span>
                 <div>
-                  <p style={{ fontSize: 10, color: '#374151', margin: 0, fontFamily: 'var(--font-b)' }}>تاريخ الإضافة</p>
-                  <p style={{ fontSize: 13, color: '#0B1F3A', margin: 0, fontFamily: 'var(--font-b)' }}>
+                  <p style={{ fontSize: 10, color: 'var(--text-muted)', margin: 0, fontFamily: 'var(--font-b)' }}>تاريخ الإضافة</p>
+                  <p style={{ fontSize: 13, color: 'var(--text)', margin: 0, fontFamily: 'var(--font-b)' }}>
                     {new Date(patient.createdAt).toLocaleDateString('ar-EG')}
                   </p>
                 </div>
@@ -187,12 +187,12 @@ const PatientProfile = () => {
                 { label: 'رصيد الباقة', val: stats.packageBalance, color: 'var(--gold)', icon: Ic.FileText },
                 { label: 'آخر جلسة', val: stats.lastSession, color: 'var(--teal)', icon: Ic.Calendar },
               ].map((st, i) => (
-                <div key={i} className="hl" style={{ padding: 18, background: '#2563EB', border: '1px solid rgba(11,31,58,0.12)', borderRadius: 'var(--r)', display: 'flex', alignItems: 'center', gap: 14 }}>
+                <div key={i} className="hl" style={{ padding: 18, background: '#1B3158', border: '1px solid rgba(11,31,58,0.12)', borderRadius: 'var(--r)', display: 'flex', alignItems: 'center', gap: 14 }}>
                   <div style={{ width: 42, height: 42, borderRadius: 10, background: `${st.color}15`, border: `1px solid ${st.color}30`, display: 'flex', alignItems: 'center', justifyContent: 'center', color: st.color }}>
                     <span style={{ width: 20, height: 20 }}><st.icon /></span>
                   </div>
                   <div>
-                    <p style={{ fontSize: 11, color: '#374151', fontFamily: 'var(--font-b)', marginBottom: 4 }}>{st.label}</p>
+                    <p style={{ fontSize: 11, color: 'var(--text-muted)', fontFamily: 'var(--font-b)', marginBottom: 4 }}>{st.label}</p>
                     <p style={{ fontFamily: 'var(--font-d)', fontWeight: 900, fontSize: 20, color: st.color }}>{st.val}</p>
                   </div>
                 </div>
@@ -200,8 +200,8 @@ const PatientProfile = () => {
             </div>
 
             {/* Quick Info */}
-            <div style={{ background: '#2563EB', border: '1px solid rgba(11,31,58,0.12)', borderRadius: 'var(--r)', padding: 20 }}>
-              <h3 style={{ fontFamily: 'var(--font-d)', fontWeight: 700, fontSize: 14, color: '#0B1F3A', marginBottom: 16 }}>معلومات إضافية</h3>
+            <div style={{ background: '#1B3158', border: '1px solid rgba(11,31,58,0.12)', borderRadius: 'var(--r)', padding: 20 }}>
+              <h3 style={{ fontFamily: 'var(--font-d)', fontWeight: 700, fontSize: 14, color: 'var(--text)', marginBottom: 16 }}>معلومات إضافية</h3>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 12 }}>
                 {[
                   { label: 'العمر', val: `${patient.age || '-'} سنة` },
@@ -211,9 +211,9 @@ const PatientProfile = () => {
                   { label: 'المركز', val: patient.position || '-' },
                   { label: 'الفئة', val: patient.category ? { rehab: 'تأهيل', performance: 'تحسين أداء', recovery: 'استشفاف', club: 'النادي' }[patient.category] : '-' },
                 ].map((info, i) => (
-                  <div key={i} style={{ padding: '10px 14px', background: '#E5E7EB', borderRadius: 8 }}>
-                    <p style={{ fontSize: 10, color: '#374151', margin: 0, fontFamily: 'var(--font-b)' }}>{info.label}</p>
-                    <p style={{ fontSize: 13, color: '#0B1F3A', margin: '4px 0 0', fontFamily: 'var(--font-d)', fontWeight: 700 }}>{info.val}</p>
+                  <div key={i} style={{ padding: '10px 14px', background: 'rgba(255,255,255,0.05)', borderRadius: 8 }}>
+                    <p style={{ fontSize: 10, color: 'var(--text-muted)', margin: 0, fontFamily: 'var(--font-b)' }}>{info.label}</p>
+                    <p style={{ fontSize: 13, color: 'var(--text)', margin: '4px 0 0', fontFamily: 'var(--font-d)', fontWeight: 700 }}>{info.val}</p>
                   </div>
                 ))}
               </div>
@@ -221,18 +221,18 @@ const PatientProfile = () => {
 
             {/* Treatment Info */}
             {patient.treatmentType && patient.treatmentValue && (
-              <div style={{ background: '#2563EB', border: '1px solid rgba(11,31,58,0.12)', borderRadius: 'var(--r)', padding: 20 }}>
-                <h3 style={{ fontFamily: 'var(--font-d)', fontWeight: 700, fontSize: 14, color: '#0B1F3A', marginBottom: 16 }}>خطة العلاج</h3>
+              <div style={{ background: '#1B3158', border: '1px solid rgba(11,31,58,0.12)', borderRadius: 'var(--r)', padding: 20 }}>
+                <h3 style={{ fontFamily: 'var(--font-d)', fontWeight: 700, fontSize: 14, color: 'var(--text)', marginBottom: 16 }}>خطة العلاج</h3>
                 <div style={{ display: 'flex', gap: 16 }}>
-                  <div style={{ flex: 1, padding: '12px 16px', background: '#E5E7EB', borderRadius: 8 }}>
-                    <p style={{ fontSize: 10, color: '#374151', margin: 0, fontFamily: 'var(--font-b)' }}>نظام المتابعة</p>
-                    <p style={{ fontSize: 14, color: '#0B1F3A', margin: '4px 0 0', fontFamily: 'var(--font-d)', fontWeight: 700 }}>
+                  <div style={{ flex: 1, padding: '12px 16px', background: 'rgba(255,255,255,0.05)', borderRadius: 8 }}>
+                    <p style={{ fontSize: 10, color: 'var(--text-muted)', margin: 0, fontFamily: 'var(--font-b)' }}>نظام المتابعة</p>
+                    <p style={{ fontSize: 14, color: 'var(--text)', margin: '4px 0 0', fontFamily: 'var(--font-d)', fontWeight: 700 }}>
                       {patient.treatmentType === 'sessions' ? 'عدد جلسات' : 'مدة زمنية'}
                     </p>
                   </div>
-                  <div style={{ flex: 1, padding: '12px 16px', background: '#E5E7EB', borderRadius: 8 }}>
-                    <p style={{ fontSize: 10, color: '#374151', margin: 0, fontFamily: 'var(--font-b)' }}>القيمة</p>
-                    <p style={{ fontSize: 14, color: '#0B1F3A', margin: '4px 0 0', fontFamily: 'var(--font-d)', fontWeight: 700 }}>{patient.treatmentValue}</p>
+                  <div style={{ flex: 1, padding: '12px 16px', background: 'rgba(255,255,255,0.05)', borderRadius: 8 }}>
+                    <p style={{ fontSize: 10, color: 'var(--text-muted)', margin: 0, fontFamily: 'var(--font-b)' }}>القيمة</p>
+                    <p style={{ fontSize: 14, color: 'var(--text)', margin: '4px 0 0', fontFamily: 'var(--font-d)', fontWeight: 700 }}>{patient.treatmentValue}</p>
                   </div>
                 </div>
               </div>

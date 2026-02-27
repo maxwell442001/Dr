@@ -11,23 +11,7 @@ import { useNavigate } from 'react-router-dom';
 const CSS = `
   @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@400;500;700&display=swap');
 
-  :root {
-    --rp-bg:#0B1F3A;
-    --rp-surface:#3135b9;
-    --rp-surface2:#3d42d6;
-    --rp-surface3:#4b50e3;
-    --rp-border:      rgba(255,255,255,0.055);
-    --rp-border2:     rgba(255,255,255,0.09);
-    --rp-gold:        #d8d2c8;
-    --rp-gold-bright: #d8d2c8;
-    --rp-gold-dim:    rgba(216,210,200,0.13);
-    --rp-success:     #34D399;
-    --rp-text:        #EEF2FF;
-    --rp-text-muted:  #6B7A99;
-    --rp-font-d:      'Cairo', sans-serif;
-    --rp-font-b:      'Tajawal', sans-serif;
-    --rp-r:           16px;
-  }
+  :root{--bg:#0B1426;--surface:#142442;--surface2:#1B3158;--surface3:#264174;--border:rgba(255,255,255,0.08);--border2:rgba(255,255,255,0.12);--gold:#5D8B37;--gold-b:#5D8B37;--gold-dim:rgba(93,139,55,0.15);--blue:#5D8B37;--teal:#5D8B37;--danger:#EF4444;--warning:#FBBF24;--success:#5D8B37;--info:#5D8B37;--text:#FFFFFF;--text-muted:rgba(255,255,255,0.6);--font-d:'Cairo',sans-serif;--font-b:'Tajawal',sans-serif;--r:16px;--r-sm:10px;--r-xs:7px;}
 
   .rp-root { font-family: var(--rp-font-b); color: var(--rp-text); direction: rtl; }
   .rp-root ::-webkit-scrollbar { width: 4px; height: 4px; }
@@ -109,7 +93,7 @@ const Archive = () => {
     const sessions = getPatientSessions(patientId);
 
     if (sessions.length === 0) {
-      return <div style={{ color: "#4a4a5a", fontFamily: "var(--rp-font-b)" }}>لا توجد جلسات مسجلة</div>;
+      return <div style={{ color: '#FFFFFF', fontFamily: "var(--rp-font-b)" }}>لا توجد جلسات مسجلة</div>;
     }
 
     return (
@@ -118,7 +102,7 @@ const Archive = () => {
           <div
             key={session.id || idx}
             style={{
-              background: "#2563EB",
+              background: "#1B3158",
               border: "1px solid rgba(11,31,58,0.12)",
               borderRadius: 12,
               padding: 16,
@@ -128,56 +112,56 @@ const Archive = () => {
             }}
           >
             <div>
-              <div style={{ fontSize: 11, color: "#4a4a5a", marginBottom: 4, fontFamily: "var(--rp-font-b)" }}>التاريخ</div>
-              <div style={{ fontSize: 13, fontWeight: 600, color: "#1a1a2e", fontFamily: "var(--rp-font-b)" }}>
+              <div style={{ fontSize: 11, color: '#FFFFFF', marginBottom: 4, fontFamily: "var(--rp-font-b)" }}>التاريخ</div>
+              <div style={{ fontSize: 13, fontWeight: 600, color: '#FFFFFF', fontFamily: "var(--rp-font-b)" }}>
                 {new Date(session.date).toLocaleDateString('ar-EG')}
               </div>
             </div>
             <div>
-              <div style={{ fontSize: 11, color: "#4a4a5a", marginBottom: 4, fontFamily: "var(--rp-font-b)" }}>الوقت</div>
-              <div style={{ fontSize: 13, fontWeight: 600, color: "#1a1a2e", fontFamily: "var(--rp-font-b)" }}>
+              <div style={{ fontSize: 11, color: '#FFFFFF', marginBottom: 4, fontFamily: "var(--rp-font-b)" }}>الوقت</div>
+              <div style={{ fontSize: 13, fontWeight: 600, color: '#FFFFFF', fontFamily: "var(--rp-font-b)" }}>
                 {session.time || '-'}
               </div>
             </div>
             <div>
-              <div style={{ fontSize: 11, color: "#4a4a5a", marginBottom: 4, fontFamily: "var(--rp-font-b)" }}>نوع الجلسة</div>
-              <div style={{ fontSize: 13, fontWeight: 600, color: "#1a1a2e", fontFamily: "var(--rp-font-b)" }}>
+              <div style={{ fontSize: 11, color: '#FFFFFF', marginBottom: 4, fontFamily: "var(--rp-font-b)" }}>نوع الجلسة</div>
+              <div style={{ fontSize: 13, fontWeight: 600, color: '#FFFFFF', fontFamily: "var(--rp-font-b)" }}>
                 {session.type || session.exercise || '-'}
               </div>
             </div>
             <div>
-              <div style={{ fontSize: 11, color: "#4a4a5a", marginBottom: 4, fontFamily: "var(--rp-font-b)" }}>السعر</div>
+              <div style={{ fontSize: 11, color: '#FFFFFF', marginBottom: 4, fontFamily: "var(--rp-font-b)" }}>السعر</div>
               <div style={{ fontSize: 13, fontWeight: 600, color: "var(--rp-success)", fontFamily: "var(--rp-font-b)" }}>
                 {session.price ? `${session.price} ₪` : '-'}
               </div>
             </div>
             <div>
-              <div style={{ fontSize: 11, color: "#4a4a5a", marginBottom: 4, fontFamily: "var(--rp-font-b)" }}>الحضور</div>
+              <div style={{ fontSize: 11, color: '#FFFFFF', marginBottom: 4, fontFamily: "var(--rp-font-b)" }}>الحضور</div>
               <div style={{ fontSize: 13, fontWeight: 600, fontFamily: "var(--rp-font-b)" }}>
                 {session.attended === true ? (
                   <span style={{ color: "var(--rp-success)" }}>حضر</span>
                 ) : session.attended === false ? (
                   <span style={{ color: "#F87171" }}>لم يحضر</span>
                 ) : (
-                  <span style={{ color: "#4a4a5a" }}>-</span>
+                  <span style={{ color: '#FFFFFF' }}>-</span>
                 )}
               </div>
             </div>
             <div>
-              <div style={{ fontSize: 11, color: "#4a4a5a", marginBottom: 4, fontFamily: "var(--rp-font-b)" }}>مستوى الألم</div>
-              <div style={{ fontSize: 13, fontWeight: 600, color: "#1a1a2e", fontFamily: "var(--rp-font-b)" }}>
+              <div style={{ fontSize: 11, color: '#FFFFFF', marginBottom: 4, fontFamily: "var(--rp-font-b)" }}>مستوى الألم</div>
+              <div style={{ fontSize: 13, fontWeight: 600, color: '#FFFFFF', fontFamily: "var(--rp-font-b)" }}>
                 {session.painLevel !== undefined ? `${session.painLevel}/10` : '-'}
               </div>
             </div>
             <div>
-              <div style={{ fontSize: 11, color: "#4a4a5a", marginBottom: 4, fontFamily: "var(--rp-font-b)" }}>مدة الجلسة</div>
-              <div style={{ fontSize: 13, fontWeight: 600, color: "#1a1a2e", fontFamily: "var(--rp-font-b)" }}>
+              <div style={{ fontSize: 11, color: '#FFFFFF', marginBottom: 4, fontFamily: "var(--rp-font-b)" }}>مدة الجلسة</div>
+              <div style={{ fontSize: 13, fontWeight: 600, color: '#FFFFFF', fontFamily: "var(--rp-font-b)" }}>
                 {session.duration ? `${session.duration} دقيقة` : '-'}
               </div>
             </div>
             <div style={{ gridColumn: "1 / -1" }}>
-              <div style={{ fontSize: 11, color: "#4a4a5a", marginBottom: 4, fontFamily: "var(--rp-font-b)" }}>التعليقات والملاحظات</div>
-              <div style={{ fontSize: 13, color: "#1a1a2e", fontFamily: "var(--rp-font-b)", background: "#D1D5DB", padding: 12, borderRadius: 8 }}>
+              <div style={{ fontSize: 11, color: '#FFFFFF', marginBottom: 4, fontFamily: "var(--rp-font-b)" }}>التعليقات والملاحظات</div>
+              <div style={{ fontSize: 13, color: '#FFFFFF', fontFamily: "var(--rp-font-b)", background: "#D1D5DB", padding: 12, borderRadius: 8 }}>
                 {session.notes || session.exercises || '-'}
               </div>
             </div>
@@ -203,17 +187,17 @@ const Archive = () => {
             </div>
             <h1 style={{
               fontSize: 32, fontWeight: 900, fontFamily: "var(--rp-font-d)",
-              margin: 0, color: "#1a1a2e"
+              margin: 0, color: '#FFFFFF'
             }}>
               الأرشيف
             </h1>
           </div>
-          <p style={{ color: "#4a4a5a", fontSize: 14, fontFamily: "var(--rp-font-b)", margin: 0 }}>
+          <p style={{ color: '#FFFFFF', fontSize: 14, fontFamily: "var(--rp-font-b)", margin: 0 }}>
             إدارة تنشيط وتعطيل حسابات المصابين والأرشفة
           </p>
         </div>
 
-        <div style={{ display: 'flex', gap: 8, marginBottom: 20, background: '#2563EB', padding: 4, borderRadius: 12, width: 'fit-content', border: '1px solid rgba(11,31,58,0.12)' }}>
+        <div style={{ display: 'flex', gap: 8, marginBottom: 20, background: '#1B3158', padding: 4, borderRadius: 12, width: 'fit-content', border: '1px solid rgba(11,31,58,0.12)' }}>
           {[
             { id: 'archived', label: 'المصابين المؤرشفين', icon: ArchiveIcon },
             { id: 'active', label: 'المصابين النشطين', icon: RefreshCw },
@@ -268,7 +252,7 @@ const Archive = () => {
           <div style={{ position: "relative" }}>
             <Search style={{
               position: "absolute", right: "12px", top: "50%",
-              transform: "translateY(-50%)", color: "#4a4a5a",
+              transform: "translateY(-50%)", color: '#FFFFFF',
               width: 16, height: 16
             }} />
             <Input
@@ -276,10 +260,10 @@ const Archive = () => {
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               style={{
-                background: "#2563EB",
+                background: "#1B3158",
                 border: "1px solid rgba(11,31,58,0.12)",
                 borderRadius: "var(--rp-r)",
-                color: "#1a1a2e",
+                color: '#FFFFFF',
                 paddingRight: "40px",
                 fontFamily: "var(--rp-font-b)",
               }}
@@ -290,7 +274,7 @@ const Archive = () => {
         <div
           className="rp-card-hover rp-fadeUp"
           style={{
-            background: "#2563EB",
+            background: "#1B3158",
             border: "1px solid rgba(11,31,58,0.12)",
             borderRadius: "var(--rp-r)",
             overflow: "hidden",
@@ -299,26 +283,26 @@ const Archive = () => {
           <div style={{ overflowX: "auto" }}>
             <table style={{ width: "100%", borderCollapse: "collapse" }}>
               <thead>
-                <tr style={{ background: "#E5E7EB", borderBottom: "1px solid var(--rp-border2)" }}>
-                  <th style={{ padding: "16px 20px", textAlign: "right", fontSize: 12, fontWeight: 700, color: "#4a4a5a", fontFamily: "var(--rp-font-b)" }}></th>
-                  <th style={{ padding: "16px 20px", textAlign: "right", fontSize: 12, fontWeight: 700, color: "#4a4a5a", fontFamily: "var(--rp-font-b)" }}>الرقم التعريفي</th>
-                  <th style={{ padding: "16px 20px", textAlign: "right", fontSize: 12, fontWeight: 700, color: "#4a4a5a", fontFamily: "var(--rp-font-b)" }}>الاسم</th>
-                  <th style={{ padding: "16px 20px", textAlign: "right", fontSize: 12, fontWeight: 700, color: "#4a4a5a", fontFamily: "var(--rp-font-b)" }}>ملاحظات</th>
-                  <th style={{ padding: "16px 20px", textAlign: "right", fontSize: 12, fontWeight: 700, color: "#4a4a5a", fontFamily: "var(--rp-font-b)" }}>الفئة</th>
-                  <th style={{ padding: "16px 20px", textAlign: "right", fontSize: 12, fontWeight: 700, color: "#4a4a5a", fontFamily: "var(--rp-font-b)" }}>نوع الإصابة</th>
-                  <th style={{ padding: "16px 20px", textAlign: "right", fontSize: 12, fontWeight: 700, color: "#4a4a5a", fontFamily: "var(--rp-font-b)" }}>الرياضة / النادي</th>
-                  <th style={{ padding: "16px 20px", textAlign: "right", fontSize: 12, fontWeight: 700, color: "#4a4a5a", fontFamily: "var(--rp-font-b)" }}>تاريخ الأرشفة</th>
-                  <th style={{ padding: "16px 20px", textAlign: "right", fontSize: 12, fontWeight: 700, color: "#4a4a5a", fontFamily: "var(--rp-font-b)" }}>عدد الجلسات</th>
-                  <th style={{ padding: "16px 20px", textAlign: "right", fontSize: 12, fontWeight: 700, color: "#4a4a5a", fontFamily: "var(--rp-font-b)" }}>سعر الجلسة</th>
-                  <th style={{ padding: "16px 20px", textAlign: "right", fontSize: 12, fontWeight: 700, color: "#4a4a5a", fontFamily: "var(--rp-font-b)" }}>حضر</th>
-                  <th style={{ padding: "16px 20px", textAlign: "right", fontSize: 12, fontWeight: 700, color: "#4a4a5a", fontFamily: "var(--rp-font-b)" }}>التعليق</th>
-                  <th style={{ padding: "16px 20px", textAlign: "right", fontSize: 12, fontWeight: 700, color: "#4a4a5a", fontFamily: "var(--rp-font-b)" }}>الإجراءات</th>
+                <tr style={{ background: 'rgba(255,255,255,0.05)', borderBottom: "1px solid var(--rp-border2)" }}>
+                  <th style={{ padding: "16px 20px", textAlign: "right", fontSize: 12, fontWeight: 700, color: '#FFFFFF', fontFamily: "var(--rp-font-b)" }}></th>
+                  <th style={{ padding: "16px 20px", textAlign: "right", fontSize: 12, fontWeight: 700, color: '#FFFFFF', fontFamily: "var(--rp-font-b)" }}>الرقم التعريفي</th>
+                  <th style={{ padding: "16px 20px", textAlign: "right", fontSize: 12, fontWeight: 700, color: '#FFFFFF', fontFamily: "var(--rp-font-b)" }}>الاسم</th>
+                  <th style={{ padding: "16px 20px", textAlign: "right", fontSize: 12, fontWeight: 700, color: '#FFFFFF', fontFamily: "var(--rp-font-b)" }}>ملاحظات</th>
+                  <th style={{ padding: "16px 20px", textAlign: "right", fontSize: 12, fontWeight: 700, color: '#FFFFFF', fontFamily: "var(--rp-font-b)" }}>الفئة</th>
+                  <th style={{ padding: "16px 20px", textAlign: "right", fontSize: 12, fontWeight: 700, color: '#FFFFFF', fontFamily: "var(--rp-font-b)" }}>نوع الإصابة</th>
+                  <th style={{ padding: "16px 20px", textAlign: "right", fontSize: 12, fontWeight: 700, color: '#FFFFFF', fontFamily: "var(--rp-font-b)" }}>الرياضة / النادي</th>
+                  <th style={{ padding: "16px 20px", textAlign: "right", fontSize: 12, fontWeight: 700, color: '#FFFFFF', fontFamily: "var(--rp-font-b)" }}>تاريخ الأرشفة</th>
+                  <th style={{ padding: "16px 20px", textAlign: "right", fontSize: 12, fontWeight: 700, color: '#FFFFFF', fontFamily: "var(--rp-font-b)" }}>عدد الجلسات</th>
+                  <th style={{ padding: "16px 20px", textAlign: "right", fontSize: 12, fontWeight: 700, color: '#FFFFFF', fontFamily: "var(--rp-font-b)" }}>سعر الجلسة</th>
+                  <th style={{ padding: "16px 20px", textAlign: "right", fontSize: 12, fontWeight: 700, color: '#FFFFFF', fontFamily: "var(--rp-font-b)" }}>حضر</th>
+                  <th style={{ padding: "16px 20px", textAlign: "right", fontSize: 12, fontWeight: 700, color: '#FFFFFF', fontFamily: "var(--rp-font-b)" }}>التعليق</th>
+                  <th style={{ padding: "16px 20px", textAlign: "right", fontSize: 12, fontWeight: 700, color: '#FFFFFF', fontFamily: "var(--rp-font-b)" }}>الإجراءات</th>
                 </tr>
               </thead>
               <tbody>
                 {filtered.length === 0 ? (
                   <tr>
-                    <td colSpan={13} style={{ padding: "48px 20px", textAlign: "center", color: "#4a4a5a", fontSize: 14, borderTop: "1px solid var(--rp-border)" }}>
+                    <td colSpan={13} style={{ padding: "48px 20px", textAlign: "center", color: '#FFFFFF', fontSize: 14, borderTop: "1px solid var(--rp-border)" }}>
                       لا توجد نتائج
                     </td>
                   </tr>
@@ -335,16 +319,16 @@ const Archive = () => {
                           </button>
                         </td>
                         <td style={{ padding: "16px 20px", fontSize: 12, fontFamily: "monospace", fontWeight: 700, color: "var(--rp-gold)" }}>{p.id}</td>
-                        <td style={{ padding: "16px 20px", fontSize: 13, fontWeight: 600, color: "#1a1a2e", fontFamily: "var(--rp-font-b)" }}>{p.name}</td>
-                        <td style={{ padding: "16px 20px", fontSize: 13, color: "#4a4a5a", fontFamily: "var(--rp-font-b)", maxWidth: "200px", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                        <td style={{ padding: "16px 20px", fontSize: 13, fontWeight: 600, color: '#FFFFFF', fontFamily: "var(--rp-font-b)" }}>{p.name}</td>
+                        <td style={{ padding: "16px 20px", fontSize: 13, color: '#FFFFFF', fontFamily: "var(--rp-font-b)", maxWidth: "200px", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                           {p.notes || '-'}
                         </td>
-                        <td style={{ padding: "16px 20px", fontSize: 13, fontWeight: 600, color: "#1a1a2e", fontFamily: "var(--rp-font-b)" }}>{getCategoryLabel(p.category)}</td>
-                        <td style={{ padding: "16px 20px", fontSize: 13, color: "#4a4a5a", fontFamily: "var(--rp-font-b)" }}>{p.injuryType || 'بدون'}</td>
-                        <td style={{ padding: "16px 20px", fontSize: 13, color: "#4a4a5a", fontFamily: "var(--rp-font-b)" }}>{p.club || p.sport || 'بدون'}</td>
-                        <td style={{ padding: "16px 20px", fontSize: 13, color: "#4a4a5a", fontFamily: "var(--rp-font-b)" }}>{new Date(p.createdAt).toLocaleDateString('ar-EG')}</td>
-                        <td style={{ padding: "16px 20px", fontSize: 13, color: "#1a1a2e", fontFamily: "var(--rp-font-b)", fontWeight: 700 }}>{getDB().sessions.filter(s => s.patientId === p.id).length}</td>
-                        <td style={{ padding: "16px 20px", fontSize: 13, color: "#1a1a2e", fontFamily: "var(--rp-font-b)", fontWeight: 700 }}>
+                        <td style={{ padding: "16px 20px", fontSize: 13, fontWeight: 600, color: '#FFFFFF', fontFamily: "var(--rp-font-b)" }}>{getCategoryLabel(p.category)}</td>
+                        <td style={{ padding: "16px 20px", fontSize: 13, color: '#FFFFFF', fontFamily: "var(--rp-font-b)" }}>{p.injuryType || 'بدون'}</td>
+                        <td style={{ padding: "16px 20px", fontSize: 13, color: '#FFFFFF', fontFamily: "var(--rp-font-b)" }}>{p.club || p.sport || 'بدون'}</td>
+                        <td style={{ padding: "16px 20px", fontSize: 13, color: '#FFFFFF', fontFamily: "var(--rp-font-b)" }}>{new Date(p.createdAt).toLocaleDateString('ar-EG')}</td>
+                        <td style={{ padding: "16px 20px", fontSize: 13, color: '#FFFFFF', fontFamily: "var(--rp-font-b)", fontWeight: 700 }}>{getDB().sessions.filter(s => s.patientId === p.id).length}</td>
+                        <td style={{ padding: "16px 20px", fontSize: 13, color: '#FFFFFF', fontFamily: "var(--rp-font-b)", fontWeight: 700 }}>
                           {(() => {
                             const sessions = getPatientSessions(p.id);
                             return sessions[0]?.price ? `${sessions[0].price} ₪` : '-';
@@ -359,7 +343,7 @@ const Archive = () => {
                             return '-';
                           })()}
                         </td>
-                        <td style={{ padding: "16px 20px", fontSize: 13, color: "#4a4a5a", fontFamily: "var(--rp-font-b)", maxWidth: "200px", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                        <td style={{ padding: "16px 20px", fontSize: 13, color: '#FFFFFF', fontFamily: "var(--rp-font-b)", maxWidth: "200px", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                           {(() => {
                             const sessions = getPatientSessions(p.id);
                             return sessions[0]?.notes || '-';
@@ -373,7 +357,7 @@ const Archive = () => {
                               style={{
                                 display: "inline-flex", alignItems: "center", gap: "6px", padding: "8px 14px",
                                 background: "rgba(216,210,200,0.12)", border: "1px solid rgba(216,210,200,0.3)",
-                                borderRadius: "10px", color: "#2563EB", fontFamily: "var(--rp-font-b)", fontSize: 12, fontWeight: 700,
+                                borderRadius: "10px", color: '#FFFFFF', fontFamily: "var(--rp-font-b)", fontSize: 12, fontWeight: 700,
                                 cursor: "pointer", transition: "all .2s ease",
                               }}
                               onMouseEnter={(e) => { e.currentTarget.style.background = "rgba(216,210,200,0.2)"; e.currentTarget.style.borderColor = "rgba(216,210,200,0.5)"; }}
@@ -414,7 +398,7 @@ const Archive = () => {
                       </tr>
                       {expandedPatient === p.id && (
                         <tr>
-                          <td colSpan={13} style={{ padding: "0 20px 20px", background: "#E5E7EB" }}>
+                          <td colSpan={13} style={{ padding: "0 20px 20px", background: 'rgba(255,255,255,0.05)' }}>
                             <div style={{ padding: "16px 0" }}>
                               <div style={{ fontSize: 14, fontWeight: 700, color: "var(--rp-gold)", marginBottom: 16, fontFamily: "var(--rp-font-b)" }}>
                                 {`سجل الجلسات (${getPatientSessions(p.id).length})`}

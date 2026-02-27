@@ -695,3 +695,33 @@ export const getPendingPayments = async () => {
   }
   return data || [];
 };
+// ─────────────────────────────────────────────────────────────────────
+// Clinic Settings Functions
+// ─────────────────────────────────────────────────────────────────────
+
+export const getClinicSettings = async () => {
+  const { data, error } = await supabase
+    .from('clinic_settings')
+    .select('*')
+    .single();
+
+  if (error) {
+    console.error('Error fetching clinic settings:', error);
+    return null;
+  }
+  return data;
+};
+
+export const updateClinicSettings = async (updates: any) => {
+  const { data, error } = await supabase
+    .from('clinic_settings')
+    .update(updates)
+    .eq('id', '00000000-0000-0000-0000-000000000001')
+    .select();
+
+  if (error) {
+    console.error('Error updating clinic settings:', error);
+    return null;
+  }
+  return data?.[0] || null;
+};

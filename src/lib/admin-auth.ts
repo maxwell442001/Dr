@@ -62,48 +62,60 @@ export const authenticateAdmin = async (
   usernameOrEmail: string,
   password: string
 ): Promise<AuthResult> => {
-  // Initialize default admin in localStorage if not exists
-  const initLocalStorage = () => {
+  // Initialize default admin from seed-data.json if it exists
+  const initLocalStorage = async () => {
+    let seedAdmin: any = null;
+    try {
+      // @ts-ignore - seed-data.json may not exist in the template
+      const seed = await import('./seed-data.json');
+      seedAdmin = seed.default;
+    } catch (e) {
+      // No seed data found, use default fallback
+    }
+
+    const defaultEmail = seedAdmin?.adminEmail || "admin@gmail.com";
+    const defaultPassword = seedAdmin?.adminPassword || "7777777";
+    const defaultUsername = seedAdmin?.projectName ? seedAdmin.projectName.replace(/\s+/g, '').toLowerCase() : "superadmin";
+
     const existing = localStorage.getItem('clinic_admins');
     if (!existing) {
       const defaultAdmins: Admin[] = [
         {
           id: "1",
-          username: "superadmin",
-          email: "admin@gmail.com",
+          username: defaultUsername,
+          email: defaultEmail,
           role: "super_admin",
           is_active: true,
           created_at: getEgyptDateTime(),
           updated_at: getEgyptDateTime(),
-          password: "7777777",
+          password: defaultPassword,
           permissions: []
         }
       ];
       localStorage.setItem('clinic_admins', JSON.stringify(defaultAdmins));
-      console.log('Initialized default admin in localStorage');
+      console.log('Initialized seeded admin in localStorage');
     } else {
-      // Check if default admin exists, if not add it
       const admins: Admin[] = JSON.parse(existing);
-      const hasDefaultAdmin = admins.some(a => a.email === "admin@gmail.com");
+      const hasDefaultAdmin = admins.some(a => a.email === defaultEmail);
       if (!hasDefaultAdmin) {
-        const defaultAdmin: Admin = {
-          id: "1",
-          username: "superadmin",
-          email: "admin@gmail.com",
+        const admin: Admin = {
+          id: Date.now().toString(),
+          username: defaultUsername,
+          email: defaultEmail,
           role: "super_admin",
           is_active: true,
           created_at: getEgyptDateTime(),
           updated_at: getEgyptDateTime(),
-          password: "7777777",
+          password: defaultPassword,
           permissions: []
         };
-        admins.unshift(defaultAdmin);
+        admins.unshift(admin);
         localStorage.setItem('clinic_admins', JSON.stringify(admins));
-        console.log('Added default admin to existing admins');
+        console.log('Added seeded admin to existing admins');
       }
     }
   };
-  initLocalStorage();
+  await initLocalStorage();
 
   // Fallback to localStorage
   const fallbackLogin = (): AuthResult => {

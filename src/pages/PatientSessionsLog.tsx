@@ -8,7 +8,7 @@ import { deleteSessionFromSupabase } from '@/lib/supabase-client';
 
 const CSS = `
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@400;500;700&display=swap');
-:root{--bg:#F3F4F6;--surface:#FFFFFF;--surface2:#E5E7EB;--surface3:#D1D5DB;--border:rgba(11,31,58,0.12);--border2:rgba(11,31,58,0.18);--gold:#2563EB;--gold-b:#2563EB;--blue:#2563EB;--teal:#10B981;--danger:#EF4444;--warning:#F59E0B;--success:#10B981;--text:#0B1F3A;--text-muted:#6B7280;--font-d:'Cairo',sans-serif;--font-b:'Tajawal',sans-serif;--r:16px;--r-sm:10px;--r-xs:7px;}
+:root{--bg:#0B1426;--surface:#142442;--surface2:#1B3158;--surface3:#264174;--border:rgba(255,255,255,0.08);--border2:rgba(255,255,255,0.12);--gold:#5D8B37;--gold-b:#5D8B37;--gold-dim:rgba(93,139,55,0.15);--blue:#5D8B37;--teal:#5D8B37;--danger:#EF4444;--warning:#FBBF24;--success:#5D8B37;--info:#5D8B37;--text:#FFFFFF;--text-muted:rgba(255,255,255,0.6);--font-d:'Cairo',sans-serif;--font-b:'Tajawal',sans-serif;--r:16px;--r-sm:10px;--r-xs:7px;}
 *,*::before,*::after{box-sizing:border-box;}
 .psl-root{font-family:var(--font-b);color:var(--text);direction:rtl;}
 @keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
@@ -95,7 +95,7 @@ const PatientSessionsLog = () => {
     return (
       <Layout>
         <style>{CSS}</style>
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '60vh', color: '#374151', fontFamily: 'var(--font-b)' }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '60vh', color: 'var(--text-muted)', fontFamily: 'var(--font-b)' }}>
           <div style={{ textAlign: 'center' }}>
             <div style={{ width: 40, height: 40, border: '3px solid var(--gold)', borderTopColor: 'transparent', borderRadius: '50%', animation: 'spin 1s linear infinite', margin: '0 auto 12px' }} />
             <p>جاري التحميل...</p>
@@ -115,7 +115,7 @@ const PatientSessionsLog = () => {
           <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
             <button
               onClick={() => navigate(`/patient/${id}`)}
-              style={{ width: 36, height: 36, borderRadius: 'var(--r-xs)', background: '#2563EB', border: '1px solid rgba(11,31,58,0.18)', color: '#374151', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+              style={{ width: 36, height: 36, borderRadius: 'var(--r-xs)', background: '#1B3158', border: '1px solid rgba(11,31,58,0.18)', color: 'var(--text-muted)', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
             >
               <span style={{ width: 16, height: 16 }}><Ic.Back /></span>
             </button>
@@ -130,8 +130,8 @@ const PatientSessionsLog = () => {
                 {patient.name?.charAt(0)}
               </div>
               <div>
-                <h1 style={{ fontFamily: 'var(--font-d)', fontWeight: 900, fontSize: 20, color: '#0B1F3A', lineHeight: 1 }}>{patient.name}</h1>
-                <p style={{ fontSize: 12, color: '#374151', marginTop: 4, fontFamily: 'var(--font-b)' }}>
+                <h1 style={{ fontFamily: 'var(--font-d)', fontWeight: 900, fontSize: 20, color: 'var(--text)', lineHeight: 1 }}>{patient.name}</h1>
+                <p style={{ fontSize: 12, color: 'var(--text-muted)', marginTop: 4, fontFamily: 'var(--font-b)' }}>
                   {patient.injuryType || 'بدون إصابة'} • {patient.sport || 'بدون رياضة'}
                 </p>
               </div>
@@ -139,7 +139,7 @@ const PatientSessionsLog = () => {
           </div>
           <Link
             to={`/patient/${id}`}
-            style={{ display: 'flex', alignItems: 'center', gap: 7, padding: '8px 16px', borderRadius: 'var(--r-xs)', background: '#E5E7EB', border: '1px solid rgba(11,31,58,0.18)', color: '#0B1F3A', cursor: 'pointer', fontFamily: 'var(--font-b)', fontSize: 13, fontWeight: 700, textDecoration: 'none', transition: 'all .15s' }}
+            style={{ display: 'flex', alignItems: 'center', gap: 7, padding: '8px 16px', borderRadius: 'var(--r-xs)', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(11,31,58,0.18)', color: 'var(--text)', cursor: 'pointer', fontFamily: 'var(--font-b)', fontSize: 13, fontWeight: 700, textDecoration: 'none', transition: 'all .15s' }}
           >
             <span style={{ width: 15, height: 15 }}><Ic.User /></span>
             ملف المريض
@@ -155,12 +155,12 @@ const PatientSessionsLog = () => {
             { label: 'جلسات الباقة', val: stats.package, color: 'var(--gold)', icon: Ic.FileText },
             { label: 'الإيرادات', val: `${stats.totalRevenue} ج.م`, color: 'var(--teal)', icon: Ic.DollarSign },
           ].map((st, i) => (
-            <div key={i} className="hl" style={{ padding: 18, background: '#2563EB', border: '1px solid rgba(11,31,58,0.12)', borderRadius: 'var(--r)', display: 'flex', alignItems: 'center', gap: 14 }}>
+            <div key={i} className="hl" style={{ padding: 18, background: '#1B3158', border: '1px solid rgba(11,31,58,0.12)', borderRadius: 'var(--r)', display: 'flex', alignItems: 'center', gap: 14 }}>
               <div style={{ width: 42, height: 42, borderRadius: 10, background: `${st.color}15`, border: `1px solid ${st.color}30`, display: 'flex', alignItems: 'center', justifyContent: 'center', color: st.color }}>
                 <span style={{ width: 20, height: 20 }}><st.icon /></span>
               </div>
               <div>
-                <p style={{ fontSize: 11, color: '#374151', fontFamily: 'var(--font-b)', marginBottom: 4 }}>{st.label}</p>
+                <p style={{ fontSize: 11, color: 'var(--text-muted)', fontFamily: 'var(--font-b)', marginBottom: 4 }}>{st.label}</p>
                 <p style={{ fontFamily: 'var(--font-d)', fontWeight: 900, fontSize: 20, color: st.color }}>{st.val}</p>
               </div>
             </div>
@@ -170,15 +170,15 @@ const PatientSessionsLog = () => {
         {/* Filters */}
         <div className="fu d3" style={{ display: 'flex', gap: 12, marginBottom: 20, flexWrap: 'wrap', alignItems: 'center' }}>
           <div style={{ position: 'relative', flex: '1 1 240px', maxWidth: 320 }}>
-            <span style={{ position: 'absolute', right: 12, top: '50%', transform: 'translateY(-50%)', width: 15, height: 15, color: '#374151', pointerEvents: 'none' }}><Ic.Activity /></span>
+            <span style={{ position: 'absolute', right: 12, top: '50%', transform: 'translateY(-50%)', width: 15, height: 15, color: 'var(--text-muted)', pointerEvents: 'none' }}><Ic.Activity /></span>
             <input
-              style={{ width: '100%', height: 40, paddingRight: 38, paddingLeft: 13, background: '#2563EB', border: '1px solid rgba(11,31,58,0.18)', borderRadius: 'var(--r-xs)', color: '#0B1F3A', fontFamily: 'var(--font-b)', fontSize: 13, outline: 'none' }}
+              style={{ width: '100%', height: 40, paddingRight: 38, paddingLeft: 13, background: '#1B3158', border: '1px solid rgba(11,31,58,0.18)', borderRadius: 'var(--r-xs)', color: 'var(--text)', fontFamily: 'var(--font-b)', fontSize: 13, outline: 'none' }}
               placeholder="بحث في التمارين أو الملاحظات..."
               value={searchTerm}
               onChange={e => setSearchTerm(e.target.value)}
             />
           </div>
-          <div style={{ display: 'flex', gap: 4, background: '#2563EB', padding: 3, borderRadius: 'var(--r-xs)', border: '1px solid rgba(11,31,58,0.12)' }}>
+          <div style={{ display: 'flex', gap: 4, background: '#1B3158', padding: 3, borderRadius: 'var(--r-xs)', border: '1px solid rgba(11,31,58,0.12)' }}>
             {[
               { id: 'all', label: 'الكل' },
               { id: 'attended', label: 'حضر ✓' },
@@ -203,9 +203,9 @@ const PatientSessionsLog = () => {
         </div>
 
         {/* Sessions Table */}
-        <div className="fu d4" style={{ background: '#2563EB', border: '1px solid rgba(11,31,58,0.12)', borderRadius: 'var(--r)', overflow: 'hidden' }}>
+        <div className="fu d4" style={{ background: '#1B3158', border: '1px solid rgba(11,31,58,0.12)', borderRadius: 'var(--r)', overflow: 'hidden' }}>
           {filteredSessions.length === 0 ? (
-            <div style={{ textAlign: 'center', padding: '60px 20px', color: '#374151' }}>
+            <div style={{ textAlign: 'center', padding: '60px 20px', color: 'var(--text-muted)' }}>
               <span style={{ display: 'block', width: 44, height: 44, margin: '0 auto 14px', opacity: .2 }}><Ic.Activity /></span>
               <p style={{ fontSize: 14, fontFamily: 'var(--font-b)' }}>لا توجد جلسات مطابقة</p>
             </div>
@@ -213,7 +213,7 @@ const PatientSessionsLog = () => {
             <div style={{ overflowX: 'auto' }}>
               <table style={{ width: '100%', borderCollapse: 'collapse' }}>
                 <thead>
-                  <tr style={{ background: '#E5E7EB', borderBottom: '1px solid var(--border)' }}>
+                  <tr style={{ background: 'rgba(255,255,255,0.05)', borderBottom: '1px solid var(--border)' }}>
                     {[
                       { key: 'date', label: 'التاريخ' },
                       { key: 'exercise', label: 'التمرين' },
@@ -231,7 +231,7 @@ const PatientSessionsLog = () => {
                           textAlign: 'right',
                           fontSize: 10,
                           fontWeight: 700,
-                          color: '#374151',
+                          color: 'var(--text-muted)',
                           fontFamily: 'var(--font-b)',
                           letterSpacing: '.06em',
                           textTransform: 'uppercase',
@@ -253,20 +253,20 @@ const PatientSessionsLog = () => {
                         key={s.id}
                         className="hl"
                         style={{
-                          background: '#2563EB',
+                          background: '#1B3158',
                           borderBottom: '1px solid var(--border)',
                           transition: 'background .15s',
                         }}
                         onMouseEnter={e => (e.currentTarget.style.background = 'var(--surface2)')}
                         onMouseLeave={e => (e.currentTarget.style.background = 'var(--surface)')}
                       >
-                        <td style={{ padding: '14px 16px', fontSize: 12, color: '#374151', fontFamily: 'var(--font-b)', whiteSpace: 'nowrap' }}>
+                        <td style={{ padding: '14px 16px', fontSize: 12, color: 'var(--text-muted)', fontFamily: 'var(--font-b)', whiteSpace: 'nowrap' }}>
                           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                            <span style={{ width: 14, height: 14, color: '#374151' }}><Ic.Calendar /></span>
+                            <span style={{ width: 14, height: 14, color: 'var(--text-muted)' }}><Ic.Calendar /></span>
                             <div>
-                              <div style={{ fontWeight: 700, color: '#0B1F3A' }}>{new Date(s.date).toLocaleDateString('ar-EG')}</div>
+                              <div style={{ fontWeight: 700, color: 'var(--text)' }}>{new Date(s.date).toLocaleDateString('ar-EG')}</div>
                               {s.time && (
-                                <div style={{ fontSize: 11, color: '#374151', display: 'flex', alignItems: 'center', gap: 4 }}>
+                                <div style={{ fontSize: 11, color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: 4 }}>
                                   <span style={{ width: 10, height: 10 }}><Ic.Clock /></span>
                                   {s.time}
                                 </div>
@@ -275,11 +275,11 @@ const PatientSessionsLog = () => {
                           </div>
                         </td>
                         <td style={{ padding: '14px 16px' }}>
-                          <div style={{ fontSize: 13, fontWeight: 700, color: '#0B1F3A', fontFamily: 'var(--font-b)' }}>
+                          <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--text)', fontFamily: 'var(--font-b)' }}>
                             {s.exercise || 'جلسة علاجية'}
                           </div>
                           {s.type && (
-                            <div style={{ fontSize: 11, color: '#374151', marginTop: 4 }}>
+                            <div style={{ fontSize: 11, color: 'var(--text-muted)', marginTop: 4 }}>
                               {s.type}
                             </div>
                           )}
@@ -311,7 +311,7 @@ const PatientSessionsLog = () => {
                         <td style={{ padding: '14px 16px' }}>
                           {s.painLevel !== undefined && s.painLevel > 0 ? (
                             <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                              <div style={{ flex: 1, width: 60, height: 6, background: '#E5E7EB', borderRadius: 99, overflow: 'hidden' }}>
+                              <div style={{ flex: 1, width: 60, height: 6, background: 'rgba(255,255,255,0.05)', borderRadius: 99, overflow: 'hidden' }}>
                                 <div style={{ width: `${(s.painLevel / 10) * 100}%`, height: '100%', background: painColor, transition: 'width .3s' }} />
                               </div>
                               <span style={{ fontSize: 12, fontWeight: 700, color: painColor, fontFamily: 'var(--font-d)' }}>
@@ -319,15 +319,15 @@ const PatientSessionsLog = () => {
                               </span>
                             </div>
                           ) : (
-                            <span style={{ fontSize: 12, color: '#374151' }}>—</span>
+                            <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>—</span>
                           )}
                           {s.painBefore !== undefined && s.painAfter !== undefined && (
-                            <div style={{ fontSize: 10, color: '#374151', marginTop: 4, fontFamily: 'var(--font-b)' }}>
+                            <div style={{ fontSize: 10, color: 'var(--text-muted)', marginTop: 4, fontFamily: 'var(--font-b)' }}>
                               قبل: <span style={{ color: 'var(--danger)' }}>{s.painBefore}</span> → بعد: <span style={{ color: 'var(--success)' }}>{s.painAfter}</span>
                             </div>
                           )}
                         </td>
-                        <td style={{ padding: '14px 16px', fontSize: 12, color: '#374151', fontFamily: 'var(--font-b)', maxWidth: '200px' }}>
+                        <td style={{ padding: '14px 16px', fontSize: 12, color: 'var(--text-muted)', fontFamily: 'var(--font-b)', maxWidth: '200px' }}>
                           <div style={{ 
                             overflow: 'hidden', 
                             textOverflow: 'ellipsis', 
@@ -346,7 +346,7 @@ const PatientSessionsLog = () => {
                           ) : s.price ? (
                             <span style={{ color: 'var(--success)' }}>{s.price} ج.م</span>
                           ) : (
-                            <span style={{ color: '#374151' }}>—</span>
+                            <span style={{ color: 'var(--text-muted)' }}>—</span>
                           )}
                           {s.isPaid && (
                             <div style={{ fontSize: 10, color: 'var(--success)', marginTop: 4, fontFamily: 'var(--font-b)' }}>مدفوع ✓</div>
@@ -363,7 +363,7 @@ const PatientSessionsLog = () => {
                                 غائب
                               </span>
                             ) : (
-                              <span style={{ fontSize: 11, color: '#374151', fontFamily: 'var(--font-b)' }}>—</span>
+                              <span style={{ fontSize: 11, color: 'var(--text-muted)', fontFamily: 'var(--font-b)' }}>—</span>
                             )}
                           </div>
                         </td>
@@ -394,33 +394,33 @@ const PatientSessionsLog = () => {
 
         {/* Summary Section */}
         {sessions.length > 0 && (
-          <div className="fu d5" style={{ marginTop: 24, background: '#2563EB', border: '1px solid rgba(11,31,58,0.12)', borderRadius: 'var(--r)', padding: 20 }}>
-            <h3 style={{ fontFamily: 'var(--font-d)', fontWeight: 700, fontSize: 14, color: '#0B1F3A', marginBottom: 16, display: 'flex', alignItems: 'center', gap: 8 }}>
+          <div className="fu d5" style={{ marginTop: 24, background: '#1B3158', border: '1px solid rgba(11,31,58,0.12)', borderRadius: 'var(--r)', padding: 20 }}>
+            <h3 style={{ fontFamily: 'var(--font-d)', fontWeight: 700, fontSize: 14, color: 'var(--text)', marginBottom: 16, display: 'flex', alignItems: 'center', gap: 8 }}>
               <span style={{ width: 16, height: 16, color: 'var(--gold)' }}><Ic.FileText /></span>
               ملخص الجلسات
             </h3>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 16 }}>
-              <div style={{ padding: 14, background: '#E5E7EB', borderRadius: 10, border: '1px solid rgba(11,31,58,0.18)' }}>
-                <div style={{ fontSize: 11, color: '#374151', marginBottom: 6, fontFamily: 'var(--font-b)' }}>معدل الحضور</div>
+              <div style={{ padding: 14, background: 'rgba(255,255,255,0.05)', borderRadius: 10, border: '1px solid rgba(11,31,58,0.18)' }}>
+                <div style={{ fontSize: 11, color: 'var(--text-muted)', marginBottom: 6, fontFamily: 'var(--font-b)' }}>معدل الحضور</div>
                 <div style={{ fontSize: 18, fontWeight: 900, color: stats.attended / stats.total >= 0.8 ? 'var(--success)' : stats.attended / stats.total >= 0.5 ? 'var(--warning)' : 'var(--danger)', fontFamily: 'var(--font-d)' }}>
                   {((stats.attended / stats.total) * 100).toFixed(1)}%
                 </div>
               </div>
-              <div style={{ padding: 14, background: '#E5E7EB', borderRadius: 10, border: '1px solid rgba(11,31,58,0.18)' }}>
-                <div style={{ fontSize: 11, color: '#374151', marginBottom: 6, fontFamily: 'var(--font-b)' }}>متوسط الشدة</div>
+              <div style={{ padding: 14, background: 'rgba(255,255,255,0.05)', borderRadius: 10, border: '1px solid rgba(11,31,58,0.18)' }}>
+                <div style={{ fontSize: 11, color: 'var(--text-muted)', marginBottom: 6, fontFamily: 'var(--font-b)' }}>متوسط الشدة</div>
                 <div style={{ fontSize: 18, fontWeight: 900, color: 'var(--blue)', fontFamily: 'var(--font-d)' }}>
                   {sessions.length ? (sessions.reduce((a, s) => a + (s.intensity || 0), 0) / sessions.length).toFixed(1) : '0'}/10
                 </div>
               </div>
-              <div style={{ padding: 14, background: '#E5E7EB', borderRadius: 10, border: '1px solid rgba(11,31,58,0.18)' }}>
-                <div style={{ fontSize: 11, color: '#374151', marginBottom: 6, fontFamily: 'var(--font-b)' }}>متوسط الألم</div>
+              <div style={{ padding: 14, background: 'rgba(255,255,255,0.05)', borderRadius: 10, border: '1px solid rgba(11,31,58,0.18)' }}>
+                <div style={{ fontSize: 11, color: 'var(--text-muted)', marginBottom: 6, fontFamily: 'var(--font-b)' }}>متوسط الألم</div>
                 <div style={{ fontSize: 18, fontWeight: 900, color: sessions.some(s => (s.painLevel || 0) >= 7) ? 'var(--danger)' : 'var(--teal)', fontFamily: 'var(--font-d)' }}>
                   {sessions.filter(s => s.painLevel).length ? (sessions.filter(s => s.painLevel).reduce((a, s) => a + (s.painLevel || 0), 0) / sessions.filter(s => s.painLevel).length).toFixed(1) : '0'}/10
                 </div>
               </div>
-              <div style={{ padding: 14, background: '#E5E7EB', borderRadius: 10, border: '1px solid rgba(11,31,58,0.18)' }}>
-                <div style={{ fontSize: 11, color: '#374151', marginBottom: 6, fontFamily: 'var(--font-b)' }}>آخر جلسة</div>
-                <div style={{ fontSize: 14, fontWeight: 700, color: '#0B1F3A', fontFamily: 'var(--font-b)' }}>
+              <div style={{ padding: 14, background: 'rgba(255,255,255,0.05)', borderRadius: 10, border: '1px solid rgba(11,31,58,0.18)' }}>
+                <div style={{ fontSize: 11, color: 'var(--text-muted)', marginBottom: 6, fontFamily: 'var(--font-b)' }}>آخر جلسة</div>
+                <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--text)', fontFamily: 'var(--font-b)' }}>
                   {new Date(sessions[0].date).toLocaleDateString('ar-EG')}
                 </div>
               </div>

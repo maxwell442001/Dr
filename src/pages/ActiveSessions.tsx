@@ -14,24 +14,7 @@ import {
 const CSS = `
   @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@400;500;700&display=swap');
 
-  :root {
-    --rp-bg-dark:     #080C16;
-    --rp-surf:        #0F1624;
-    --rp-surf2:       #161F32;
-    --rp-surf3:       #1C2640;
-    --rp-bord:        rgba(255,255,255,0.055);
-    --rp-bord2:        rgba(255,255,255,0.09);
-    --rp-gold-n:      #d8d2c8;
-    --rp-gold-br:     #d8d2c8;
-    --rp-blu:         #d8d2c8;
-    --rp-tel:         #d8d2c8;
-    --rp-err:         #F87171;
-    --rp-suc:         #34D399;
-    --rp-txt:         #EEF2FF;
-    --rp-txt-mut:     #6B7A99;
-    --rp-f-d:         'Cairo', sans-serif;
-    --rp-f-b:         'Tajawal', sans-serif;
-  }
+  :root{--bg:#0B1426;--surface:#142442;--surface2:#1B3158;--surface3:#264174;--border:rgba(255,255,255,0.08);--border2:rgba(255,255,255,0.12);--gold:#5D8B37;--gold-b:#5D8B37;--gold-dim:rgba(93,139,55,0.15);--blue:#5D8B37;--teal:#5D8B37;--danger:#EF4444;--warning:#FBBF24;--success:#5D8B37;--info:#5D8B37;--text:#FFFFFF;--text-muted:rgba(255,255,255,0.6);--font-d:'Cairo',sans-serif;--font-b:'Tajawal',sans-serif;--r:16px;--r-sm:10px;--r-xs:7px;}
 
   .log-root { font-family: var(--rp-f-b); color: var(--rp-txt); direction: rtl; }
   

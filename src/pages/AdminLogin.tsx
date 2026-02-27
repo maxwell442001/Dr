@@ -9,21 +9,7 @@ import { showError, showSuccess } from "@/utils/toast";
   const CSS = `
   @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&display=swap');
 
-  :root {
-    --rp-bg:#0B1F3A;
-    --rp-surface:#3135b9;
-    --rp-surface2:#3d42d6;
-    --rp-border:      rgba(0, 255, 255, 0.15);
-    --rp-border2:     rgba(0, 255, 255, 0.3);
-    --rp-cyan:        #00ffff;
-    --rp-cyan-dim:    rgba(0, 255, 255, 0.5);
-    --rp-cyan-glow:   rgba(0, 255, 255, 0.4);
-    --rp-pink:        #ff00ff;
-    --rp-text:        #e0e0e0;
-    --rp-text-muted:  #888;
-    --rp-font-d:      'Orbitron', sans-serif;
-    --rp-font-b:      'Rajdhani', sans-serif;
-  }
+  :root{--bg:#0B1426;--surface:#142442;--surface2:#1B3158;--surface3:#264174;--border:rgba(255,255,255,0.08);--border2:rgba(255,255,255,0.12);--gold:#5D8B37;--gold-b:#5D8B37;--gold-dim:rgba(93,139,55,0.15);--blue:#5D8B37;--teal:#5D8B37;--danger:#EF4444;--warning:#FBBF24;--success:#5D8B37;--info:#5D8B37;--text:#FFFFFF;--text-muted:rgba(255,255,255,0.6);--font-d:'Cairo',sans-serif;--font-b:'Tajawal',sans-serif;--r:16px;--r-sm:10px;--r-xs:7px;}
 
   body, html { margin: 0; padding: 0; }
   .login-root { 

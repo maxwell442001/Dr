@@ -157,11 +157,11 @@ const AssessmentSuite = ({ patientId }: AssessmentSuiteProps) => {
             <div className="h-[300px]">
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={chartData}>
-                  <CartesianGrid strokeDasharray="3 3" vertical={false} />
-                  <XAxis dataKey="date" />
-                  <YAxis />
-                  <Tooltip />
-                  <Legend />
+                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="rgba(255,255,255,0.1)" />
+                  <XAxis dataKey="date" stroke="rgba(255,255,255,0.5)" tick={{ fill: '#FFFFFF', fontSize: 12 }} />
+                  <YAxis stroke="rgba(255,255,255,0.5)" tick={{ fill: '#FFFFFF', fontSize: 12 }} />
+                  <Tooltip contentStyle={{ background: '#1B3158', border: '1px solid rgba(255,255,255,0.2)', borderRadius: '8px', color: '#FFFFFF' }} />
+                  <Legend wrapperStyle={{ paddingTop: '20px', color: '#FFFFFF' }} />
                   {uniqueMetricNames.map((name, index) => (
                     <Line
                       key={name}
@@ -216,13 +216,13 @@ const AssessmentSuite = ({ patientId }: AssessmentSuiteProps) => {
                     </TableCell>
                     <TableCell>
                       <div className="flex items-center gap-2">
-                        <div className="w-24 bg-slate-100 h-2 rounded-full overflow-hidden">
+                        <div className="w-24 bg-white/10 h-2 rounded-full overflow-hidden">
                           <div
-                            className="bg-blue-500 h-full"
+                            className="bg-[#5D8B37] h-full"
                             style={{ width: latest.unaffectedValue ? `${Math.min(100, (latest.affectedValue / latest.unaffectedValue) * 100)}%` : '0%' }}
                           />
                         </div>
-                        <span className="text-xs font-mono">{symmetry}</span>
+                        <span className="text-xs font-mono text-white/70">{symmetry}</span>
                       </div>
                     </TableCell>
                   </TableRow>

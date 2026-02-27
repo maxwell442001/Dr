@@ -6,7 +6,7 @@ import { showSuccess, showError } from '@/utils/toast';
 
 const CSS = `
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@400;500;700&display=swap');
-:root{--bg:#F3F4F6;--surface:#FFFFFF;--surface2:#E5E7EB;--surface3:#D1D5DB;--border:rgba(11,31,58,0.12);--border2:rgba(11,31,58,0.18);--gold:#2563EB;--gold-b:#2563EB;--blue:#2563EB;--teal:#10B981;--danger:#EF4444;--warning:#F59E0B;--success:#10B981;--text:#0B1F3A;--text-muted:#6B7280;--font-d:'Cairo',sans-serif;--font-b:'Tajawal',sans-serif;--r:16px;--r-sm:10px;--r-xs:7px;}
+:root{--bg:#0B1426;--surface:#142442;--surface2:#1B3158;--surface3:#264174;--border:rgba(255,255,255,0.08);--border2:rgba(255,255,255,0.12);--gold:#5D8B37;--gold-b:#5D8B37;--gold-dim:rgba(93,139,55,0.15);--blue:#5D8B37;--teal:#5D8B37;--danger:#EF4444;--warning:#FBBF24;--success:#5D8B37;--info:#5D8B37;--text:#FFFFFF;--text-muted:rgba(255,255,255,0.6);--font-d:'Cairo',sans-serif;--font-b:'Tajawal',sans-serif;--r:16px;--r-sm:10px;--r-xs:7px;}
 *,*::before,*::after{box-sizing:border-box;}
 .fn-root{font-family:var(--font-b);color:var(--text);direction:rtl;}
 @keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
@@ -31,9 +31,9 @@ const Ic = {
   Credit: () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{ width: '100%', height: '100%' }}><rect x="1" y="4" width="22" height="16" rx="2" /><line x1="1" y1="10" x2="23" y2="10" /></svg>,
 };
 
-const inp = { width: '100%', height: '40px', padding: '0 13px', background: '#D1D5DB', border: '1px solid rgba(11,31,58,0.18)', borderRadius: 'var(--r-xs)', color: '#0B1F3A', fontFamily: 'var(--font-b)', fontSize: '13px', outline: 'none' } as React.CSSProperties;
-const sel = { width: '100%', height: '40px', padding: '0 13px', background: '#D1D5DB', border: '1px solid rgba(11,31,58,0.18)', borderRadius: 'var(--r-xs)', color: '#0B1F3A', fontFamily: 'var(--font-b)', fontSize: '13px', outline: 'none', appearance: 'none' as any } as React.CSSProperties;
-const lbl = { fontSize: '11px', fontWeight: 700 as any, color: '#374151', marginBottom: '6px', display: 'block', fontFamily: 'var(--font-b)', letterSpacing: '.04em', textTransform: 'uppercase' as any } as React.CSSProperties;
+const inp = { width: '100%', height: '40px', padding: '0 13px', background: '#D1D5DB', border: '1px solid rgba(11,31,58,0.18)', borderRadius: 'var(--r-xs)', color: 'var(--text)', fontFamily: 'var(--font-b)', fontSize: '13px', outline: 'none' } as React.CSSProperties;
+const sel = { width: '100%', height: '40px', padding: '0 13px', background: '#D1D5DB', border: '1px solid rgba(11,31,58,0.18)', borderRadius: 'var(--r-xs)', color: 'var(--text)', fontFamily: 'var(--font-b)', fontSize: '13px', outline: 'none', appearance: 'none' as any } as React.CSSProperties;
+const lbl = { fontSize: '11px', fontWeight: 700 as any, color: 'var(--text-muted)', marginBottom: '6px', display: 'block', fontFamily: 'var(--font-b)', letterSpacing: '.04em', textTransform: 'uppercase' as any } as React.CSSProperties;
 const fld = { display: 'flex', flexDirection: 'column' as any } as React.CSSProperties;
 
 const typeLabels: Record<string, string> = {
@@ -204,14 +204,14 @@ const Finance = () => {
         {/* ── Header ── */}
         <div className="fu d1" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 28, flexWrap: 'wrap', gap: 12 }}>
           <div>
-            <h1 style={{ fontFamily: 'var(--font-d)', fontWeight: 900, fontSize: 22, color: '#0B1F3A', lineHeight: 1 }}>السجل المالي</h1>
-            <p style={{ fontSize: 12, color: '#374151', marginTop: 5, fontFamily: 'var(--font-b)' }}>{invoices.length} فاتورة مسجلة</p>
+            <h1 style={{ fontFamily: 'var(--font-d)', fontWeight: 900, fontSize: 22, color: 'var(--text)', lineHeight: 1 }}>السجل المالي</h1>
+            <p style={{ fontSize: 12, color: 'var(--text-muted)', marginTop: 5, fontFamily: 'var(--font-b)' }}>{invoices.length} فاتورة مسجلة</p>
           </div>
           <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
             <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
               <button
                 onClick={handleExportCSV}
-                style={{ display: 'flex', alignItems: 'center', gap: 7, padding: '8px 24px', borderRadius: 'var(--r-sm)', background: '#E5E7EB', border: '1px solid rgba(11,31,58,0.18)', color: '#374151', cursor: 'pointer', fontFamily: 'var(--font-b)', fontSize: 13, fontWeight: 700, transition: 'all .15s' }}
+                style={{ display: 'flex', alignItems: 'center', gap: 7, padding: '8px 24px', borderRadius: 'var(--r-sm)', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(11,31,58,0.18)', color: 'var(--text-muted)', cursor: 'pointer', fontFamily: 'var(--font-b)', fontSize: 13, fontWeight: 700, transition: 'all .15s' }}
               >
                 <span style={{ width: 15, height: 15 }}><Ic.Download /></span>
                 تصدير التقارير (CSV)
@@ -227,14 +227,14 @@ const Finance = () => {
             { label: 'المبالغ المعلقة', val: `${pendingAmt.toLocaleString()} ج.م`, color: 'var(--danger)', icon: Ic.Wallet, bg: 'rgba(248,113,113,.1)', border: 'rgba(248,113,113,.18)' },
             { label: 'إجمالي الفواتير', val: invoices.length, color: 'var(--gold)', icon: Ic.Credit, bg: 'var(--gold-dim)', border: 'rgba(216,210,200,.22)' },
           ].map((st, i) => (
-            <div key={i} className="hl" style={{ padding: 22, background: '#2563EB', border: '1px solid rgba(11,31,58,0.12)', borderRadius: 'var(--r)', position: 'relative', overflow: 'hidden' }}>
+            <div key={i} className="hl" style={{ padding: 22, background: '#1B3158', border: '1px solid rgba(11,31,58,0.12)', borderRadius: 'var(--r)', position: 'relative', overflow: 'hidden' }}>
               <div style={{ position: 'absolute', top: -20, left: -20, width: 80, height: 80, borderRadius: '50%', background: st.bg, filter: 'blur(28px)', pointerEvents: 'none' }} />
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 }}>
                 <div style={{ width: 40, height: 40, borderRadius: 11, background: st.bg, border: `1px solid ${st.border}`, display: 'flex', alignItems: 'center', justifyContent: 'center', color: st.color }}>
                   <span style={{ width: 18, height: 18 }}><st.icon /></span>
                 </div>
               </div>
-              <p style={{ fontSize: 12, color: '#374151', fontFamily: 'var(--font-b)', marginBottom: 6 }}>{st.label}</p>
+              <p style={{ fontSize: 12, color: 'var(--text-muted)', fontFamily: 'var(--font-b)', marginBottom: 6 }}>{st.label}</p>
               <p style={{ fontFamily: 'var(--font-d)', fontWeight: 900, fontSize: 24, color: st.color }}>{st.val}</p>
             </div>
           ))}
@@ -243,10 +243,10 @@ const Finance = () => {
         {/* ── Filters ── */}
         <div className="fu d3" style={{ display: 'flex', gap: 12, marginBottom: 18, flexWrap: 'wrap', alignItems: 'center' }}>
           <div style={{ position: 'relative', flex: '1 1 240px', maxWidth: 320 }}>
-            <span style={{ position: 'absolute', right: 12, top: '50%', transform: 'translateY(-50%)', width: 15, height: 15, color: '#374151', pointerEvents: 'none' }}><Ic.Search /></span>
-            <input style={{ width: '100%', height: 40, paddingRight: 38, paddingLeft: 13, background: '#2563EB', border: '1px solid rgba(11,31,58,0.18)', borderRadius: 'var(--r-xs)', color: '#0B1F3A', fontFamily: 'var(--font-b)', fontSize: 13, outline: 'none' }} placeholder="بحث بالمصاب أو الوصف..." value={searchTerm} onChange={e => setSearchTerm(e.target.value)} />
+            <span style={{ position: 'absolute', right: 12, top: '50%', transform: 'translateY(-50%)', width: 15, height: 15, color: 'var(--text-muted)', pointerEvents: 'none' }}><Ic.Search /></span>
+            <input style={{ width: '100%', height: 40, paddingRight: 38, paddingLeft: 13, background: '#1B3158', border: '1px solid rgba(11,31,58,0.18)', borderRadius: 'var(--r-xs)', color: 'var(--text)', fontFamily: 'var(--font-b)', fontSize: 13, outline: 'none' }} placeholder="بحث بالمصاب أو الوصف..." value={searchTerm} onChange={e => setSearchTerm(e.target.value)} />
           </div>
-          <div style={{ display: 'flex', gap: 4, background: '#2563EB', padding: 3, borderRadius: 'var(--r-xs)', border: '1px solid rgba(11,31,58,0.12)' }}>
+          <div style={{ display: 'flex', gap: 4, background: '#1B3158', padding: 3, borderRadius: 'var(--r-xs)', border: '1px solid rgba(11,31,58,0.12)' }}>
             {filterBtns.map(b => (
               <button key={b.id} onClick={() => setFilterPaid(b.id)} style={{ padding: '6px 14px', borderRadius: 6, border: 'none', cursor: 'pointer', fontFamily: 'var(--font-b)', fontSize: 12, fontWeight: 700, background: filterPaid === b.id ? 'var(--gold)' : 'transparent', color: filterPaid === b.id ? '#1a0f00' : 'var(--text-muted)', transition: 'all .16s' }}>
                 {b.label}
@@ -256,34 +256,34 @@ const Finance = () => {
         </div>
 
         {/* ── Invoices table ── */}
-        <div className="fu d4" style={{ background: '#2563EB', border: '1px solid rgba(11,31,58,0.12)', borderRadius: 'var(--r)', overflow: 'hidden' }}>
+        <div className="fu d4" style={{ background: '#1B3158', border: '1px solid rgba(11,31,58,0.12)', borderRadius: 'var(--r)', overflow: 'hidden' }}>
           {filteredInvoices.length === 0 ? (
-            <div style={{ textAlign: 'center', padding: '60px 20px', color: '#374151' }}>
+            <div style={{ textAlign: 'center', padding: '60px 20px', color: 'var(--text-muted)' }}>
               <span style={{ display: 'block', width: 40, height: 40, margin: '0 auto 12px', opacity: .2 }}><Ic.Credit /></span>
               <p style={{ fontSize: 14, fontFamily: 'var(--font-b)' }}>لا توجد فواتير مطابقة</p>
             </div>
           ) : (
             <table style={{ width: '100%', borderCollapse: 'collapse' }}>
               <thead>
-                <tr style={{ background: '#E5E7EB', borderBottom: '1px solid var(--border)' }}>
+                <tr style={{ background: 'rgba(255,255,255,0.05)', borderBottom: '1px solid var(--border)' }}>
                   {['المصاب', 'التاريخ', 'النوع', 'الوصف', 'المبلغ', 'الحالة', 'طريقة الدفع', 'حذف'].map((h, i) => (
-                    <th key={i} style={{ padding: '12px 14px', textAlign: 'right', fontSize: 10, fontWeight: 700, color: '#374151', fontFamily: 'var(--font-b)', letterSpacing: '.06em', textTransform: 'uppercase', whiteSpace: 'nowrap' }}>{h}</th>
+                    <th key={i} style={{ padding: '12px 14px', textAlign: 'right', fontSize: 10, fontWeight: 700, color: 'var(--text-muted)', fontFamily: 'var(--font-b)', letterSpacing: '.06em', textTransform: 'uppercase', whiteSpace: 'nowrap' }}>{h}</th>
                   ))}
                 </tr>
               </thead>
               <tbody>
                 {filteredInvoices.map(inv => (
-                  <tr key={inv.id} className="rh" style={{ background: '#2563EB', borderBottom: '1px solid var(--border)' }}>
-                    <td style={{ padding: '12px 14px', fontSize: 13, fontWeight: 700, color: '#0B1F3A', fontFamily: 'var(--font-b)' }}>{inv.patientName}</td>
-                    <td style={{ padding: '12px 14px', fontSize: 12, color: '#374151', fontFamily: 'var(--font-b)', whiteSpace: 'nowrap' }}>{inv.date}</td>
+                  <tr key={inv.id} className="rh" style={{ background: '#1B3158', borderBottom: '1px solid var(--border)' }}>
+                    <td style={{ padding: '12px 14px', fontSize: 13, fontWeight: 700, color: 'var(--text)', fontFamily: 'var(--font-b)' }}>{inv.patientName}</td>
+                    <td style={{ padding: '12px 14px', fontSize: 12, color: 'var(--text-muted)', fontFamily: 'var(--font-b)', whiteSpace: 'nowrap' }}>{inv.date}</td>
                     <td style={{ padding: '12px 14px' }}>
-                      <span style={{ padding: '3px 10px', borderRadius: 99, fontSize: 11, fontWeight: 700, background: '#D1D5DB', color: '#374151', fontFamily: 'var(--font-b)' }}>
+                      <span style={{ padding: '3px 10px', borderRadius: 99, fontSize: 11, fontWeight: 700, background: '#D1D5DB', color: 'var(--text-muted)', fontFamily: 'var(--font-b)' }}>
                         {typeLabels[inv.type] || inv.type}
                       </span>
                     </td>
-                    <td style={{ padding: '12px 14px', fontSize: 12, color: '#374151', fontFamily: 'var(--font-b)' }}>{inv.description}</td>
+                    <td style={{ padding: '12px 14px', fontSize: 12, color: 'var(--text-muted)', fontFamily: 'var(--font-b)' }}>{inv.description}</td>
                     <td style={{ padding: '12px 14px', fontFamily: 'var(--font-d)', fontWeight: 700, fontSize: 14, color: inv.paid ? 'var(--success)' : 'var(--danger)', whiteSpace: 'nowrap' }}>
-                      {inv.amount.toLocaleString()} <span style={{ fontSize: 11, fontWeight: 400, color: '#374151' }}>ج.م</span>
+                      {inv.amount.toLocaleString()} <span style={{ fontSize: 11, fontWeight: 400, color: 'var(--text-muted)' }}>ج.م</span>
                     </td>
                     <td style={{ padding: '12px 14px' }}>
                       <button
@@ -300,7 +300,7 @@ const Finance = () => {
                       </button>
                     </td>
                     <td style={{ padding: '12px 14px' }}>
-                      <span style={{ fontSize: 12, color: '#374151', fontFamily: 'var(--font-b)' }}>
+                      <span style={{ fontSize: 12, color: 'var(--text-muted)', fontFamily: 'var(--font-b)' }}>
                         {inv.paymentMethod === 'cash' ? '💵 كاش' : inv.paymentMethod === 'transfer' ? '🏦 تحويل' : '—'}
                       </span>
                     </td>

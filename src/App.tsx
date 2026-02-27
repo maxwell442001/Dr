@@ -18,7 +18,7 @@ import Settings from "./pages/Settings";
 import ActiveSessions from "./pages/ActiveSessions";
 import PatientSessionsLog from "./pages/PatientSessionsLog";
 import PatientProfile from "./pages/PatientProfile";
-import { getAdminSession, isSuperAdmin, Admin, clearAdminSession, Permission } from "./lib/admin-auth";
+import { getAdminSession, Admin, clearAdminSession, Permission } from "./lib/admin-auth";
 
 const queryClient = new QueryClient();
 
@@ -178,6 +178,7 @@ const App = () => {
             <Route path="/archive" element={<ProtectedRoute requiredPermission="view_archive"><Archive /></ProtectedRoute>} />
             <Route path="/admin" element={<ProtectedRoute requiredPermission="manage_admins"><AdminManagement /></ProtectedRoute>} />
             <Route path="/settings" element={<ProtectedRoute><Settings /></ProtectedRoute>} />
+
             <Route path="*" element={<NotFound />} />
           </Routes>
         </BrowserRouter>

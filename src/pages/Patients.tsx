@@ -6,7 +6,7 @@ import { useNavigate } from 'react-router-dom';
 import { showSuccess, showError } from '@/utils/toast';
 const CSS = `
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@400;500;700&display=swap');
-:root{--bg:#F3F4F6;--surface:#FFFFFF;--surface2:#E5E7EB;--surface3:#D1D5DB;--border:rgba(11,31,58,0.12);--border2:rgba(11,31,58,0.18);--gold:#d8d2c8;--gold-b:#d8d2c8;--gold-dim:rgba(216,210,200,0.13);--blue:#d8d2c8;--teal:#d8d2c8;--danger:#F87171;--success:#34D399;--info:#d8d2c8;--warning:#FBBF24;--text:#EEF2FF;--text-muted:#6B7A99;--font-d:'Cairo',sans-serif;--font-b:'Tajawal',sans-serif;--r:16px;--r-sm:10px;--r-xs:7px;}
+:root{--bg:#0B1426;--surface:#142442;--surface2:#1B3158;--surface3:#264174;--border:rgba(255,255,255,0.08);--border2:rgba(255,255,255,0.12);--gold:#5D8B37;--gold-b:#5D8B37;--gold-dim:rgba(93,139,55,0.15);--blue:#5D8B37;--teal:#5D8B37;--danger:#EF4444;--warning:#FBBF24;--success:#5D8B37;--info:#5D8B37;--text:#FFFFFF;--text-muted:rgba(255,255,255,0.6);--font-d:'Cairo',sans-serif;--font-b:'Tajawal',sans-serif;--r:16px;--r-sm:10px;--r-xs:7px;}
 *,*::before,*::after{box-sizing:border-box;}
 .p-root{font-family:var(--font-b);color:var(--text);direction:rtl;}
 @keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
@@ -32,9 +32,9 @@ const Ic = {
 };
 
 const s = {
-  inp: { width: '100%', height: '40px', padding: '0 13px', background: '#E5E7EB', border: '1px solid rgba(11,31,58,0.18)', borderRadius: 'var(--r-xs)', color: '#0B1F3A', fontFamily: 'var(--font-b)', fontSize: '13px', outline: 'none' },
-  sel: { width: '100%', height: '40px', padding: '0 13px', background: '#E5E7EB', border: '1px solid rgba(11,31,58,0.18)', borderRadius: 'var(--r-xs)', color: '#0B1F3A', fontFamily: 'var(--font-b)', fontSize: '13px', outline: 'none', appearance: 'none' },
-  label: { fontSize: '11px', fontWeight: 700, color: '#374151', marginBottom: '6px', display: 'block', fontFamily: 'var(--font-b)', letterSpacing: '.04em', textTransform: 'uppercase' },
+  inp: { width: '100%', height: '40px', padding: '0 13px', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(11,31,58,0.18)', borderRadius: 'var(--r-xs)', color: 'var(--text)', fontFamily: 'var(--font-b)', fontSize: '13px', outline: 'none' },
+  sel: { width: '100%', height: '40px', padding: '0 13px', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(11,31,58,0.18)', borderRadius: 'var(--r-xs)', color: 'var(--text)', fontFamily: 'var(--font-b)', fontSize: '13px', outline: 'none', appearance: 'none' },
+  label: { fontSize: '11px', fontWeight: 700, color: 'var(--text-muted)', marginBottom: '6px', display: 'block', fontFamily: 'var(--font-b)', letterSpacing: '.04em', textTransform: 'uppercase' },
   fieldWrap: { display: 'flex', flexDirection: 'column' as const },
 };
 
@@ -97,7 +97,7 @@ const Patients = () => {
   // ───────────────────────────────────────────────────────────────────────────
 
   const injuryColor = (inj: string) => {
-    if (!inj) return { bg: 'var(--surface3)', color: '#374151' };
+    if (!inj) return { bg: 'var(--surface3)', color: 'var(--text-muted)' };
     if (inj.includes('رباط') || inj.includes('قطع')) return { bg: 'rgba(248,113,113,.1)', color: 'var(--danger)' };
     if (inj.includes('كتف') || inj.includes('ظهر')) return { bg: 'rgba(251,191,36,.1)', color: 'var(--warning)' };
     return { bg: 'rgba(96,165,250,.1)', color: 'var(--info)' };
@@ -121,15 +121,15 @@ const Patients = () => {
         {/* ── Header row ── */}
         <div className="fu d1" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 28, flexWrap: 'wrap', gap: 12 }}>
           <div>
-            <h1 style={{ fontFamily: 'var(--font-d)', fontWeight: 900, fontSize: 22, color: '#0B1F3A', lineHeight: 1 }}>قائمة المصابين</h1>
-            <p style={{ fontSize: 12, color: '#374151', marginTop: 5, fontFamily: 'var(--font-b)' }}>
+            <h1 style={{ fontFamily: 'var(--font-d)', fontWeight: 900, fontSize: 22, color: 'var(--text)', lineHeight: 1 }}>قائمة المصابين</h1>
+            <p style={{ fontSize: 12, color: 'var(--text-muted)', marginTop: 5, fontFamily: 'var(--font-b)' }}>
               {filteredPatients.length} مصاب نشط مسجل
             </p>
           </div>
           <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
             {/* Search */}
             <div style={{ position: 'relative', width: 280 }}>
-              <span style={{ position: 'absolute', right: 12, top: '50%', transform: 'translateY(-50%)', width: 15, height: 15, color: '#374151', pointerEvents: 'none' }}>
+              <span style={{ position: 'absolute', right: 12, top: '50%', transform: 'translateY(-50%)', width: 15, height: 15, color: 'var(--text-muted)', pointerEvents: 'none' }}>
                 <Ic.Search />
               </span>
               <input
@@ -141,7 +141,7 @@ const Patients = () => {
             </div>
             {/* Session Date Picker */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-              <label style={{ fontSize: 10, fontWeight: 700, color: '#374151', fontFamily: 'var(--font-b)' }}>تاريخ الجلسة</label>
+              <label style={{ fontSize: 10, fontWeight: 700, color: 'var(--text-muted)', fontFamily: 'var(--font-b)' }}>تاريخ الجلسة</label>
               <input
                 type="date"
                 value={sessionDate}
@@ -157,7 +157,7 @@ const Patients = () => {
                 display: 'flex', alignItems: 'center', gap: 7,
                 padding: '9px 18px', borderRadius: 'var(--r-sm)',
                 background: 'linear-gradient(135deg,var(--gold),var(--gold-b))',
-                color: '#1a0f00', border: 'none', cursor: 'pointer',
+                color: '#FFFFFF', border: 'none', cursor: 'pointer',
                 fontFamily: 'var(--font-b)', fontSize: 13, fontWeight: 700,
                 boxShadow: '0 4px 14px rgba(216,210,200,.28)',
               }}
@@ -173,28 +173,28 @@ const Patients = () => {
           {[
             { label: 'المصابين النشطين', val: patients.length, color: 'var(--blue)' },
             { label: 'نتائج البحث', val: filteredPatients.length, color: 'var(--gold)' },
-            { label: 'بدون إصابة محددة', val: patients.filter(p => !p.injuryType).length, color: '#374151' },
+            { label: 'بدون إصابة محددة', val: patients.filter(p => !p.injuryType).length, color: 'var(--text-muted)' },
           ].map((st, i) => (
-            <div key={i} className="hl" style={{ background: '#2563EB', border: '1px solid rgba(11,31,58,0.12)', borderRadius: 'var(--r)', padding: '16px 18px' }}>
-              <p style={{ fontSize: 11, color: '#374151', fontFamily: 'var(--font-b)', marginBottom: 6 }}>{st.label}</p>
+            <div key={i} className="hl" style={{ background: '#1B3158', border: '1px solid rgba(11,31,58,0.12)', borderRadius: 'var(--r)', padding: '16px 18px' }}>
+              <p style={{ fontSize: 11, color: 'var(--text-muted)', fontFamily: 'var(--font-b)', marginBottom: 6 }}>{st.label}</p>
               <p style={{ fontFamily: 'var(--font-d)', fontWeight: 900, fontSize: 24, color: st.color }}>{st.val}</p>
             </div>
           ))}
         </div>
 
         {/* ── Patients table ── */}
-        <div className="fu d3" style={{ background: '#2563EB', border: '1px solid rgba(11,31,58,0.12)', borderRadius: 'var(--r)', overflow: 'hidden' }}>
+        <div className="fu d3" style={{ background: '#1B3158', border: '1px solid rgba(11,31,58,0.12)', borderRadius: 'var(--r)', overflow: 'hidden' }}>
           {filteredPatients.length === 0 ? (
-            <div style={{ textAlign: 'center', padding: '60px 20px', color: '#374151' }}>
+            <div style={{ textAlign: 'center', padding: '60px 20px', color: 'var(--text-muted)' }}>
               <span style={{ display: 'block', width: 44, height: 44, margin: '0 auto 14px', opacity: .2 }}><Ic.User /></span>
               <p style={{ fontSize: 14, fontFamily: 'var(--font-b)' }}>لا يوجد مصابون مطابقون للبحث</p>
             </div>
           ) : (
             <table style={{ width: '100%', borderCollapse: 'collapse' }}>
               <thead>
-                <tr style={{ background: '#E5E7EB', borderBottom: '1px solid var(--border)' }}>
+                <tr style={{ background: 'rgba(255,255,255,0.05)', borderBottom: '1px solid var(--border)' }}>
                   {['المصاب', 'الإصابة', 'الرياضة / المركز', 'الهاتف', 'إجراء'].map((h, i) => (
-                    <th key={i} style={{ padding: '12px 16px', textAlign: 'right', fontSize: 10, fontWeight: 700, color: '#374151', fontFamily: 'var(--font-b)', letterSpacing: '.06em', textTransform: 'uppercase', whiteSpace: 'nowrap' }}>{h}</th>
+                    <th key={i} style={{ padding: '12px 16px', textAlign: 'right', fontSize: 10, fontWeight: 700, color: 'var(--text-muted)', fontFamily: 'var(--font-b)', letterSpacing: '.06em', textTransform: 'uppercase', whiteSpace: 'nowrap' }}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -213,8 +213,8 @@ const Patients = () => {
                             fontFamily: 'var(--font-d)', fontWeight: 700, fontSize: 13, color: '#fff',
                           }}>{initials(p.name)}</div>
                           <div>
-                            <p style={{ fontSize: 14, fontWeight: 700, color: '#0B1F3A', fontFamily: 'var(--font-b)' }}>{p.name}</p>
-                            <p style={{ fontSize: 11, color: '#374151', fontFamily: 'var(--font-b)' }}>#{p.id.slice(-6)}</p>
+                            <p style={{ fontSize: 14, fontWeight: 700, color: 'var(--text)', fontFamily: 'var(--font-b)' }}>{p.name}</p>
+                            <p style={{ fontSize: 11, color: 'var(--text-muted)', fontFamily: 'var(--font-b)' }}>#{p.id.slice(-6)}</p>
                           </div>
                         </div>
                       </td>
@@ -226,11 +226,11 @@ const Patients = () => {
                       </td>
                       {/* Sport / Position */}
                       <td style={{ padding: '13px 16px' }}>
-                        <p style={{ fontSize: 13, color: '#0B1F3A', fontFamily: 'var(--font-b)', fontWeight: 600 }}>{p.sport}</p>
-                        <p style={{ fontSize: 11, color: '#374151', fontFamily: 'var(--font-b)' }}>{p.position}</p>
+                        <p style={{ fontSize: 13, color: 'var(--text)', fontFamily: 'var(--font-b)', fontWeight: 600 }}>{p.sport}</p>
+                        <p style={{ fontSize: 11, color: 'var(--text-muted)', fontFamily: 'var(--font-b)' }}>{p.position}</p>
                       </td>
                       {/* Phone */}
-                      <td style={{ padding: '13px 16px', fontSize: 13, color: '#374151', fontFamily: 'var(--font-b)', direction: 'ltr', textAlign: 'right' }}>
+                      <td style={{ padding: '13px 16px', fontSize: 13, color: 'var(--text-muted)', fontFamily: 'var(--font-b)', direction: 'ltr', textAlign: 'right' }}>
                         {p.phone}
                       </td>
                       {/* Action */}
@@ -301,10 +301,10 @@ const Patients = () => {
             style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,.65)', backdropFilter: 'blur(6px)', zIndex: 50, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20 }}
             onClick={e => { if (e.target === e.currentTarget) setIsAddOpen(false); }}
           >
-            <div className="fi" style={{ background: '#2563EB', border: '1px solid rgba(11,31,58,0.18)', borderRadius: 'var(--r)', padding: 28, width: '100%', maxWidth: 500, maxHeight: '90vh', overflowY: 'auto', boxShadow: '0 24px 60px rgba(0,0,0,.6)' }}>
+            <div className="fi" style={{ background: '#1B3158', border: '1px solid rgba(11,31,58,0.18)', borderRadius: 'var(--r)', padding: 28, width: '100%', maxWidth: 500, maxHeight: '90vh', overflowY: 'auto', boxShadow: '0 24px 60px rgba(0,0,0,.6)' }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 24 }}>
-                <h2 style={{ fontFamily: 'var(--font-d)', fontWeight: 700, fontSize: 17, color: '#0B1F3A' }}>إضافة مصاب جديد</h2>
-                <button onClick={() => setIsAddOpen(false)} style={{ width: 30, height: 30, borderRadius: 7, background: '#E5E7EB', border: '1px solid rgba(11,31,58,0.12)', color: '#374151', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <h2 style={{ fontFamily: 'var(--font-d)', fontWeight: 700, fontSize: 17, color: 'var(--text)' }}>إضافة مصاب جديد</h2>
+                <button onClick={() => setIsAddOpen(false)} style={{ width: 30, height: 30, borderRadius: 7, background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(11,31,58,0.12)', color: 'var(--text-muted)', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                   <span style={{ width: 14, height: 14 }}><Ic.X /></span>
                 </button>
               </div>
@@ -349,10 +349,10 @@ const Patients = () => {
                   </div>
                 </div>
                 <div style={{ display: 'flex', gap: 10, marginTop: 6 }}>
-                  <button type="button" onClick={() => setIsAddOpen(false)} style={{ flex: 1, padding: '10px', borderRadius: 'var(--r-xs)', background: 'transparent', border: '1px solid rgba(11,31,58,0.18)', color: '#374151', cursor: 'pointer', fontFamily: 'var(--font-b)', fontSize: 13, fontWeight: 700 }}>
+                  <button type="button" onClick={() => setIsAddOpen(false)} style={{ flex: 1, padding: '10px', borderRadius: 'var(--r-xs)', background: 'transparent', border: '1px solid rgba(11,31,58,0.18)', color: 'var(--text-muted)', cursor: 'pointer', fontFamily: 'var(--font-b)', fontSize: 13, fontWeight: 700 }}>
                     إلغاء
                   </button>
-                  <button type="submit" style={{ flex: 2, padding: '10px', borderRadius: 'var(--r-xs)', background: 'linear-gradient(135deg,var(--gold),var(--gold-b))', color: '#1a0f00', border: 'none', cursor: 'pointer', fontFamily: 'var(--font-b)', fontSize: 14, fontWeight: 700 }}>
+                  <button type="submit" style={{ flex: 2, padding: '10px', borderRadius: 'var(--r-xs)', background: 'linear-gradient(135deg,var(--gold),var(--gold-b))', color: '#FFFFFF', border: 'none', cursor: 'pointer', fontFamily: 'var(--font-b)', fontSize: 14, fontWeight: 700 }}>
                     حفظ المصاب
                   </button>
                 </div>
