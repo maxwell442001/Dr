@@ -6,7 +6,7 @@ import { showSuccess } from '@/utils/toast';
 
 const CSS = `
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@400;500;700&display=swap');
-:root{--bg:#080C16;--surface:#0F1624;--surface2:#161F32;--surface3:#1C2640;--border:rgba(255,255,255,0.055);--border2:rgba(255,255,255,0.10);--gold:#C8A84B;--gold-b:#E2C46A;--gold-dim:rgba(200,168,75,0.13);--blue:#4F8EF7;--teal:#2DD4BF;--danger:#F87171;--warning:#FBBF24;--success:#34D399;--text:#EEF2FF;--text-muted:#6B7A99;--font-d:'Cairo',sans-serif;--font-b:'Tajawal',sans-serif;--r:16px;--r-sm:10px;--r-xs:7px;}
+:root{--bg:#F3F4F6;--surface:#FFFFFF;--surface2:#E5E7EB;--surface3:#D1D5DB;--border:rgba(11,31,58,0.12);--border2:rgba(11,31,58,0.18);--gold:#2563EB;--gold-b:#2563EB;--blue:#2563EB;--teal:#10B981;--danger:#EF4444;--warning:#F59E0B;--success:#10B981;--text:#0B1F3A;--text-muted:#6B7280;--font-d:'Cairo',sans-serif;--font-b:'Tajawal',sans-serif;--r:16px;--r-sm:10px;--r-xs:7px;}
 *,*::before,*::after{box-sizing:border-box;}
 .ar-root{font-family:var(--font-b);color:var(--text);direction:rtl;}
 @keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
@@ -35,22 +35,21 @@ const Archive = () => {
     setArchivedPatients(db.patients.filter((p: Patient) => p.status === 'archived'));
   }, []);
 
-  const restorePatient = (id: string) => {
-    const db = getDB();
-    db.patients = db.patients.map((p: Patient) =>
-      p.id === id ? { ...p, status: 'active' } : p
-    );
-    saveDB(db);
-    setArchivedPatients(db.patients.filter((p: Patient) => p.status === 'archived'));
-    showSuccess('تم استعادة المصاب للقائمة النشطة');
+  const handleRestorePatient = (id: string) => {
+    import('@/lib/db').then(({ restorePatient: restorePatientFn, getDB: getDBFn }) => {
+      restorePatientFn(id);
+      const db = getDBFn();
+      setArchivedPatients(db.patients.filter((p: Patient) => p.status === 'archived'));
+      showSuccess('تم استعادة المصاب للقائمة النشطة');
+    });
   };
 
   const filtered = archivedPatients.filter(p => p.name.includes(searchTerm));
   // ───────────────────────────────────────────────────────────────────────────
 
   const avatarGradients = [
-    'linear-gradient(135deg,rgba(79,142,247,.5),rgba(45,212,191,.5))',
-    'linear-gradient(135deg,rgba(200,168,75,.5),rgba(226,196,106,.5))',
+    'linear-gradient(135deg,rgba(216,210,200,.5),rgba(216,210,200,.5))',
+    'linear-gradient(135deg,rgba(216,210,200,.5),rgba(226,196,106,.5))',
     'linear-gradient(135deg,rgba(248,113,113,.5),rgba(244,63,94,.5))',
   ];
 
@@ -62,16 +61,16 @@ const Archive = () => {
         {/* ── Header ── */}
         <div className="fu d1" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 28, flexWrap: 'wrap', gap: 12 }}>
           <div>
-            <h1 style={{ fontFamily: 'var(--font-d)', fontWeight: 900, fontSize: 22, color: 'var(--text)', lineHeight: 1 }}>الأرشيف</h1>
-            <p style={{ fontSize: 12, color: 'var(--text-muted)', marginTop: 5, fontFamily: 'var(--font-b)' }}>
+            <h1 style={{ fontFamily: 'var(--font-d)', fontWeight: 900, fontSize: 22, color: '#0B1F3A', lineHeight: 1 }}>الأرشيف</h1>
+            <p style={{ fontSize: 12, color: '#374151', marginTop: 5, fontFamily: 'var(--font-b)' }}>
               {archivedPatients.length} مصاب مؤرشف
             </p>
           </div>
           {/* Search */}
           <div style={{ position: 'relative', width: 280 }}>
-            <span style={{ position: 'absolute', right: 12, top: '50%', transform: 'translateY(-50%)', width: 15, height: 15, color: 'var(--text-muted)', pointerEvents: 'none' }}><Ic.Search /></span>
+            <span style={{ position: 'absolute', right: 12, top: '50%', transform: 'translateY(-50%)', width: 15, height: 15, color: '#374151', pointerEvents: 'none' }}><Ic.Search /></span>
             <input
-              style={{ width: '100%', height: 40, paddingRight: 38, paddingLeft: 13, background: 'var(--surface)', border: '1px solid var(--border2)', borderRadius: 'var(--r-xs)', color: 'var(--text)', fontFamily: 'var(--font-b)', fontSize: 13, outline: 'none' }}
+              style={{ width: '100%', height: 40, paddingRight: 38, paddingLeft: 13, background: '#2563EB', border: '1px solid rgba(11,31,58,0.18)', borderRadius: 'var(--r-xs)', color: '#0B1F3A', fontFamily: 'var(--font-b)', fontSize: 13, outline: 'none' }}
               placeholder="بحث في الأرشيف..."
               value={searchTerm}
               onChange={e => setSearchTerm(e.target.value)}
@@ -80,17 +79,17 @@ const Archive = () => {
         </div>
 
         {/* ── Info banner ── */}
-        <div className="fu d2" style={{ background: 'rgba(200,168,75,.07)', border: '1px solid rgba(200,168,75,.18)', borderRadius: 'var(--r)', padding: '14px 18px', marginBottom: 22, display: 'flex', alignItems: 'center', gap: 10 }}>
+        <div className="fu d2" style={{ background: 'rgba(216,210,200,.07)', border: '1px solid rgba(216,210,200,.18)', borderRadius: 'var(--r)', padding: '14px 18px', marginBottom: 22, display: 'flex', alignItems: 'center', gap: 10 }}>
           <span style={{ width: 16, height: 16, color: 'var(--gold)', flexShrink: 0 }}><Ic.Archive /></span>
           <p style={{ fontSize: 13, color: 'var(--gold)', fontFamily: 'var(--font-b)' }}>المصابون المؤرشفون لا يظهرون في قائمة المصابون النشطين. يمكن استعادتهم في أي وقت.</p>
         </div>
 
         {/* ── Table ── */}
-        <div className="fu d3" style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 'var(--r)', overflow: 'hidden' }}>
+        <div className="fu d3" style={{ background: '#2563EB', border: '1px solid rgba(11,31,58,0.12)', borderRadius: 'var(--r)', overflow: 'hidden' }}>
           {filtered.length === 0 ? (
             <div style={{ textAlign: 'center', padding: '70px 20px' }}>
               <span style={{ display: 'block', width: 52, height: 52, margin: '0 auto 16px', opacity: .15 }}><Ic.Archive /></span>
-              <p style={{ fontSize: 15, color: 'var(--text-muted)', fontFamily: 'var(--font-b)', fontWeight: 600 }}>
+              <p style={{ fontSize: 15, color: '#374151', fontFamily: 'var(--font-b)', fontWeight: 600 }}>
                 {searchTerm ? 'لا يوجد نتائج مطابقة' : 'الأرشيف فارغ حالياً'}
               </p>
               <p style={{ fontSize: 12, color: 'var(--text-dim)', fontFamily: 'var(--font-b)', marginTop: 6 }}>
@@ -100,15 +99,15 @@ const Archive = () => {
           ) : (
             <table style={{ width: '100%', borderCollapse: 'collapse' }}>
               <thead>
-                <tr style={{ background: 'var(--surface2)', borderBottom: '1px solid var(--border)' }}>
+                <tr style={{ background: '#E5E7EB', borderBottom: '1px solid var(--border)' }}>
                   {['المصاب', 'الرقم التعريفي', 'الرياضة', 'تاريخ الإضافة', 'استعادة'].map((h, i) => (
-                    <th key={i} style={{ padding: '12px 16px', textAlign: 'right', fontSize: 10, fontWeight: 700, color: 'var(--text-muted)', fontFamily: 'var(--font-b)', letterSpacing: '.06em', textTransform: 'uppercase', whiteSpace: 'nowrap' }}>{h}</th>
+                    <th key={i} style={{ padding: '12px 16px', textAlign: 'right', fontSize: 10, fontWeight: 700, color: '#374151', fontFamily: 'var(--font-b)', letterSpacing: '.06em', textTransform: 'uppercase', whiteSpace: 'nowrap' }}>{h}</th>
                   ))}
                 </tr>
               </thead>
               <tbody>
                 {filtered.map((p, idx) => (
-                  <tr key={p.id} className="rh" style={{ background: 'var(--surface)', borderBottom: '1px solid var(--border)' }}>
+                  <tr key={p.id} className="rh" style={{ background: '#2563EB', borderBottom: '1px solid var(--border)' }}>
                     {/* Patient */}
                     <td style={{ padding: '13px 16px' }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
@@ -120,17 +119,17 @@ const Archive = () => {
                           filter: 'grayscale(0.4)',
                         }}>{p.name?.charAt(0)}</div>
                         <div>
-                          <p style={{ fontSize: 14, fontWeight: 700, color: 'var(--text-muted)', fontFamily: 'var(--font-b)' }}>{p.name}</p>
+                          <p style={{ fontSize: 14, fontWeight: 700, color: '#374151', fontFamily: 'var(--font-b)' }}>{p.name}</p>
                           {p.injuryType && <p style={{ fontSize: 11, color: 'var(--text-dim)', fontFamily: 'var(--font-b)' }}>{p.injuryType}</p>}
                         </div>
                       </div>
                     </td>
                     {/* ID */}
                     <td style={{ padding: '13px 16px' }}>
-                      <span style={{ fontFamily: 'monospace', fontSize: 11, color: 'var(--text-dim)', background: 'var(--surface2)', padding: '3px 8px', borderRadius: 5, letterSpacing: '.04em' }}>{p.id.slice(-8)}</span>
+                      <span style={{ fontFamily: 'monospace', fontSize: 11, color: 'var(--text-dim)', background: '#E5E7EB', padding: '3px 8px', borderRadius: 5, letterSpacing: '.04em' }}>{p.id.slice(-8)}</span>
                     </td>
                     {/* Sport */}
-                    <td style={{ padding: '13px 16px', fontSize: 13, color: 'var(--text-muted)', fontFamily: 'var(--font-b)' }}>{p.sport || '—'}</td>
+                    <td style={{ padding: '13px 16px', fontSize: 13, color: '#374151', fontFamily: 'var(--font-b)' }}>{p.sport || '—'}</td>
                     {/* Date */}
                     <td style={{ padding: '13px 16px', fontSize: 12, color: 'var(--text-dim)', fontFamily: 'var(--font-b)' }}>
                       {p.createdAt ? new Date(p.createdAt).toLocaleDateString('ar-EG') : '—'}
@@ -138,7 +137,7 @@ const Archive = () => {
                     {/* Restore */}
                     <td style={{ padding: '13px 16px' }}>
                       <button
-                        onClick={() => restorePatient(p.id)}
+                        onClick={() => handleRestorePatient(p.id)}
                         style={{
                           display: 'flex', alignItems: 'center', gap: 6,
                           padding: '6px 14px', borderRadius: 'var(--r-xs)',

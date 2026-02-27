@@ -95,9 +95,9 @@ const createPDFFooter = (data?: PDFFootprint): HTMLElement => {
 
     if (data?.patientName) {
         content += `
-            <div style="background: rgba(79,142,247,0.1); padding: 12px; border-radius: 8px; border: 1px solid rgba(79,142,247,0.2);">
+            <div style="background: rgba(216,210,200,0.1); padding: 12px; border-radius: 8px; border: 1px solid rgba(216,210,200,0.2);">
                 <div style="font-size: 11px; color: #6B7A99; font-family: 'Tajawal', sans-serif; margin-bottom: 4px;">اسم المصاب</div>
-                <div style="font-size: 14px; font-weight: 700; color: #4F8EF7; font-family: 'Cairo', sans-serif;">${data.patientName}</div>
+                <div style="font-size: 14px; font-weight: 700; color: #d8d2c8; font-family: 'Cairo', sans-serif;">${data.patientName}</div>
             </div>
         `;
     }
@@ -113,9 +113,9 @@ const createPDFFooter = (data?: PDFFootprint): HTMLElement => {
 
     if (data?.sessionsCount !== undefined) {
         content += `
-            <div style="background: rgba(45,212,191,0.1); padding: 12px; border-radius: 8px; border: 1px solid rgba(45,212,191,0.2);">
+            <div style="background: rgba(216,210,200,0.1); padding: 12px; border-radius: 8px; border: 1px solid rgba(216,210,200,0.2);">
                 <div style="font-size: 11px; color: #6B7A99; font-family: 'Tajawal', sans-serif; margin-bottom: 4px;">عدد الجلسات</div>
-                <div style="font-size: 14px; font-weight: 700; color: #2DD4BF; font-family: 'Cairo', sans-serif;">${data.sessionsCount} جلسة</div>
+                <div style="font-size: 14px; font-weight: 700; color: #d8d2c8; font-family: 'Cairo', sans-serif;">${data.sessionsCount} جلسة</div>
             </div>
         `;
     }

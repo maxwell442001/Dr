@@ -21,10 +21,10 @@ const CSS = `
     --rp-surf3:       #1C2640;
     --rp-bord:        rgba(255,255,255,0.055);
     --rp-bord2:        rgba(255,255,255,0.09);
-    --rp-gold-n:      #C8A84B;
-    --rp-gold-br:     #E2C46A;
-    --rp-blu:         #4F8EF7;
-    --rp-tel:         #2DD4BF;
+    --rp-gold-n:      #d8d2c8;
+    --rp-gold-br:     #d8d2c8;
+    --rp-blu:         #d8d2c8;
+    --rp-tel:         #d8d2c8;
     --rp-err:         #F87171;
     --rp-suc:         #34D399;
     --rp-txt:         #EEF2FF;
@@ -70,13 +70,13 @@ const CSS = `
   }
   .price-input:focus {
     border-color: var(--rp-gold-n);
-    box-shadow: 0 0 10px rgba(200,168,75,0.2);
+    box-shadow: 0 0 10px rgba(216,210,200,0.2);
   }
 
   @keyframes pulse-glow {
-    0% { box-shadow: 0 0 0 0 rgba(79,142,247,0.4); }
-    70% { box-shadow: 0 0 0 10px rgba(79,142,247,0); }
-    100% { box-shadow: 0 0 0 0 rgba(79,142,247,0); }
+    0% { box-shadow: 0 0 0 0 rgba(216,210,200,0.4); }
+    70% { box-shadow: 0 0 0 10px rgba(216,210,200,0); }
+    100% { box-shadow: 0 0 0 0 rgba(216,210,200,0); }
   }
   .pulse-active { animation: pulse-glow 2s infinite; }
 `;
@@ -197,7 +197,7 @@ const ActiveSessions = () => {
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-10">
                     <div>
                         <div className="flex items-center gap-2 mb-2">
-                            <span className="w-2 h-2 rounded-full bg-blue-500 shadow-[0_0_8px_#4F8EF7]"></span>
+                            <span className="w-2 h-2 rounded-full bg-blue-500 shadow-[0_0_8px_#d8d2c8]"></span>
                             <p style={{ color: "var(--rp-txt-mut)", fontSize: 12, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase" }}>نظام التحضير الذكي</p>
                         </div>
                         <h1 style={{ fontFamily: "var(--rp-f-d)", fontWeight: 900, fontSize: 32, color: "var(--rp-txt)", lineHeight: 1 }}>
@@ -242,7 +242,7 @@ const ActiveSessions = () => {
                             className="card-premium p-5"
                             style={{
                                 background: entry.attended ? 'var(--rp-surf2)' : 'var(--rp-surf)',
-                                borderColor: entry.attended ? 'rgba(79,142,247,0.3)' : 'var(--rp-bord)'
+                                borderColor: entry.attended ? 'rgba(216,210,200,0.3)' : 'var(--rp-bord)'
                             }}
                         >
                             <div className="flex flex-col lg:flex-row lg:items-center gap-8">
@@ -251,10 +251,10 @@ const ActiveSessions = () => {
                                 <div style={{ display: 'flex', alignItems: 'center', gap: 16, width: '280px' }}>
                                     <div style={{
                                         width: 52, height: 52, borderRadius: 15,
-                                        background: entry.attended ? 'linear-gradient(135deg, #4F8EF7, #2DD4BF)' : 'var(--rp-surf2)',
+                                        background: entry.attended ? 'linear-gradient(135deg, #d8d2c8, #d8d2c8)' : 'var(--rp-surf2)',
                                         display: 'flex', alignItems: 'center', justifyContent: 'center',
                                         fontFamily: 'var(--rp-f-d)', fontWeight: 900, fontSize: 20, color: '#fff',
-                                        boxShadow: entry.attended ? '0 8px 20px rgba(79,142,247,0.3)' : 'none',
+                                        boxShadow: entry.attended ? '0 8px 20px rgba(216,210,200,0.3)' : 'none',
                                         transition: 'all 0.3s'
                                     }}>
                                         {entry.patientName.charAt(0)}

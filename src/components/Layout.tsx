@@ -97,9 +97,9 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
   };
 
   return (
-    <div className="flex min-h-screen bg-slate-50 font-sans" dir="rtl">
-      <aside className="w-64 bg-white border-l border-slate-200 flex flex-col shadow-sm">
-        <div className="p-6 border-b border-slate-100" style={{ textAlign: 'center' }}>
+    <div className="flex min-h-screen font-sans" dir="rtl" style={{ background: '#F3F4F6' }}>
+      <aside className="w-64 flex flex-col shadow-lg" style={{ background: '#0B1F3A', borderLeft: '1px solid rgba(255,255,255,0.08)' }}>
+        <div className="p-6" style={{ textAlign: 'center', borderBottom: '1px solid rgba(255,255,255,0.1)' }}>
           <div style={{ marginBottom: 8 }}>
             <img
               src="/logo2.png"
@@ -110,9 +110,8 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
               }}
             />
           </div>
-          <h1 className="text-xl font-bold text-blue-600">
-            DR.Mohammed Elhamady
-            Rehab & performance specialist
+          <h1 style={{ fontSize: 13, fontWeight: 700, color: 'rgba(255,255,255,0.8)', lineHeight: 1.5, marginTop: 8 }}>
+            DR.Mohammed Elhamady Rehab & performance specialist
           </h1>
         </div>
 
@@ -123,31 +122,38 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
               <div key={item.path}>
                 <Link
                   to={item.path}
-                  className={cn(
-                    "flex items-center gap-3 px-4 py-3 rounded-xl transition-all",
-                    isActive ? "bg-blue-50 text-blue-600 font-medium" : "text-slate-600 hover:bg-slate-50"
-                  )}
+                  style={{
+                    display: 'flex', alignItems: 'center', gap: 12, padding: '10px 16px',
+                    borderRadius: 10, transition: 'all 0.2s ease',
+                    background: isActive ? 'rgba(37,99,235,0.2)' : 'transparent',
+                    color: isActive ? '#FFFFFF' : 'rgba(255,255,255,0.65)',
+                    fontWeight: isActive ? 600 : 400,
+                    fontSize: 14,
+                    borderRight: isActive ? '3px solid #2563EB' : '3px solid transparent'
+                  }}
+                  onMouseEnter={(e) => { if (!isActive) e.currentTarget.style.background = 'rgba(255,255,255,0.06)'; }}
+                  onMouseLeave={(e) => { if (!isActive) e.currentTarget.style.background = 'transparent'; }}
                 >
                   <item.icon className="w-5 h-5" />
                   {item.label}
                 </Link>
                 {item.subItems && isActive && (
-                  <div className="mr-6 mt-1 space-y-1 border-l-2 border-blue-100 ml-4 pl-2">
+                  <div style={{ marginRight: 24, marginTop: 4, borderRight: '2px solid rgba(37,99,235,0.3)', paddingRight: 8 }}>
                     {item.subItems.map((subItem, idx) => (
                       <Link
                         key={idx}
                         to={subItem.path}
-                        className={cn(
-                          "flex items-center gap-2 px-3 py-2 text-sm rounded-lg transition-all",
-                          location.pathname + location.search === subItem.path
-                            ? "text-blue-600 font-medium bg-blue-50"
-                            : "text-slate-500 hover:text-blue-600 hover:bg-slate-50"
-                        )}
+                        style={{
+                          display: 'flex', alignItems: 'center', gap: 8, padding: '8px 12px',
+                          fontSize: 13, borderRadius: 8, transition: 'all 0.2s ease',
+                          color: location.pathname + location.search === subItem.path ? '#60A5FA' : 'rgba(255,255,255,0.5)',
+                          fontWeight: location.pathname + location.search === subItem.path ? 600 : 400
+                        }}
                       >
-                        <span className={cn(
-                          "w-1.5 h-1.5 rounded-full",
-                          location.pathname + location.search === subItem.path ? "bg-blue-600" : "bg-slate-300"
-                        )} />
+                        <span style={{
+                          width: 6, height: 6, borderRadius: '50%',
+                          background: location.pathname + location.search === subItem.path ? '#2563EB' : 'rgba(255,255,255,0.25)'
+                        }} />
                         {subItem.label}
                       </Link>
                     ))}
@@ -158,12 +164,16 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
           })}
         </nav>
 
-        <div className="p-4 border-t border-slate-100 space-y-2">
-          <button onClick={handleExport} className="flex items-center gap-3 px-4 py-2 w-full text-sm text-slate-600 hover:bg-slate-50 rounded-lg transition-all">
+        <div style={{ padding: 16, borderTop: '1px solid rgba(255,255,255,0.08)' }} className="space-y-1">
+          <button onClick={handleExport} style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '8px 16px', width: '100%', fontSize: 13, color: 'rgba(255,255,255,0.6)', background: 'transparent', border: 'none', borderRadius: 8, cursor: 'pointer', transition: 'all 0.2s ease' }}
+            onMouseEnter={e => e.currentTarget.style.background = 'rgba(255,255,255,0.06)'}
+            onMouseLeave={e => e.currentTarget.style.background = 'transparent'}>
             <DatabaseBackup className="w-4 h-4" />
             تصدير البيانات
           </button>
-          <button onClick={() => fileInputRef.current?.click()} className="flex items-center gap-3 px-4 py-2 w-full text-sm text-slate-600 hover:bg-slate-50 rounded-lg transition-all">
+          <button onClick={() => fileInputRef.current?.click()} style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '8px 16px', width: '100%', fontSize: 13, color: 'rgba(255,255,255,0.6)', background: 'transparent', border: 'none', borderRadius: 8, cursor: 'pointer', transition: 'all 0.2s ease' }}
+            onMouseEnter={e => e.currentTarget.style.background = 'rgba(255,255,255,0.06)'}
+            onMouseLeave={e => e.currentTarget.style.background = 'transparent'}>
             <FileUp className="w-4 h-4" />
             استيراد بيانات
           </button>
@@ -173,7 +183,7 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
           {!isInstalled && (
             <button
               onClick={handleInstall}
-              className="flex items-center justify-center gap-2 px-4 py-3 w-full text-sm text-white bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 rounded-lg transition-all font-medium shadow-md"
+              style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, padding: '10px 16px', width: '100%', fontSize: 13, color: '#fff', background: '#2563EB', border: 'none', borderRadius: 8, cursor: 'pointer', fontWeight: 600 }}
               title="تثبيت التطبيق"
             >
               <Download className="w-4 h-4" />
@@ -183,7 +193,9 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
 
           <button
             onClick={handleLogout}
-            className="flex items-center gap-3 px-4 py-2 w-full text-sm text-red-600 hover:bg-red-50 rounded-lg transition-all mt-2"
+            style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '8px 16px', width: '100%', fontSize: 13, color: '#F87171', background: 'transparent', border: 'none', borderRadius: 8, cursor: 'pointer', transition: 'all 0.2s ease', marginTop: 8 }}
+            onMouseEnter={e => e.currentTarget.style.background = 'rgba(248,113,113,0.1)'}
+            onMouseLeave={e => e.currentTarget.style.background = 'transparent'}
           >
             <LogOut className="w-4 h-4" />
             تسجيل الخروج
@@ -192,37 +204,37 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
       </aside>
 
       <main className="flex-1 overflow-auto">
-        <header className="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-8 sticky top-0 z-10">
-          <h2 className="text-lg font-semibold text-slate-800">
+        <header style={{ height: 64, background: '#FFFFFF', borderBottom: '1px solid rgba(11,31,58,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 32px', position: 'sticky', top: 0, zIndex: 10, boxShadow: '0 1px 8px rgba(11,31,58,0.06)' }}>
+          <h2 style={{ fontSize: 18, fontWeight: 700, color: '#0B1F3A', margin: 0 }}>
             {menuItems.find(i => i.path === location.pathname)?.label || 'التفاصيل'}
           </h2>
 
-          <div className="flex items-center gap-4">
-            <form onSubmit={handleSearch} className="relative">
+          <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+            <form onSubmit={handleSearch} style={{ position: 'relative' }}>
               <input
                 type="text"
                 placeholder="بحث عن مصاب..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-64 px-4 py-2 pl-10 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                style={{ width: 240, padding: '8px 16px 8px 40px', fontSize: 13, border: '1px solid rgba(11,31,58,0.15)', borderRadius: 8, outline: 'none', color: '#0B1F3A', background: '#F3F4F6' }}
               />
-              <Search className="w-4 h-4 absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400" />
+              <Search style={{ width: 16, height: 16, position: 'absolute', left: 12, top: '50%', transform: 'translateY(-50%)', color: '#9CA3AF' }} />
             </form>
 
-            <div className="flex items-center gap-2">
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
               <button
                 onClick={() => exportElementToPDF('main-content', `report-${getEgyptDate()}`)}
-                className="flex items-center gap-2 px-3 py-2 bg-slate-100 text-slate-700 text-sm rounded-lg hover:bg-slate-200 transition-colors"
+                style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '7px 14px', background: '#F3F4F6', color: '#374151', fontSize: 13, borderRadius: 8, border: '1px solid rgba(11,31,58,0.12)', cursor: 'pointer' }}
                 title="تحميل التقرير (PDF)"
               >
-                <FileDown className="w-4 h-4" />
+                <FileDown style={{ width: 16, height: 16 }} />
                 PDF
               </button>
             </div>
 
-            <div className="flex items-center gap-2 text-sm text-slate-600">
-              <div className="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center">
-                <span className="text-blue-600 font-medium">
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, color: '#374151' }}>
+              <div style={{ width: 34, height: 34, background: '#0B1F3A', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <span style={{ color: '#FFFFFF', fontWeight: 700, fontSize: 14 }}>
                   {currentAdmin?.username?.charAt(0).toUpperCase() || 'A'}
                 </span>
               </div>

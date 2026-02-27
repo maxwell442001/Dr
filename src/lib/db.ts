@@ -1,5 +1,8 @@
 "use client";
 
+import { supabase } from './supabase';
+import { deletePatientFromSupabase, deleteSessionFromSupabase, deleteInvoiceFromSupabase } from './supabase-client';
+
 export const CLINIC_INFO = {
   name: "RehabPro Clinic",
   address: "القاهرة، مدينة نصر",
@@ -98,6 +101,24 @@ export interface Patient {
   category?: 'rehab' | 'performance' | 'recovery' | 'club';
   archiveDate?: string;
   archiveReason?: string;
+  email?: string;
+  dateOfBirth?: string;
+  gender?: 'ذكر' | 'أنثى' | '';
+  performanceData?: any;
+  recoveryData?: any;
+  clubData?: any;
+  profession?: string;
+  howDidTheyKnow?: string;
+  medicalDiagnosis?: string;
+  injurySide?: string;
+  injuryTypeDetail?: string;
+  injuryDate?: string;
+  injuryMechanism?: string;
+  injuryRecurred?: string;
+  injuryComment?: string;
+  assessment?: string;
+  primaryGoal?: string;
+  programType?: string;
 }
 
 export interface RehabSession {
@@ -135,6 +156,18 @@ export interface PatientImage {
   caption?: string;
 }
 
+export interface PatientFile {
+  id: string;
+  patientId: string;
+  date: string;
+  base64: string;
+  fileName: string;
+  mimeType: string;
+  fileSize: number;
+  fileType: 'image' | 'pdf' | 'other';
+  caption?: string;
+}
+
 export interface Invoice {
   id: string;
   patientId: string;
@@ -164,6 +197,7 @@ export interface DB {
   invoices: Invoice[];
   metrics: ClinicalMetric[];
   images?: PatientImage[];
+  files?: PatientFile[];
 }
 
 export interface ClinicalNote {
@@ -287,6 +321,9 @@ export const addPatient = (data: Omit<Patient, 'id' | 'status' | 'createdAt' | '
   };
   db.patients.push(newPatient);
   saveDB(db);
+  import('./supabase-client').then(({ addPatientSupabase }) => {
+    addPatientSupabase(toSnake(newPatient));
+  });
   return newPatient;
 };
 
@@ -296,6 +333,9 @@ export const updatePatient = (id: string, data: Partial<Patient>) => {
   if (index !== -1) {
     db.patients[index] = { ...db.patients[index], ...data };
     saveDB(db);
+    import('./supabase-client').then(({ updatePatientSupabase }) => {
+      updatePatientSupabase(id, toSnake(data));
+    });
   }
   return db.patients[index];
 };
@@ -306,6 +346,9 @@ export const archivePatient = (id: string) => {
   if (index !== -1) {
     db.patients[index].status = 'archived';
     saveDB(db);
+    import('./supabase-client').then(({ archivePatientSupabase }) => {
+      archivePatientSupabase(id);
+    });
   }
 };
 
@@ -315,6 +358,9 @@ export const restorePatient = (id: string) => {
   if (index !== -1) {
     db.patients[index].status = 'active';
     saveDB(db);
+    import('./supabase-client').then(({ updatePatientSupabase }) => {
+      updatePatientSupabase(id, { status: 'active' });
+    });
   }
 };
 
@@ -324,6 +370,9 @@ export const togglePatientStatus = (id: string) => {
   if (index !== -1) {
     db.patients[index].status = db.patients[index].status === 'active' ? 'archived' : 'active';
     saveDB(db);
+    import('./supabase-client').then(({ updatePatientSupabase }) => {
+      updatePatientSupabase(id, { status: db.patients[index].status });
+    });
     return db.patients[index].status;
   }
   return null;
@@ -367,9 +416,16 @@ export const togglePatientSelection = (id: string, sessionDate?: string) => {
         name: `${patient.name} (جديد)`,
         status: 'active',
         isSelected: false,
-        created_at: getEgyptDateTime(),
+        createdAt: getEgyptDateTime(),
       };
       db.patients.push(newPatient);
+
+      // Sync all to Supabase
+      import('./supabase-client').then(({ addSessionSupabase, updatePatientSupabase, addPatientSupabase }) => {
+        addSessionSupabase(toSnake(newSession));
+        updatePatientSupabase(id, { status: 'archived', archive_date: getEgyptDate() });
+        addPatientSupabase(toSnake(newPatient));
+      });
     }
     // When unchecking - do nothing, just leave the patient as is (don't archive, don't create new)
 
@@ -388,13 +444,16 @@ export const addSession = (session: Omit<RehabSession, 'id' | 'createdAt'>) => {
   };
   db.sessions.push(newSession);
   saveDB(db);
+  import('./supabase-client').then(({ addSessionSupabase }) => {
+    addSessionSupabase(toSnake(newSession));
+  });
   return newSession;
 };
 
 export const searchPatients = (nameQuery: string): Patient[] => {
   const db = getDB();
   if (!nameQuery.trim()) return [];
-  
+
   // Function to normalize Arabic text (remove diacritics and normalize hamzas)
   const normalize = (text: string): string => {
     return text
@@ -404,9 +463,9 @@ export const searchPatients = (nameQuery: string): Patient[] => {
       .replace(/ى/g, 'ي') // Normalize ya
       .toLowerCase();
   };
-  
+
   const query = normalize(nameQuery.trim());
-  return db.patients.filter(p => 
+  return db.patients.filter(p =>
     normalize(p.name).includes(query)
   );
 };
@@ -438,24 +497,30 @@ export const addPatientImage = (
   patientId: string,
   file: File,
   base64: string,
-  caption?: string
+  caption?: string,
+  date?: string
 ): PatientImage => {
   const db = getDB();
+  const newDate = date || getEgyptDate();
   const newImage: PatientImage = {
     id: Math.random().toString(36).substr(2, 9),
     patientId,
-    date: getEgyptDate(),
+    date: newDate,
     base64,
     fileName: file.name,
     mimeType: file.type,
     caption: caption || undefined,
   };
-  
+
   if (!db.images) {
     db.images = [];
   }
   db.images.push(newImage);
   saveDB(db);
+  import('./supabase-client').then(({ uploadPatientImage }) => {
+    // uploadPatientImage takes (patientId, file, caption, date)
+    uploadPatientImage(patientId, file, caption, newDate);
+  });
   return newImage;
 };
 
@@ -478,13 +543,111 @@ export const deletePatientImage = (imageId: string): void => {
   if (db.images) {
     db.images = db.images.filter(img => img.id !== imageId);
     saveDB(db);
+    import('./supabase-client').then(({ deletePatientImage: deleteImageSupabase }) => {
+      deleteImageSupabase(imageId);
+    });
+  }
+};
+
+/**
+ * Add a new file for a patient (supports PDF, images, etc.)
+ */
+export const addPatientFile = (
+  patientId: string,
+  file: File,
+  base64: string,
+  caption?: string,
+  date?: string
+): PatientFile => {
+  const db = getDB();
+  const newDate = date || getEgyptDate();
+
+  // Determine file type
+  let fileType: 'image' | 'pdf' | 'other' = 'other';
+  if (file.type.startsWith('image/') || file.name.toLowerCase().match(/\.(jpg|jpeg|png|gif|webp|heic)$/)) {
+    fileType = 'image';
+  } else if (file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf')) {
+    fileType = 'pdf';
+  }
+
+  const newFile: PatientFile = {
+    id: Math.random().toString(36).substr(2, 9),
+    patientId,
+    date: newDate,
+    base64,
+    fileName: file.name,
+    mimeType: file.type,
+    fileSize: file.size,
+    fileType,
+    caption: caption || undefined,
+  };
+
+  if (!db.files) {
+    db.files = [];
+  }
+  db.files.push(newFile);
+  saveDB(db);
+
+  // Upload to Supabase if available
+  import('./supabase-client').then(({ uploadPatientFile }) => {
+    if (uploadPatientFile) {
+      uploadPatientFile(patientId, file, caption, newDate);
+    }
+  });
+
+  return newFile;
+};
+
+/**
+ * Get all files for a patient
+ */
+export const getPatientFiles = (patientId: string): PatientFile[] => {
+  const db = getDB();
+  if (!db.files) return [];
+  return db.files
+    .filter(f => f.patientId === patientId)
+    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+};
+
+/**
+ * Get files by type for a patient
+ */
+export const getPatientFilesByType = (patientId: string, fileType: 'image' | 'pdf' | 'other'): PatientFile[] => {
+  const db = getDB();
+  if (!db.files) return [];
+  return db.files
+    .filter(f => f.patientId === patientId && f.fileType === fileType)
+    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+};
+
+/**
+ * Delete a patient file
+ */
+export const deletePatientFile = (fileId: string): void => {
+  const db = getDB();
+  if (db.files) {
+    db.files = db.files.filter(f => f.id !== fileId);
+    saveDB(db);
+    import('./supabase-client').then(({ deletePatientFile: deleteFileSupabase }) => {
+      if (deletePatientFile) {
+        deleteFileSupabase(fileId);
+      }
+    });
   }
 };
 
 /**
  * Delete a patient completely
  */
-export const deletePatient = (id: string): void => {
+export const deletePatient = async (id: string): Promise<void> => {
+  // حذف من Supabase أولاً
+  try {
+    await deletePatientFromSupabase(id);
+  } catch (error) {
+    console.error('Error deleting from Supabase:', error);
+  }
+
+  // حذف من قاعدة البيانات المحلية
   const db = getDB();
   db.patients = db.patients.filter(p => p.id !== id);
   db.sessions = db.sessions.filter(s => s.patientId !== id);
@@ -492,13 +655,24 @@ export const deletePatient = (id: string): void => {
   if (db.images) {
     db.images = db.images.filter(img => img.patientId !== id);
   }
+  if (db.files) {
+    db.files = db.files.filter(f => f.patientId !== id);
+  }
   saveDB(db);
 };
 
 /**
  * Delete a session
  */
-export const deleteSession = (sessionId: string): void => {
+export const deleteSession = async (sessionId: string): Promise<void> => {
+  // حذف من Supabase أولاً
+  try {
+    await deleteSessionFromSupabase(sessionId);
+  } catch (error) {
+    console.error('Error deleting from Supabase:', error);
+  }
+
+  // حذف من قاعدة البيانات المحلية
   const db = getDB();
   db.sessions = db.sessions.filter(s => s.id !== sessionId);
   saveDB(db);
@@ -507,8 +681,166 @@ export const deleteSession = (sessionId: string): void => {
 /**
  * Delete an invoice
  */
-export const deleteInvoice = (invoiceId: string): void => {
+export const deleteInvoice = async (invoiceId: string): Promise<void> => {
+  // حذف من Supabase أولاً
+  try {
+    await deleteInvoiceFromSupabase(invoiceId);
+  } catch (error) {
+    console.error('Error deleting from Supabase:', error);
+  }
+
+  // حذف من قاعدة البيانات المحلية
   const db = getDB();
   db.invoices = db.invoices.filter(inv => inv.id !== invoiceId);
   saveDB(db);
+};
+
+export const toCamel = (obj: any) => {
+  if (!obj) return obj;
+  return {
+    ...obj,
+    injuryType: obj.injury_type,
+    packageBalance: obj.package_balance,
+    currentPhase: obj.current_phase,
+    createdAt: obj.created_at,
+    patientId: obj.patient_id,
+    patientName: obj.patient_name,
+    painLevel: obj.pain_level,
+    painBefore: obj.pain_before,
+    painAfter: obj.pain_after,
+    isPackageSession: obj.is_package_session,
+    isPaid: obj.is_paid,
+    paymentMethod: obj.payment_method,
+    sessionsCount: obj.sessions_count,
+    affectedValue: obj.affected_value,
+    unaffectedValue: obj.unaffected_value
+  };
+};
+
+export const toSnake = (obj: any) => {
+  if (!obj) return obj;
+  return {
+    ...obj,
+    injury_type: obj.injuryType,
+    package_balance: obj.packageBalance,
+    current_phase: obj.currentPhase,
+    created_at: obj.createdAt,
+    patient_id: obj.patientId,
+    patient_name: obj.patientName,
+    pain_level: obj.painLevel,
+    pain_before: obj.painBefore,
+    pain_after: obj.painAfter,
+    is_package_session: obj.isPackageSession,
+    is_paid: obj.isPaid,
+    payment_method: obj.paymentMethod,
+    sessions_count: obj.sessionsCount,
+    affected_value: obj.affectedValue,
+    unaffected_value: obj.unaffectedValue
+  };
+};
+
+export const syncWithSupabase = async () => {
+  try {
+    const { supabase } = await import('./supabase-client');
+    const [pData, sData, iData, mData] = await Promise.all([
+      supabase.from('patients').select('*'),
+      supabase.from('rehab_sessions').select('*'),
+      supabase.from('invoices').select('*'),
+      supabase.from('clinical_metrics').select('*')
+    ]);
+
+    if (pData.data) {
+      const db = getDB();
+
+      // Map Supabase patients → frontend Patient
+      db.patients = pData.data.map((p: any) => ({
+        id: p.id,
+        name: `${p.first_name || ''} ${p.last_name || ''}`.trim(),
+        age: p.age,
+        weight: p.weight,
+        height: p.height,
+        sport: p.sport,
+        position: p.sport_position,
+        phone: p.phone,
+        injuryType: p.injury_type,
+        status: p.status || 'active',
+        createdAt: p.created_at,
+        packageBalance: p.package_balance || 0,
+        currentPhase: p.current_phase || 1,
+        limbLength: p.limb_length,
+        notes: p.notes,
+        city: p.city,
+        email: p.email,
+        dateOfBirth: p.date_of_birth,
+        performanceData: p.performance_data,
+        recoveryData: p.recovery_data,
+        clubData: p.club_data,
+        gender: p.gender,
+        club: p.club,
+        category: p.category,
+        profession: p.profession,
+        howDidTheyKnow: p.how_did_they_know,
+        medicalDiagnosis: p.medical_diagnosis,
+        injurySide: p.injury_side,
+        injuryTypeDetail: p.injury_type_detail,
+        injuryDate: p.injury_date,
+        injuryMechanism: p.injury_mechanism,
+        injuryRecurred: p.injury_recurred,
+        injuryComment: p.injury_comment,
+        assessment: p.assessment,
+        primaryGoal: p.primary_goal,
+        programType: p.program_type,
+        treatmentType: p.treatment_type,
+        treatmentValue: p.treatment_value,
+        referralSource: p.referral_source,
+        referringDoctor: p.referring_doctor,
+      }));
+
+      // Map Supabase rehab_sessions → frontend RehabSession
+      db.sessions = (sData.data || []).map((s: any) => ({
+        id: s.id,
+        patientId: s.patient_id,
+        date: s.session_date,
+        time: s.session_time,
+        exercise: s.exercise_name,
+        reps: s.reps,
+        sets: s.sets,
+        intensity: s.intensity,
+        painLevel: s.pain_level,
+        duration: s.duration_minutes,
+        notes: s.notes,
+        createdAt: s.created_at,
+      }));
+
+      // Map Supabase invoices → frontend Invoice
+      db.invoices = (iData.data || []).map((inv: any) => ({
+        id: inv.id,
+        patientId: inv.patient_id,
+        date: inv.invoice_date,
+        type: inv.type,
+        amount: inv.amount,
+        paid: inv.paid,
+        description: inv.description,
+        paymentMethod: inv.payment_method,
+        sessionsCount: inv.sessions_count,
+      }));
+
+      // Map Supabase clinical_metrics → frontend ClinicalMetric
+      db.metrics = (mData.data || []).map((m: any) => ({
+        id: m.id,
+        patientId: m.patient_id,
+        date: m.metric_date,
+        category: m.category,
+        name: m.metric_name,
+        unit: m.measurement_unit,
+        affectedValue: m.affected_side_value,
+        unaffectedValue: m.unaffected_side_value,
+      }));
+
+      saveDB(db);
+      window.dispatchEvent(new Event('db_synced'));
+    }
+  } catch (err) {
+    console.error('Error syncing:', err);
+  }
 };

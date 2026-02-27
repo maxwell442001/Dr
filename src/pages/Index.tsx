@@ -28,6 +28,8 @@ import {
   AreaChart,
 } from "recharts";
 import { Link } from "react-router-dom";
+import { useDashboardData } from "@/hooks/use-dashboard-data";
+
 
 // ─── Inline SVG icon set (no extra dep, matches original lucide set) ──────────
 const Ic = {
@@ -104,20 +106,20 @@ const CSS = `
   @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@400;500;700&display=swap');
 
   :root {
-    --rp-bg:          #080C16;
-    --rp-surface:     #0F1624;
-    --rp-surface2:    #161F32;
-    --rp-surface3:    #1C2640;
+    --rp-bg:#0B1F3A;
+    --rp-surface:#3135b9;
+    --rp-surface2:#3d42d6;
+    --rp-surface3:#4b50e3;
     --rp-border:      rgba(255,255,255,0.055);
     --rp-border2:     rgba(255,255,255,0.09);
-    --rp-gold:        #C8A84B;
-    --rp-gold-bright: #E2C46A;
-    --rp-gold-dim:    rgba(200,168,75,0.13);
-    --rp-blue:        #4F8EF7;
-    --rp-teal:        #2DD4BF;
+    --rp-gold:        #d8d2c8;
+    --rp-gold-bright: #d8d2c8;
+    --rp-gold-dim:    #d8d2c8,0.13);
+    --rp-blue:        #d8d2c8;
+    --rp-teal:        #d8d2c8;
     --rp-danger:      #F87171;
     --rp-warning:     #FBBF24;
-    --rp-info:        #60A5FA;
+    --rp-info:        #d8d2c8;
     --rp-success:     #34D399;
     --rp-text:        #EEF2FF;
     --rp-text-muted:  #6B7A99;
@@ -140,7 +142,7 @@ const CSS = `
   @keyframes rp-fadeUp   { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:none; } }
   @keyframes rp-pulse    { 0%,100%{ opacity:1;transform:scale(1) } 50%{ opacity:.6;transform:scale(1.25) } }
   @keyframes rp-scanline { 0%{ background-position:0 0 } 100%{ background-position:0 100% } }
-  @keyframes rp-glow     { 0%,100%{ box-shadow:0 0 10px rgba(200,168,75,.35) } 50%{ box-shadow:0 0 20px rgba(200,168,75,.6) } }
+  @keyframes rp-glow     { 0%,100%{ box-shadow:0 0 10px #d8d2c8,.35) } 50%{ box-shadow:0 0 20px #d8d2c8,.6) } }
 
   .rp-fadeUp  { animation: rp-fadeUp .45s ease both; }
   .rp-d1 { animation-delay:.04s } .rp-d2 { animation-delay:.09s }
@@ -156,7 +158,7 @@ const CSS = `
 
   /* ── Row hover ── */
   .rp-row-hover { transition: background .15s, border-color .15s; }
-  .rp-row-hover:hover { background: var(--rp-surface3) !important; border-color: rgba(200,168,75,.18) !important; }
+  .rp-row-hover:hover { background: var(--rp-surface3) !important; border-color: #d8d2c8,.18) !important; }
 
   /* ── Alert hover ── */
   .rp-alert-hover { transition: transform .15s; }
@@ -178,10 +180,10 @@ const CustomTooltip = ({ active, payload, label }: any) => {
   if (!active || !payload?.length) return null;
   return (
     <div style={{
-      background: "var(--rp-surface2)", border: "1px solid var(--rp-border2)",
+      background: "#E5E7EB", border: "1px solid rgba(11,31,58,0.18)",
       borderRadius: 12, padding: "10px 14px", boxShadow: "0 8px 24px rgba(0,0,0,.5)",
     }}>
-      <p style={{ fontSize: 11, color: "var(--rp-text-muted)", fontFamily: "var(--rp-font-b)", marginBottom: 4 }}>{label}</p>
+      <p style={{ fontSize: 11, color: "#4a4a5a", fontFamily: "var(--rp-font-b)", marginBottom: 4 }}>{label}</p>
       {payload.map((p: any, i: number) => (
         <p key={i} style={{ fontSize: 14, fontFamily: "var(--rp-font-d)", fontWeight: 700, color: "var(--rp-gold)" }}>
           {p.name === "sessions" ? `${p.value} جلسة` : `${p.value.toLocaleString()} ج.م`}
@@ -196,8 +198,8 @@ const StatCard = ({ title, value, icon: Icon, color, bg, trend, delay }: any) =>
   <div
     className={`rp-card-hover rp-fadeUp ${delay}`}
     style={{
-      background: "var(--rp-surface)",
-      border: "1px solid var(--rp-border)",
+      background: "#2563EB",
+      border: "1px solid rgba(11,31,58,0.12)",
       borderRadius: "var(--rp-r)",
       padding: "24px",
       position: "relative",
@@ -225,8 +227,8 @@ const StatCard = ({ title, value, icon: Icon, color, bg, trend, delay }: any) =>
         border: `1px solid ${color}25`,
       }}>{trend}</span>
     </div>
-    <p style={{ fontSize: 12, color: "var(--rp-text-muted)", fontFamily: "var(--rp-font-b)", marginBottom: 6 }}>{title}</p>
-    <h3 style={{ fontFamily: "var(--rp-font-d)", fontWeight: 900, fontSize: 28, color: "var(--rp-text)", lineHeight: 1 }}>{value}</h3>
+    <p style={{ fontSize: 12, color: "#4a4a5a", fontFamily: "var(--rp-font-b)", marginBottom: 6 }}>{title}</p>
+    <h3 style={{ fontFamily: "var(--rp-font-d)", fontWeight: 900, fontSize: 28, color: "#1a1a2e", lineHeight: 1 }}>{value}</h3>
   </div>
 );
 
@@ -238,12 +240,12 @@ const QuickAction = ({ icon: Icon, label, path, color, bg }: any) => (
     style={{
       display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center",
       gap: 8, padding: "16px 8px", borderRadius: "var(--rp-r-sm)",
-      background: bg, border: "1px solid var(--rp-border)",
+      background: bg, border: "1px solid rgba(11,31,58,0.12)",
       color: color, textDecoration: "none",
     }}
   >
     <span style={{ width: 22, height: 22 }}><Icon /></span>
-    <span style={{ fontSize: 12, fontWeight: 700, color: "var(--rp-text)", fontFamily: "var(--rp-font-b)" }}>{label}</span>
+    <span style={{ fontSize: 12, fontWeight: 700, color: "#1a1a2e", fontFamily: "var(--rp-font-b)" }}>{label}</span>
   </Link>
 );
 
@@ -263,7 +265,7 @@ const PainBar = ({ level }: { level: number }) => {
             ? "linear-gradient(90deg,#F87171,#F43F5E)"
             : level >= 4
               ? "linear-gradient(90deg,#FBBF24,#F59E0B)"
-              : "linear-gradient(90deg,#34D399,#2DD4BF)",
+              : "linear-gradient(90deg,#34D399,#d8d2c8)",
           borderRadius: 99,
           boxShadow: isHigh ? "0 0 8px rgba(248,113,113,.45)" : "0 0 6px rgba(52,211,153,.3)",
           transition: "width .5s ease",
@@ -276,110 +278,53 @@ const PainBar = ({ level }: { level: number }) => {
 
 // ─── Main Index page ──────────────────────────────────────────────────────────
 const Index = () => {
-  const [stats, setStats] = useState({
-    activePatients: 0,
-    totalSessions: 0,
-    monthlyRevenue: 0,
-    pendingInvoices: 0,
-  });
-  const [alerts, setAlerts] = useState<any[]>([]);
-  const [recentActivity, setRecentActivity] = useState<any[]>([]);
+  const {
+    stats,
+    alerts,
+    recentActivity,
+    chartData,
+    isLoading,
+    error,
+    refetch
+  } = useDashboardData();
+
   const [chartMode, setChartMode] = useState<string>("sessions"); // 'sessions' | 'revenue'
   const [alertsExpanded, setAlertsExpanded] = useState(true);
 
-  // ── Original data logic (untouched) ────────────────────────────────────────
-  useEffect(() => {
-    const db = getDB();
-    const now = new Date();
-    const currentMonth = now.getMonth();
-
-    // Stats
-    const active = db.patients.filter((p) => p.status === "active");
-    const monthlyInvoices = db.invoices.filter(
-      (i) => new Date(i.date).getMonth() === currentMonth
+  if (isLoading) {
+    return (
+      <Layout>
+        <style>{CSS}</style>
+        <div className="rp-root" style={{ minHeight: "100vh", background: "var(--rp-bg)", display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <div style={{ textAlign: 'center' }}>
+            <div className="rp-pulse-dot" style={{ width: 60, height: 60, borderRadius: '50%', background: 'var(--rp-gold)', margin: '0 auto 20px', opacity: 0.6 }} />
+            <p style={{ fontFamily: 'var(--rp-font-d)', fontSize: 18, color: 'var(--rp-gold)' }}>جاري تحميل البيانات الذكية...</p>
+          </div>
+        </div>
+      </Layout>
     );
-    const revenue = monthlyInvoices
-      .filter((i) => i.paid)
-      .reduce((acc, curr) => acc + curr.amount, 0);
-    const pending = db.invoices
-      .filter((i) => !i.paid)
-      .reduce((acc, curr) => acc + curr.amount, 0);
+  }
 
-    setStats({
-      activePatients: active.length,
-      totalSessions: db.sessions.length,
-      monthlyRevenue: revenue,
-      pendingInvoices: pending,
-    });
+  if (error) {
+    return (
+      <Layout>
+        <style>{CSS}</style>
+        <div className="rp-root" style={{ minHeight: "100vh", background: "var(--rp-bg)", display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <div style={{ background: '#2563EB', padding: 40, borderRadius: 20, border: '1px solid var(--rp-danger)', textAlign: 'center' }}>
+            <h2 style={{ color: 'var(--rp-danger)', marginBottom: 10 }}>خطأ في الاتصال</h2>
+            <p>{error}</p>
+            <button onClick={refetch} style={{ marginTop: 20, padding: '10px 20px', background: 'var(--rp-gold)', border: 'none', borderRadius: 10, cursor: 'pointer' }}>إعادة المحاولة</button>
+          </div>
+        </div>
+      </Layout>
+    );
+  }
 
-    // Alerts
-    const newAlerts: any[] = [];
-
-    // 1. Low Package Balance
-    active.forEach((p) => {
-      if (p.packageBalance > 0 && p.packageBalance <= 2) {
-        newAlerts.push({
-          type: "package",
-          title: "رصيد باقة منخفض",
-          desc: `المصاب ${p.name} متبقي له ${p.packageBalance} جلسات فقط.`,
-          patientId: p.id,
-          severity: "warning",
-        });
-      }
-    });
-
-    // 2. High Pain (last 48 h)
-    const twoDaysAgo = new Date(now.getTime() - 48 * 60 * 60 * 1000);
-    db.sessions
-      .filter(
-        (s) => new Date(s.date) >= twoDaysAgo && s.painLevel >= 7
-      )
-      .forEach((s) => {
-        const patient = db.patients.find((p) => p.id === s.patientId);
-        newAlerts.push({
-          type: "pain",
-          title: "تنبيه ألم مرتفع",
-          desc: `سجل ${patient?.name} مستوى ألم ${s.painLevel}/10 في آخر جلسة.`,
-          patientId: s.patientId,
-          severity: "danger",
-        });
-      });
-
-    // 3. Pending Payments
-    if (pending > 0) {
-      newAlerts.push({
-        type: "finance",
-        title: "مديونيات معلقة",
-        desc: `يوجد إجمالي ${pending.toLocaleString()} ج.م مستحقات غير محصلة.`,
-        path: "/finance",
-        severity: "info",
-      });
-    }
-
-    setAlerts(newAlerts);
-
-    // Recent Activity
-    const activity = db.sessions
-      .slice(-5)
-      .reverse()
-      .map((s) => ({
-        ...s,
-        patientName: db.patients.find((p) => p.id === s.patientId)?.name,
-      }));
-    setRecentActivity(activity);
-  }, []);
-
-  // ── Original chart data (untouched) ────────────────────────────────────────
-  const chartData = [
-    { name: "السبت", sessions: 4, revenue: 1200 },
-    { name: "الأحد", sessions: 7, revenue: 2100 },
-    { name: "الاثنين", sessions: 5, revenue: 1500 },
-    { name: "الثلاثاء", sessions: 9, revenue: 2700 },
-    { name: "الأربعاء", sessions: 6, revenue: 1800 },
-    { name: "الخميس", sessions: 8, revenue: 2400 },
-  ];
-
-  const maxSessions = Math.max(...chartData.map((d) => d.sessions));
+  const highestDay = chartData.reduce((prev, current) => {
+    const valPrev = chartMode === 'sessions' ? prev.sessions : prev.revenue;
+    const valCurr = chartMode === 'sessions' ? current.sessions : current.revenue;
+    return (valPrev > valCurr) ? prev : current;
+  }, chartData[0] || { name: '—', sessions: 0, revenue: 0 });
 
   // ── Alert severity colours ─────────────────────────────────────────────────
   const alertColor: Record<string, any> = {
@@ -395,7 +340,7 @@ const Index = () => {
       value: stats.activePatients,
       icon: Ic.Users,
       color: "var(--rp-blue)",
-      bg: "rgba(79,142,247,.12)",
+      bg: "rgba(216,210,200,.12)",
       trend: "+2 هذا الأسبوع",
       delay: "rp-d1",
     },
@@ -404,7 +349,7 @@ const Index = () => {
       value: stats.totalSessions,
       icon: Ic.Activity,
       color: "var(--rp-teal)",
-      bg: "rgba(45,212,191,.12)",
+      bg: "rgba(216,210,200,.12)",
       trend: "نمو ١٥٪",
       delay: "rp-d2",
     },
@@ -413,7 +358,7 @@ const Index = () => {
       value: `${stats.monthlyRevenue.toLocaleString()} ج.م`,
       icon: Ic.TrendingUp,
       color: "var(--rp-gold)",
-      bg: "rgba(200,168,75,.12)",
+      bg: "#d8d2c8,.12)",
       trend: "المحصل فعلياً",
       delay: "rp-d3",
     },
@@ -430,10 +375,10 @@ const Index = () => {
 
   // ── Quick-action definitions (same paths as original) ─────────────────────
   const quickActions = [
-    { icon: Ic.Users, label: "قائمة المصابين", path: "/patients", color: "var(--rp-blue)", bg: "rgba(79,142,247,.07)" },
-    { icon: Ic.CreditCard, label: "التقارير المالية", path: "/finance", color: "var(--rp-gold)", bg: "rgba(200,168,75,.07)" },
-    { icon: Ic.Activity, label: "سجل الجلسات اليومي", path: "/rehab/daily", color: "var(--rp-teal)", bg: "rgba(45,212,191,.07)" },
-    { icon: Ic.Clock, label: "الأرشيف", path: "/archive", color: "var(--rp-text-muted)", bg: "rgba(107,122,153,.07)" },
+    { icon: Ic.Users, label: "قائمة المصابين", path: "/patients", color: "var(--rp-blue)", bg: "rgba(216,210,200,.07)" },
+    { icon: Ic.CreditCard, label: "التقارير المالية", path: "/finance", color: "var(--rp-gold)", bg: "#d8d2c8,.07)" },
+    { icon: Ic.Activity, label: "سجل الجلسات اليومي", path: "/rehab/daily", color: "var(--rp-teal)", bg: "rgba(216,210,200,.07)" },
+    { icon: Ic.Clock, label: "الأرشيف", path: "/archive", color: "#4a4a5a", bg: "rgba(107,122,153,.07)" },
     { icon: Ic.Settings, label: "الإعدادات", path: "/settings", color: "#8B5CF6", bg: "rgba(139,92,246,.07)" },
   ];
 
@@ -448,10 +393,10 @@ const Index = () => {
         {/* ── Page header ── */}
         <div className="rp-fadeUp rp-d1" style={{ marginBottom: 32, display: "flex", alignItems: "flex-end", justifyContent: "space-between", flexWrap: "wrap", gap: 12 }}>
           <div>
-            <p style={{ fontSize: 12, color: "var(--rp-text-muted)", fontFamily: "var(--rp-font-b)", marginBottom: 6, letterSpacing: "0.06em", textTransform: "uppercase" }}>
+            <p style={{ fontSize: 12, color: "#4a4a5a", fontFamily: "var(--rp-font-b)", marginBottom: 6, letterSpacing: "0.06em", textTransform: "uppercase" }}>
               {new Date().toLocaleDateString("ar-EG", { weekday: "long", year: "numeric", month: "long", day: "numeric" })}
             </p>
-            <h1 style={{ fontFamily: "var(--rp-font-d)", fontWeight: 900, fontSize: 26, color: "var(--rp-text)", lineHeight: 1 }}>
+            <h1 style={{ fontFamily: "var(--rp-font-d)", fontWeight: 900, fontSize: 26, color: "#1a1a2e", lineHeight: 1 }}>
               لوحة التحكم
             </h1>
           </div>
@@ -475,24 +420,24 @@ const Index = () => {
             <div
               className="rp-fadeUp rp-d5"
               style={{
-                background: "var(--rp-surface)", border: "1px solid var(--rp-border)",
+                background: "#2563EB", border: "1px solid rgba(11,31,58,0.12)",
                 borderRadius: "var(--rp-r)", padding: "24px",
               }}
             >
               <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", marginBottom: 20, gap: 12, flexWrap: "wrap" }}>
                 <div>
-                  <h2 style={{ fontFamily: "var(--rp-font-d)", fontWeight: 700, fontSize: 16, color: "var(--rp-text)" }}>
+                  <h2 style={{ fontFamily: "var(--rp-font-d)", fontWeight: 700, fontSize: 16, color: "#1a1a2e" }}>
                     تحليل الأداء الأسبوعي
                   </h2>
-                  <p style={{ fontSize: 12, color: "var(--rp-text-muted)", marginTop: 4, fontFamily: "var(--rp-font-b)" }}>
+                  <p style={{ fontSize: 12, color: "#4a4a5a", marginTop: 4, fontFamily: "var(--rp-font-b)" }}>
                     مقارنة بين عدد الجلسات وحجم الإيرادات
                   </p>
                 </div>
                 {/* toggle sessions / revenue — same data as original */}
                 <div style={{
                   display: "flex", gap: 6, padding: 4,
-                  background: "var(--rp-surface2)", borderRadius: "var(--rp-r-sm)",
-                  border: "1px solid var(--rp-border)",
+                  background: "#E5E7EB", borderRadius: "var(--rp-r-sm)",
+                  border: "1px solid rgba(11,31,58,0.12)",
                 }}>
                   {[["sessions", "الجلسات"], ["revenue", "الإيرادات"]].map(([mode, label]) => (
                     <button
@@ -552,13 +497,13 @@ const Index = () => {
                 borderTop: "1px solid var(--rp-border)",
               }}>
                 {[
-                  { label: "إجمالي الأسبوع", val: `${chartData.reduce((a, c) => a + c.sessions, 0)} جلسة`, color: "var(--rp-blue)" },
-                  { label: "أعلى يوم", val: `الثلاثاء ${maxSessions}`, color: "var(--rp-gold)" },
-                  { label: "متوسط يومي", val: (chartData.reduce((a, c) => a + c.sessions, 0) / chartData.length).toFixed(1), color: "var(--rp-teal)" },
+                  { label: "إجمالي الأسبوع", val: `${chartData.reduce((a, c) => a + (chartMode === 'sessions' ? c.sessions : c.revenue), 0).toLocaleString()} ${chartMode === 'sessions' ? 'جلسة' : 'ج.م'}`, color: "var(--rp-blue)" },
+                  { label: "أعلى يوم", val: `${highestDay.name} (${chartMode === 'sessions' ? highestDay.sessions : highestDay.revenue.toLocaleString()})`, color: "var(--rp-gold)" },
+                  { label: "متوسط يومي", val: (chartData.reduce((a, c) => a + (chartMode === 'sessions' ? c.sessions : c.revenue), 0) / (chartData.length || 1)).toFixed(chartMode === 'sessions' ? 1 : 0), color: "var(--rp-teal)" },
                 ].map((s, i) => (
                   <div key={i} style={{ textAlign: "center" }}>
                     <div style={{ fontFamily: "var(--rp-font-d)", fontWeight: 900, fontSize: 20, color: s.color }}>{s.val}</div>
-                    <div style={{ fontSize: 11, color: "var(--rp-text-muted)", marginTop: 3, fontFamily: "var(--rp-font-b)" }}>{s.label}</div>
+                    <div style={{ fontSize: 11, color: "#4a4a5a", marginTop: 3, fontFamily: "var(--rp-font-b)" }}>{s.label}</div>
                   </div>
                 ))}
               </div>
@@ -568,16 +513,16 @@ const Index = () => {
             <div
               className="rp-fadeUp rp-d6"
               style={{
-                background: "var(--rp-surface)", border: "1px solid var(--rp-border)",
+                background: "#2563EB", border: "1px solid rgba(11,31,58,0.12)",
                 borderRadius: "var(--rp-r)", padding: "24px",
               }}
             >
               <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 20 }}>
                 <div>
-                  <h2 style={{ fontFamily: "var(--rp-font-d)", fontWeight: 700, fontSize: 16, color: "var(--rp-text)" }}>
+                  <h2 style={{ fontFamily: "var(--rp-font-d)", fontWeight: 700, fontSize: 16, color: "#1a1a2e" }}>
                     آخر النشاطات السريرية
                   </h2>
-                  <p style={{ fontSize: 12, color: "var(--rp-text-muted)", marginTop: 4, fontFamily: "var(--rp-font-b)" }}>
+                  <p style={{ fontSize: 12, color: "#4a4a5a", marginTop: 4, fontFamily: "var(--rp-font-b)" }}>
                     الجلسات الخمس الأخيرة المسجلة
                   </p>
                 </div>
@@ -585,7 +530,7 @@ const Index = () => {
                   to="/rehab"
                   style={{
                     fontSize: 12, color: "var(--rp-gold)", fontWeight: 700,
-                    background: "var(--rp-gold-dim)", border: "1px solid rgba(200,168,75,.22)",
+                    background: "var(--rp-gold-dim)", border: "1px solid #d8d2c8,.22)",
                     borderRadius: "var(--rp-r-sm)", padding: "6px 14px",
                     textDecoration: "none", fontFamily: "var(--rp-font-b)",
                     transition: "background .15s",
@@ -609,7 +554,7 @@ const Index = () => {
               {/* Rows — same data feed as original */}
               <div style={{ display: "flex", flexDirection: "column", gap: 8, marginTop: 8 }}>
                 {recentActivity.length === 0 ? (
-                  <div style={{ textAlign: "center", padding: "48px 0", color: "var(--rp-text-muted)" }}>
+                  <div style={{ textAlign: "center", padding: "48px 0", color: "#4a4a5a" }}>
                     <span style={{ display: "block", width: 40, height: 40, margin: "0 auto 12px", opacity: .25 }}><Ic.Clock /></span>
                     <p style={{ fontSize: 14, fontFamily: "var(--rp-font-b)" }}>لا توجد نشاطات مسجلة مؤخراً</p>
                   </div>
@@ -622,36 +567,36 @@ const Index = () => {
                         display: "grid", gridTemplateColumns: "2fr 1.5fr 80px 1fr 44px",
                         alignItems: "center", gap: 12,
                         padding: "12px 14px", borderRadius: "var(--rp-r-sm)",
-                        background: "var(--rp-surface2)", border: "1px solid var(--rp-border)",
+                        background: "#E5E7EB", border: "1px solid rgba(11,31,58,0.12)",
                       }}
                     >
                       {/* Patient avatar + name */}
                       <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
                         <div style={{
                           width: 36, height: 36, borderRadius: 10, flexShrink: 0,
-                          background: "linear-gradient(135deg,rgba(79,142,247,.25),rgba(45,212,191,.25))",
-                          border: "1px solid rgba(79,142,247,.15)",
+                          background: "linear-gradient(135deg,rgba(216,210,200,.25),rgba(216,210,200,.25))",
+                          border: "1px solid rgba(216,210,200,.15)",
                           display: "flex", alignItems: "center", justifyContent: "center",
                           fontFamily: "var(--rp-font-d)", fontWeight: 700, fontSize: 14, color: "var(--rp-blue)",
                         }}>
                           {act.patientName?.charAt(0) || "؟"}
                         </div>
                         <div>
-                          <p style={{ fontSize: 14, fontWeight: 700, color: "var(--rp-text)", fontFamily: "var(--rp-font-b)" }}>{act.patientName}</p>
-                          <p style={{ fontSize: 11, color: "var(--rp-text-muted)", fontFamily: "var(--rp-font-b)" }}>
+                          <p style={{ fontSize: 14, fontWeight: 700, color: "#1a1a2e", fontFamily: "var(--rp-font-b)" }}>{act.patientName}</p>
+                          <p style={{ fontSize: 11, color: "#4a4a5a", fontFamily: "var(--rp-font-b)" }}>
                             {new Date(act.date).toLocaleDateString("ar-EG", { month: "short", day: "numeric" })}
                           </p>
                         </div>
                       </div>
 
                       {/* Exercise */}
-                      <span style={{ fontSize: 13, color: "var(--rp-text-muted)", fontFamily: "var(--rp-font-b)" }}>{act.exercise}</span>
+                      <span style={{ fontSize: 13, color: "#4a4a5a", fontFamily: "var(--rp-font-b)" }}>{act.exercise}</span>
 
                       {/* Sets × Reps */}
                       <span style={{
-                        fontSize: 13, fontWeight: 700, color: "var(--rp-text)",
+                        fontSize: 13, fontWeight: 700, color: "#1a1a2e",
                         fontFamily: "var(--rp-font-b)",
-                        background: "var(--rp-surface3)", padding: "3px 10px",
+                        background: "#D1D5DB", padding: "3px 10px",
                         borderRadius: 6, textAlign: "center",
                       }}>
                         {act.sets}×{act.reps}
@@ -666,7 +611,7 @@ const Index = () => {
                         style={{
                           width: 32, height: 32, borderRadius: 8, flexShrink: 0,
                           display: "flex", alignItems: "center", justifyContent: "center",
-                          background: "var(--rp-gold-dim)", border: "1px solid rgba(200,168,75,.18)",
+                          background: "var(--rp-gold-dim)", border: "1px solid #d8d2c8,.18)",
                           color: "var(--rp-gold)", textDecoration: "none",
                           transition: "all .15s",
                         }}
@@ -689,8 +634,8 @@ const Index = () => {
             <div
               className="rp-fadeUp rp-d4"
               style={{
-                background: "var(--rp-surface)",
-                border: "1px solid var(--rp-border)",
+                background: "#2563EB",
+                border: "1px solid rgba(11,31,58,0.12)",
                 borderRadius: "var(--rp-r)",
                 overflow: "hidden",
                 position: "relative",
@@ -700,7 +645,7 @@ const Index = () => {
               <div style={{
                 position: "absolute", top: -40, left: -40,
                 width: 200, height: 200, borderRadius: "50%",
-                background: "rgba(200,168,75,.05)", filter: "blur(50px)", pointerEvents: "none",
+                background: "#d8d2c8,.05)", filter: "blur(50px)", pointerEvents: "none",
               }} />
 
               {/* Header */}
@@ -715,7 +660,7 @@ const Index = () => {
               >
                 <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
                   <span style={{ width: 18, height: 18, color: "var(--rp-gold)" }}><Ic.AlertCircle /></span>
-                  <h2 style={{ fontFamily: "var(--rp-font-d)", fontWeight: 700, fontSize: 15, color: "var(--rp-text)" }}>
+                  <h2 style={{ fontFamily: "var(--rp-font-d)", fontWeight: 700, fontSize: 15, color: "#1a1a2e" }}>
                     تنبيهات النظام الذكية
                   </h2>
                 </div>
@@ -739,7 +684,7 @@ const Index = () => {
                   {alerts.length === 0 ? (
                     <div style={{ textAlign: "center", padding: "28px 0" }}>
                       <span style={{ display: "block", width: 40, height: 40, margin: "0 auto 10px", color: "var(--rp-success)" }}><Ic.CheckCircle2 /></span>
-                      <p style={{ fontSize: 13, color: "var(--rp-text-muted)", fontFamily: "var(--rp-font-b)" }}>كل شيء يعمل بشكل مثالي</p>
+                      <p style={{ fontSize: 13, color: "#4a4a5a", fontFamily: "var(--rp-font-b)" }}>كل شيء يعمل بشكل مثالي</p>
                     </div>
                   ) : (
                     alerts.map((alert, idx) => {
@@ -767,8 +712,8 @@ const Index = () => {
                                 to={`/patient/${alert.patientId}`}
                                 style={{
                                   fontSize: 10, background: "rgba(255,255,255,.07)",
-                                  border: "1px solid var(--rp-border2)", borderRadius: 6,
-                                  padding: "2px 8px", color: "var(--rp-text-muted)",
+                                  border: "1px solid rgba(11,31,58,0.18)", borderRadius: 6,
+                                  padding: "2px 8px", color: "#4a4a5a",
                                   textDecoration: "none", fontFamily: "var(--rp-font-b)",
                                   transition: "color .15s, background .15s",
                                 }}
@@ -782,14 +727,14 @@ const Index = () => {
                                 to={alert.path}
                                 style={{
                                   fontSize: 10, background: "rgba(255,255,255,.07)",
-                                  border: "1px solid var(--rp-border2)", borderRadius: 6,
-                                  padding: "2px 8px", color: "var(--rp-text-muted)",
+                                  border: "1px solid rgba(11,31,58,0.18)", borderRadius: 6,
+                                  padding: "2px 8px", color: "#4a4a5a",
                                   textDecoration: "none", fontFamily: "var(--rp-font-b)",
                                 }}
                               >عرض</Link>
                             )}
                           </div>
-                          <p style={{ fontSize: 12, color: "var(--rp-text-muted)", lineHeight: 1.65, fontFamily: "var(--rp-font-b)" }}>{alert.desc}</p>
+                          <p style={{ fontSize: 12, color: "#4a4a5a", lineHeight: 1.65, fontFamily: "var(--rp-font-b)" }}>{alert.desc}</p>
                         </div>
                       );
                     })
@@ -802,13 +747,13 @@ const Index = () => {
             <div
               className="rp-fadeUp rp-d5"
               style={{
-                background: "var(--rp-surface)", border: "1px solid var(--rp-border)",
+                background: "#2563EB", border: "1px solid rgba(11,31,58,0.12)",
                 borderRadius: "var(--rp-r)", padding: "20px",
               }}
             >
               <h2 style={{
                 fontFamily: "var(--rp-font-d)", fontWeight: 700, fontSize: 15,
-                color: "var(--rp-text)", marginBottom: 16,
+                color: "#1a1a2e", marginBottom: 16,
               }}>وصول سريع</h2>
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
                 {quickActions.map((qa, i) => <QuickAction key={i} {...qa} />)}
@@ -819,12 +764,12 @@ const Index = () => {
             <div
               className="rp-fadeUp rp-d6"
               style={{
-                background: "var(--rp-surface)", border: "1px solid var(--rp-border)",
+                background: "#2563EB", border: "1px solid rgba(11,31,58,0.12)",
                 borderRadius: "var(--rp-r)", padding: "20px", overflow: "hidden",
               }}
             >
               <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 16 }}>
-                <h2 style={{ fontFamily: "var(--rp-font-d)", fontWeight: 700, fontSize: 15, color: "var(--rp-text)" }}>منحنى الإيرادات</h2>
+                <h2 style={{ fontFamily: "var(--rp-font-d)", fontWeight: 700, fontSize: 15, color: "#1a1a2e" }}>منحنى الإيرادات</h2>
                 <span style={{ fontSize: 11, color: "var(--rp-teal)", fontWeight: 700, fontFamily: "var(--rp-font-b)" }}>هذا الأسبوع</span>
               </div>
               <div style={{ height: 100 }}>
@@ -852,7 +797,7 @@ const Index = () => {
                 marginTop: 12, paddingTop: 12, borderTop: "1px solid var(--rp-border)",
               }}>
                 <div>
-                  <p style={{ fontSize: 11, color: "var(--rp-text-muted)", fontFamily: "var(--rp-font-b)" }}>إجمالي الأسبوع</p>
+                  <p style={{ fontSize: 11, color: "#4a4a5a", fontFamily: "var(--rp-font-b)" }}>إجمالي الأسبوع</p>
                   <p style={{ fontFamily: "var(--rp-font-d)", fontWeight: 900, fontSize: 18, color: "var(--rp-teal)" }}>
                     {chartData.reduce((a, c) => a + c.revenue, 0).toLocaleString()} ج.م
                   </p>
@@ -861,7 +806,7 @@ const Index = () => {
                   to="/finance"
                   style={{
                     fontSize: 12, color: "var(--rp-teal)", fontWeight: 700,
-                    background: "rgba(45,212,191,.1)", border: "1px solid rgba(45,212,191,.2)",
+                    background: "rgba(216,210,200,.1)", border: "1px solid rgba(216,210,200,.2)",
                     borderRadius: "var(--rp-r-sm)", padding: "6px 14px",
                     textDecoration: "none", fontFamily: "var(--rp-font-b)",
                   }}

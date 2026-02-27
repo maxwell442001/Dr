@@ -11,17 +11,17 @@ const CSS = `
   @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@400;500;700&display=swap');
 
   :root {
-    --rp-bg:          #080C16;
-    --rp-surface:     #0F1624;
-    --rp-surface2:    #161F32;
-    --rp-surface3:    #1C2640;
+    --rp-bg:#0B1F3A;
+    --rp-surface:#3135b9;
+    --rp-surface2:#3d42d6;
+    --rp-surface3:#4b50e3;
     --rp-border:      rgba(255,255,255,0.055);
     --rp-border2:     rgba(255,255,255,0.09);
-    --rp-gold:        #C8A84B;
-    --rp-gold-bright: #E2C46A;
+    --rp-gold:        #d8d2c8;
+    --rp-gold-bright: #d8d2c8;
     --rp-success:     #34D399;
     --rp-danger:      #F87171;
-    --rp-blue:        #4F8EF7;
+    --rp-blue:        #d8d2c8;
     --rp-text:        #EEF2FF;
     --rp-text-muted:  #6B7A99;
     --rp-font-d:      'Cairo', sans-serif;
@@ -72,16 +72,16 @@ const Settings = () => {
         <div style={{ marginBottom: 32, display: "flex", alignItems: "center", gap: 12 }}>
           <div style={{
             width: 48, height: 48, borderRadius: 14,
-            background: "rgba(200,168,75,0.15)", border: "1px solid rgba(200,168,75,0.3)",
+            background: "rgba(216,210,200,0.15)", border: "1px solid rgba(216,210,200,0.3)",
             display: "flex", alignItems: "center", justifyContent: "center", color: "var(--rp-gold)"
           }}>
             <SettingsIcon size={24} />
           </div>
           <div>
-            <h1 style={{ fontFamily: "var(--rp-font-d)", fontWeight: 900, fontSize: 26, color: "var(--rp-text)", margin: 0 }}>
+            <h1 style={{ fontFamily: "var(--rp-font-d)", fontWeight: 900, fontSize: 26, color: "#1a1a2e", margin: 0 }}>
               الإعدادات
             </h1>
-            <p style={{ color: "var(--rp-text-muted)", fontSize: 13, margin: "4px 0 0" }}>
+            <p style={{ color: "#4a4a5a", fontSize: 13, margin: "4px 0 0" }}>
               إدارة إعدادات النظام والتطبيق
             </p>
           </div>
@@ -91,75 +91,75 @@ const Settings = () => {
           
           {/* Clinic Settings */}
           <div className="rp-card-hover" style={{
-            background: "var(--rp-surface)", border: "1px solid var(--rp-border)",
+            background: "#2563EB", border: "1px solid rgba(11,31,58,0.12)",
             borderRadius: 16, padding: 24
           }}>
             <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 24 }}>
               <div style={{
                 width: 40, height: 40, borderRadius: 10,
-                background: "rgba(79,142,247,0.15)", border: "1px solid rgba(79,142,247,0.3)",
+                background: "rgba(216,210,200,0.15)", border: "1px solid rgba(216,210,200,0.3)",
                 display: "flex", alignItems: "center", justifyContent: "center", color: "var(--rp-blue)"
               }}>
                 <Database size={20} />
               </div>
-              <h2 style={{ fontFamily: "var(--rp-font-d)", fontWeight: 700, fontSize: 18, color: "var(--rp-text)", margin: 0 }}>
+              <h2 style={{ fontFamily: "var(--rp-font-d)", fontWeight: 700, fontSize: 18, color: "#1a1a2e", margin: 0 }}>
                 معلومات العيادة
               </h2>
             </div>
             
             <div style={{ display: "grid", gap: 16 }}>
               <div>
-                <label style={{ display: "block", color: "var(--rp-text-muted)", fontSize: 12, marginBottom: 8 }}>اسم العيادة</label>
+                <label style={{ display: "block", color: "#4a4a5a", fontSize: 12, marginBottom: 8 }}>اسم العيادة</label>
                 <input
                   type="text"
                   value={clinicName}
                   onChange={(e) => setClinicName(e.target.value)}
                   style={{
                     width: "100%", padding: "12px 16px", borderRadius: 10,
-                    background: "var(--rp-surface2)", border: "1px solid var(--rp-border2)",
-                    color: "var(--rp-text)", fontSize: 14, fontFamily: "var(--rp-font-b)",
+                    background: "#E5E7EB", border: "1px solid rgba(11,31,58,0.18)",
+                    color: "#1a1a2e", fontSize: 14, fontFamily: "var(--rp-font-b)",
                     outline: "none", boxSizing: "border-box"
                   }}
                 />
               </div>
               <div>
-                <label style={{ display: "block", color: "var(--rp-text-muted)", fontSize: 12, marginBottom: 8 }}>رقم الهاتف</label>
+                <label style={{ display: "block", color: "#4a4a5a", fontSize: 12, marginBottom: 8 }}>رقم الهاتف</label>
                 <input
                   type="text"
                   value={clinicPhone}
                   onChange={(e) => setClinicPhone(e.target.value)}
                   style={{
                     width: "100%", padding: "12px 16px", borderRadius: 10,
-                    background: "var(--rp-surface2)", border: "1px solid var(--rp-border2)",
-                    color: "var(--rp-text)", fontSize: 14, fontFamily: "var(--rp-font-b)",
+                    background: "#E5E7EB", border: "1px solid rgba(11,31,58,0.18)",
+                    color: "#1a1a2e", fontSize: 14, fontFamily: "var(--rp-font-b)",
                     outline: "none", boxSizing: "border-box"
                   }}
                 />
               </div>
               <div>
-                <label style={{ display: "block", color: "var(--rp-text-muted)", fontSize: 12, marginBottom: 8 }}>العنوان</label>
+                <label style={{ display: "block", color: "#4a4a5a", fontSize: 12, marginBottom: 8 }}>العنوان</label>
                 <input
                   type="text"
                   value={clinicAddress}
                   onChange={(e) => setClinicAddress(e.target.value)}
                   style={{
                     width: "100%", padding: "12px 16px", borderRadius: 10,
-                    background: "var(--rp-surface2)", border: "1px solid var(--rp-border2)",
-                    color: "var(--rp-text)", fontSize: 14, fontFamily: "var(--rp-font-b)",
+                    background: "#E5E7EB", border: "1px solid rgba(11,31,58,0.18)",
+                    color: "#1a1a2e", fontSize: 14, fontFamily: "var(--rp-font-b)",
                     outline: "none", boxSizing: "border-box"
                   }}
                 />
               </div>
               <div>
-                <label style={{ display: "block", color: "var(--rp-text-muted)", fontSize: 12, marginBottom: 8 }}>الرقم الضريبي</label>
+                <label style={{ display: "block", color: "#4a4a5a", fontSize: 12, marginBottom: 8 }}>الرقم الضريبي</label>
                 <input
                   type="text"
                   value={taxId}
                   onChange={(e) => setTaxId(e.target.value)}
                   style={{
                     width: "100%", padding: "12px 16px", borderRadius: 10,
-                    background: "var(--rp-surface2)", border: "1px solid var(--rp-border2)",
-                    color: "var(--rp-text)", fontSize: 14, fontFamily: "var(--rp-font-b)",
+                    background: "#E5E7EB", border: "1px solid rgba(11,31,58,0.18)",
+                    color: "#1a1a2e", fontSize: 14, fontFamily: "var(--rp-font-b)",
                     outline: "none", boxSizing: "border-box"
                   }}
                 />
@@ -170,7 +170,7 @@ const Settings = () => {
               onClick={handleSaveClinic}
               style={{
                 marginTop: 20, display: "flex", alignItems: "center", gap: 8,
-                background: "linear-gradient(135deg, #C8A84B, #E2C46A)", border: "none",
+                background: "linear-gradient(135deg, #d8d2c8, #d8d2c8)", border: "none",
                 borderRadius: 10, padding: "12px 24px", color: "#1a1a1a",
                 fontFamily: "var(--rp-font-b)", fontWeight: 700, cursor: "pointer"
               }}
@@ -182,7 +182,7 @@ const Settings = () => {
 
           {/* Account Settings */}
           <div className="rp-card-hover" style={{
-            background: "var(--rp-surface)", border: "1px solid var(--rp-border)",
+            background: "#2563EB", border: "1px solid rgba(11,31,58,0.12)",
             borderRadius: 16, padding: 24
           }}>
             <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 24 }}>
@@ -193,7 +193,7 @@ const Settings = () => {
               }}>
                 <User size={20} />
               </div>
-              <h2 style={{ fontFamily: "var(--rp-font-d)", fontWeight: 700, fontSize: 18, color: "var(--rp-text)", margin: 0 }}>
+              <h2 style={{ fontFamily: "var(--rp-font-d)", fontWeight: 700, fontSize: 18, color: "#1a1a2e", margin: 0 }}>
                 معلومات الحساب
               </h2>
             </div>
@@ -201,26 +201,26 @@ const Settings = () => {
             <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
               <div style={{
                 display: "flex", alignItems: "center", justifyContent: "space-between",
-                padding: "14px 16px", background: "var(--rp-surface2)", borderRadius: 10
+                padding: "14px 16px", background: "#E5E7EB", borderRadius: 10
               }}>
-                <span style={{ color: "var(--rp-text-muted)", fontSize: 13 }}>اسم المستخدم</span>
-                <span style={{ color: "var(--rp-text)", fontSize: 14, fontWeight: 600 }}>{currentAdmin?.username || '-'}</span>
+                <span style={{ color: "#4a4a5a", fontSize: 13 }}>اسم المستخدم</span>
+                <span style={{ color: "#1a1a2e", fontSize: 14, fontWeight: 600 }}>{currentAdmin?.username || '-'}</span>
               </div>
               <div style={{
                 display: "flex", alignItems: "center", justifyContent: "space-between",
-                padding: "14px 16px", background: "var(--rp-surface2)", borderRadius: 10
+                padding: "14px 16px", background: "#E5E7EB", borderRadius: 10
               }}>
-                <span style={{ color: "var(--rp-text-muted)", fontSize: 13 }}>البريد الإلكتروني</span>
-                <span style={{ color: "var(--rp-text)", fontSize: 14, fontWeight: 600 }}>{currentAdmin?.email || '-'}</span>
+                <span style={{ color: "#4a4a5a", fontSize: 13 }}>البريد الإلكتروني</span>
+                <span style={{ color: "#1a1a2e", fontSize: 14, fontWeight: 600 }}>{currentAdmin?.email || '-'}</span>
               </div>
               <div style={{
                 display: "flex", alignItems: "center", justifyContent: "space-between",
-                padding: "14px 16px", background: "var(--rp-surface2)", borderRadius: 10
+                padding: "14px 16px", background: "#E5E7EB", borderRadius: 10
               }}>
-                <span style={{ color: "var(--rp-text-muted)", fontSize: 13 }}>الدور</span>
+                <span style={{ color: "#4a4a5a", fontSize: 13 }}>الدور</span>
                 <span style={{
                   padding: "4px 12px", borderRadius: 20, fontSize: 12, fontWeight: 700,
-                  background: isSuper ? "rgba(200,168,75,0.2)" : "rgba(79,142,247,0.2)",
+                  background: isSuper ? "rgba(216,210,200,0.2)" : "rgba(216,210,200,0.2)",
                   color: isSuper ? "var(--rp-gold)" : "var(--rp-blue)"
                 }}>
                   {isSuper ? 'مسؤول النظام' : 'مسؤول'}
@@ -231,7 +231,7 @@ const Settings = () => {
 
           {/* Quick Stats */}
           <div className="rp-card-hover" style={{
-            background: "var(--rp-surface)", border: "1px solid var(--rp-border)",
+            background: "#2563EB", border: "1px solid rgba(11,31,58,0.12)",
             borderRadius: 16, padding: 24
           }}>
             <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 24 }}>
@@ -242,32 +242,32 @@ const Settings = () => {
               }}>
                 <Activity size={20} />
               </div>
-              <h2 style={{ fontFamily: "var(--rp-font-d)", fontWeight: 700, fontSize: 18, color: "var(--rp-text)", margin: 0 }}>
+              <h2 style={{ fontFamily: "var(--rp-font-d)", fontWeight: 700, fontSize: 18, color: "#1a1a2e", margin: 0 }}>
                 إحصائيات سريعة
               </h2>
             </div>
             
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
               <div style={{
-                padding: 16, background: "var(--rp-surface2)", borderRadius: 12, textAlign: "center"
+                padding: 16, background: "#E5E7EB", borderRadius: 12, textAlign: "center"
               }}>
                 <Users size={24} color="var(--rp-blue)" style={{ marginBottom: 8 }} />
-                <div style={{ fontSize: 24, fontWeight: 900, color: "var(--rp-text)", fontFamily: "var(--rp-font-d)" }}>24</div>
-                <div style={{ fontSize: 11, color: "var(--rp-text-muted)" }}>المصابون النشطون</div>
+                <div style={{ fontSize: 24, fontWeight: 900, color: "#1a1a2e", fontFamily: "var(--rp-font-d)" }}>24</div>
+                <div style={{ fontSize: 11, color: "#4a4a5a" }}>المصابون النشطون</div>
               </div>
               <div style={{
-                padding: 16, background: "var(--rp-surface2)", borderRadius: 12, textAlign: "center"
+                padding: 16, background: "#E5E7EB", borderRadius: 12, textAlign: "center"
               }}>
                 <CreditCard size={24} color="var(--rp-gold)" style={{ marginBottom: 8 }} />
-                <div style={{ fontSize: 24, fontWeight: 900, color: "var(--rp-text)", fontFamily: "var(--rp-font-d)" }}>12</div>
-                <div style={{ fontSize: 11, color: "var(--rp-text-muted)" }}>الجلسات اليوم</div>
+                <div style={{ fontSize: 24, fontWeight: 900, color: "#1a1a2e", fontFamily: "var(--rp-font-d)" }}>12</div>
+                <div style={{ fontSize: 11, color: "#4a4a5a" }}>الجلسات اليوم</div>
               </div>
             </div>
           </div>
 
           {/* PWA Section */}
           <div style={{
-            background: "var(--rp-surface)", border: "1px solid var(--rp-border)", 
+            background: "#2563EB", border: "1px solid rgba(11,31,58,0.12)", 
             borderRadius: 16, padding: 24, marginTop: 24
           }}>
             <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 20 }}>
@@ -277,7 +277,7 @@ const Settings = () => {
               }}>
                 <Download size={20} />
               </div>
-              <h2 style={{ fontFamily: "var(--rp-font-d)", fontWeight: 700, fontSize: 18, color: "var(--rp-text)", margin: 0 }}>
+              <h2 style={{ fontFamily: "var(--rp-font-d)", fontWeight: 700, fontSize: 18, color: "#1a1a2e", margin: 0 }}>
                 تطبيق الويب (PWA)
               </h2>
             </div>
@@ -286,7 +286,7 @@ const Settings = () => {
             
             <div style={{ marginTop: 16, paddingTop: 16, borderTop: "1px solid var(--rp-border)" }}>
               <PWAInstallButton />
-              <p style={{ fontSize: 12, color: "var(--rp-text-muted)", marginTop: 12 }}>
+              <p style={{ fontSize: 12, color: "#4a4a5a", marginTop: 12 }}>
                 يمكنك تثبيت التطبيق على جهازك (الهاتف أو الحاسوب) والعمل به بدون الاتصال بالإنترنت.
               </p>
             </div>

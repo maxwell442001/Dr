@@ -16,6 +16,8 @@ import AdminLogin from "./pages/AdminLogin";
 import AdminManagement from "./pages/AdminManagement";
 import Settings from "./pages/Settings";
 import ActiveSessions from "./pages/ActiveSessions";
+import PatientSessionsLog from "./pages/PatientSessionsLog";
+import PatientProfile from "./pages/PatientProfile";
 import { getAdminSession, isSuperAdmin, Admin, clearAdminSession, Permission } from "./lib/admin-auth";
 
 const queryClient = new QueryClient();
@@ -108,7 +110,7 @@ const ProtectedRoute = ({ children, requiredPermission }: { children: React.Reac
         justifyContent: "center",
         minHeight: "100vh",
         background: "#080C16",
-        color: "#C8A84B"
+        color: "#d8d2c8"
       }}>
         جاري التحميل...
       </div>
@@ -134,7 +136,7 @@ const ProtectedRoute = ({ children, requiredPermission }: { children: React.Reac
           gap: "16px"
         }}>
           <p>ليس لديك صلاحية للوصول لهذه الصفحة</p>
-          <a href="/" style={{ color: "#C8A84B", textDecoration: "underline" }}>
+          <a href="/" style={{ color: "#d8d2c8", textDecoration: "underline" }}>
             العودة للرئيسية
           </a>
         </div>
@@ -145,29 +147,43 @@ const ProtectedRoute = ({ children, requiredPermission }: { children: React.Reac
   return <AdminContext.Provider value={admin}>{children}</AdminContext.Provider>;
 };
 
-const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
-        <Routes>
-          <Route path="/login" element={<AdminLogin />} />
-          <Route path="/" element={<ProtectedRoute><Index /></ProtectedRoute>} />
-          <Route path="/patients" element={<ProtectedRoute requiredPermission="view_patients"><Patients /></ProtectedRoute>} />
-          <Route path="/patients/add" element={<ProtectedRoute requiredPermission="add_patients"><AddPatient /></ProtectedRoute>} />
-          <Route path="/patient/:id" element={<ProtectedRoute requiredPermission="view_patients"><PatientDetail /></ProtectedRoute>} />
-          <Route path="/rehab" element={<ProtectedRoute requiredPermission="view_rehab"><Rehab /></ProtectedRoute>} />
-          <Route path="/rehab/daily" element={<ProtectedRoute requiredPermission="add_rehab"><ActiveSessions /></ProtectedRoute>} />
-          <Route path="/finance" element={<ProtectedRoute requiredPermission="view_finance"><Finance /></ProtectedRoute>} />
-          <Route path="/archive" element={<ProtectedRoute requiredPermission="view_archive"><Archive /></ProtectedRoute>} />
-          <Route path="/admin" element={<ProtectedRoute requiredPermission="manage_admins"><AdminManagement /></ProtectedRoute>} />
-          <Route path="/settings" element={<ProtectedRoute><Settings /></ProtectedRoute>} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </BrowserRouter>
-    </TooltipProvider>
-  </QueryClientProvider>
-);
+import { syncWithSupabase } from '@/lib/db';
+
+const App = () => {
+  const [, forceRender] = useState({});
+  useEffect(() => {
+    syncWithSupabase();
+    const handleSync = () => forceRender({});
+    window.addEventListener('db_synced', handleSync);
+    return () => window.removeEventListener('db_synced', handleSync);
+  }, []);
+
+  return (
+    <QueryClientProvider client={queryClient}>
+      <TooltipProvider>
+        <Toaster />
+        <Sonner />
+        <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+          <Routes>
+            <Route path="/login" element={<AdminLogin />} />
+            <Route path="/" element={<ProtectedRoute><Index /></ProtectedRoute>} />
+            <Route path="/patients" element={<ProtectedRoute requiredPermission="view_patients"><Patients /></ProtectedRoute>} />
+            <Route path="/patients/add" element={<ProtectedRoute requiredPermission="add_patients"><AddPatient /></ProtectedRoute>} />
+            <Route path="/patient/:id" element={<ProtectedRoute requiredPermission="view_patients"><PatientDetail /></ProtectedRoute>} />
+            <Route path="/patient/:id/sessions" element={<ProtectedRoute requiredPermission="view_patients"><PatientSessionsLog /></ProtectedRoute>} />
+            <Route path="/patient/:id/profile" element={<ProtectedRoute requiredPermission="view_patients"><PatientProfile /></ProtectedRoute>} />
+            <Route path="/rehab" element={<ProtectedRoute requiredPermission="view_rehab"><Rehab /></ProtectedRoute>} />
+            <Route path="/rehab/daily" element={<ProtectedRoute requiredPermission="add_rehab"><ActiveSessions /></ProtectedRoute>} />
+            <Route path="/finance" element={<ProtectedRoute requiredPermission="view_finance"><Finance /></ProtectedRoute>} />
+            <Route path="/archive" element={<ProtectedRoute requiredPermission="view_archive"><Archive /></ProtectedRoute>} />
+            <Route path="/admin" element={<ProtectedRoute requiredPermission="manage_admins"><AdminManagement /></ProtectedRoute>} />
+            <Route path="/settings" element={<ProtectedRoute><Settings /></ProtectedRoute>} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </BrowserRouter>
+      </TooltipProvider>
+    </QueryClientProvider>
+  );
+};
 
 export default App;

@@ -4,21 +4,21 @@ import React, { useState, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { 
-  Table, 
-  TableBody, 
-  TableCell, 
-  TableHead, 
-  TableHeader, 
-  TableRow 
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow
 } from "@/components/ui/table";
-import { 
-  LineChart, 
-  Line, 
-  XAxis, 
-  YAxis, 
-  CartesianGrid, 
-  Tooltip, 
+import {
+  LineChart,
+  Line,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
   ResponsiveContainer,
   Legend
 } from 'recharts';
@@ -58,6 +58,19 @@ const AssessmentSuite = ({ patientId }: AssessmentSuiteProps) => {
     if (!db.metrics) db.metrics = [];
     db.metrics.push(newMetric);
     saveDB(db);
+    // Sync with Supabase
+    import('@/lib/supabase-client').then(({ addMetricSupabase }) => {
+      addMetricSupabase({
+        id: newMetric.id,
+        patient_id: newMetric.patientId,
+        metric_date: newMetric.date,
+        category: newMetric.category,
+        metric_name: newMetric.name,
+        affected_side_value: newMetric.affectedValue,
+        unaffected_side_value: newMetric.unaffectedValue || null,
+        measurement_unit: newMetric.unit,
+      });
+    });
     setMetrics([...metrics, newMetric]);
     showSuccess('تم تسجيل القياس بنجاح');
     (e.target as HTMLFormElement).reset();
@@ -66,12 +79,12 @@ const AssessmentSuite = ({ patientId }: AssessmentSuiteProps) => {
   const getComparison = (metricName: string) => {
     const filtered = metrics.filter(m => m.name === metricName).sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
     if (filtered.length < 2) return null;
-    
+
     const latest = filtered[filtered.length - 1];
     const previous = filtered[filtered.length - 2];
     const diff = latest.affectedValue - previous.affectedValue;
     const percent = ((diff / previous.affectedValue) * 100).toFixed(1);
-    
+
     return { diff, percent, latest, previous };
   };
 
@@ -142,24 +155,25 @@ const AssessmentSuite = ({ patientId }: AssessmentSuiteProps) => {
           <div className="space-y-4">
             <GlassBadge>منحنى التطور</GlassBadge>
             <div className="h-[300px]">
-            <ResponsiveContainer width="100%" height="100%">
-              <LineChart data={chartData}>
-                <CartesianGrid strokeDasharray="3 3" vertical={false} />
-                <XAxis dataKey="date" />
-                <YAxis />
-                <Tooltip />
-                <Legend />
-                {uniqueMetricNames.map((name, index) => (
-                  <Line 
-                    key={name}
-                    type="monotone" 
-                    dataKey={name} 
-                    stroke={`hsl(${index * 45}, 70%, 50%)`} 
-                    strokeWidth={2}
-                  />
-                ))}
-              </LineChart>
-            </ResponsiveContainer>
+              <ResponsiveContainer width="100%" height="100%">
+                <LineChart data={chartData}>
+                  <CartesianGrid strokeDasharray="3 3" vertical={false} />
+                  <XAxis dataKey="date" />
+                  <YAxis />
+                  <Tooltip />
+                  <Legend />
+                  {uniqueMetricNames.map((name, index) => (
+                    <Line
+                      key={name}
+                      type="monotone"
+                      dataKey={name}
+                      stroke={`hsl(${index * 45}, 70%, 50%)`}
+                      strokeWidth={2}
+                    />
+                  ))}
+                </LineChart>
+              </ResponsiveContainer>
+            </div>
           </div>
         </GlowCard>
       </div>
@@ -183,7 +197,7 @@ const AssessmentSuite = ({ patientId }: AssessmentSuiteProps) => {
                 const latest = metrics.filter(m => m.name === name).pop();
                 if (!latest) return null;
 
-                const symmetry = latest.unaffectedValue 
+                const symmetry = latest.unaffectedValue
                   ? ((latest.affectedValue / latest.unaffectedValue) * 100).toFixed(1) + '%'
                   : 'N/A';
 
@@ -203,8 +217,8 @@ const AssessmentSuite = ({ patientId }: AssessmentSuiteProps) => {
                     <TableCell>
                       <div className="flex items-center gap-2">
                         <div className="w-24 bg-slate-100 h-2 rounded-full overflow-hidden">
-                          <div 
-                            className="bg-blue-500 h-full" 
+                          <div
+                            className="bg-blue-500 h-full"
                             style={{ width: latest.unaffectedValue ? `${Math.min(100, (latest.affectedValue / latest.unaffectedValue) * 100)}%` : '0%' }}
                           />
                         </div>

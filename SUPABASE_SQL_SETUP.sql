@@ -818,3 +818,88 @@ $$;
 --   4. Advanced Functional Rehabilitation (21 days)
 --   5. Return to Sports (14 days)
 -- ============================================================================
+-- ============================================================================
+-- 30. UPDATE PATIENTS TABLE (ADD NEW PROFESSIONAL & PERFORMANCE FIELDS)
+-- ============================================================================
+DO $$
+BEGIN
+  IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='patients' AND column_name='performance_data') THEN
+    ALTER TABLE public.patients ADD COLUMN performance_data JSONB DEFAULT '{}'::jsonb;
+  END IF;
+
+  IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='patients' AND column_name='recovery_data') THEN
+    ALTER TABLE public.patients ADD COLUMN recovery_data JSONB DEFAULT '{}'::jsonb;
+  END IF;
+
+  IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='patients' AND column_name='club_data') THEN
+    ALTER TABLE public.patients ADD COLUMN club_data JSONB DEFAULT '{}'::jsonb;
+  END IF;
+
+  IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='patients' AND column_name='club') THEN
+    ALTER TABLE public.patients ADD COLUMN club VARCHAR(100);
+  END IF;
+
+  IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='patients' AND column_name='category') THEN
+    ALTER TABLE public.patients ADD COLUMN category VARCHAR(50);
+  END IF;
+
+  IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='patients' AND column_name='profession') THEN
+    ALTER TABLE public.patients ADD COLUMN profession VARCHAR(100);
+  END IF;
+
+  IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='patients' AND column_name='how_did_they_know') THEN
+    ALTER TABLE public.patients ADD COLUMN how_did_they_know VARCHAR(100);
+  END IF;
+
+  IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='patients' AND column_name='medical_diagnosis') THEN
+    ALTER TABLE public.patients ADD COLUMN medical_diagnosis TEXT;
+  END IF;
+
+  IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='patients' AND column_name='injury_side') THEN
+    ALTER TABLE public.patients ADD COLUMN injury_side VARCHAR(50);
+  END IF;
+
+  IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='patients' AND column_name='injury_type_detail') THEN
+    ALTER TABLE public.patients ADD COLUMN injury_type_detail VARCHAR(100);
+  END IF;
+
+  IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='patients' AND column_name='injury_mechanism') THEN
+    ALTER TABLE public.patients ADD COLUMN injury_mechanism VARCHAR(100);
+  END IF;
+
+  IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='patients' AND column_name='injury_recurred') THEN
+    ALTER TABLE public.patients ADD COLUMN injury_recurred VARCHAR(50);
+  END IF;
+
+  IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='patients' AND column_name='injury_comment') THEN
+    ALTER TABLE public.patients ADD COLUMN injury_comment TEXT;
+  END IF;
+
+  IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='patients' AND column_name='assessment') THEN
+    ALTER TABLE public.patients ADD COLUMN assessment TEXT;
+  END IF;
+
+  IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='patients' AND column_name='primary_goal') THEN
+    ALTER TABLE public.patients ADD COLUMN primary_goal VARCHAR(255);
+  END IF;
+
+  IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='patients' AND column_name='program_type') THEN
+    ALTER TABLE public.patients ADD COLUMN program_type VARCHAR(100);
+  END IF;
+
+  IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='patients' AND column_name='treatment_type') THEN
+    ALTER TABLE public.patients ADD COLUMN treatment_type VARCHAR(50);
+  END IF;
+
+  IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='patients' AND column_name='treatment_value') THEN
+    ALTER TABLE public.patients ADD COLUMN treatment_value VARCHAR(100);
+  END IF;
+
+  IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='patients' AND column_name='referral_source') THEN
+    ALTER TABLE public.patients ADD COLUMN referral_source VARCHAR(50);
+  END IF;
+
+  IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='patients' AND column_name='referring_doctor') THEN
+    ALTER TABLE public.patients ADD COLUMN referring_doctor VARCHAR(255);
+  END IF;
+END $$;

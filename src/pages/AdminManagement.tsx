@@ -40,15 +40,15 @@ const CSS = `
   @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@400;500;700&display=swap');
 
   :root {
-    --rp-bg:          #080C16;
-    --rp-surface:     #0F1624;
-    --rp-surface2:    #161F32;
-    --rp-surface3:    #1C2640;
+    --rp-bg:#0B1F3A;
+    --rp-surface:#3135b9;
+    --rp-surface2:#3d42d6;
+    --rp-surface3:#4b50e3;
     --rp-border:      rgba(255,255,255,0.055);
     --rp-border2:     rgba(255,255,255,0.09);
-    --rp-gold:        #C8A84B;
-    --rp-gold-bright: #E2C46A;
-    --rp-gold-dim:    rgba(200,168,75,0.13);
+    --rp-gold:        #d8d2c8;
+    --rp-gold-bright: #d8d2c8;
+    --rp-gold-dim:    rgba(216,210,200,0.13);
     --rp-success:     #34D399;
     --rp-danger:      #F87171;
     --rp-text:        #EEF2FF;
@@ -62,7 +62,7 @@ const CSS = `
   .rp-card-hover { transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
   .rp-card-hover:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(0,0,0,.35); border-color: var(--rp-border2) !important; }
   .rp-row-hover { transition: background .15s, border-color .15s; }
-  .rp-row-hover:hover { background: var(--rp-surface3) !important; border-color: rgba(200,168,75,.18) !important; }
+  .rp-row-hover:hover { background: var(--rp-surface3) !important; border-color: rgba(216,210,200,.18) !important; }
 `;
 
 const AdminManagement = () => {
@@ -320,8 +320,8 @@ const AdminManagement = () => {
                   width: 40,
                   height: 40,
                   borderRadius: 12,
-                  background: "rgba(200,168,75,0.15)",
-                  border: "1px solid rgba(200,168,75,0.3)",
+                  background: "rgba(216,210,200,0.15)",
+                  border: "1px solid rgba(216,210,200,0.3)",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
@@ -331,10 +331,10 @@ const AdminManagement = () => {
                 <Users size={20} />
               </div>
               <div>
-                <h1 style={{ fontSize: 32, fontWeight: 900, fontFamily: "var(--rp-font-d)", margin: 0, color: "var(--rp-text)" }}>
+                <h1 style={{ fontSize: 32, fontWeight: 900, fontFamily: "var(--rp-font-d)", margin: 0, color: "#1a1a2e" }}>
                   إدارة المسؤولين
                 </h1>
-                <p style={{ color: "var(--rp-text-muted)", fontSize: 14, fontFamily: "var(--rp-font-b)", margin: "4px 0 0" }}>
+                <p style={{ color: "#4a4a5a", fontSize: 14, fontFamily: "var(--rp-font-b)", margin: "4px 0 0" }}>
                   إدارة حسابات المسؤولين وكلمات المرور
                 </p>
               </div>
@@ -347,7 +347,7 @@ const AdminManagement = () => {
                   display: "flex",
                   alignItems: "center",
                   gap: "8px",
-                  background: "linear-gradient(135deg, #C8A84B, #E2C46A)",
+                  background: "linear-gradient(135deg, #d8d2c8, #d8d2c8)",
                   border: "none",
                   borderRadius: 10,
                   padding: "10px 16px",
@@ -392,15 +392,15 @@ const AdminManagement = () => {
           <div
             className="rp-card-hover"
             style={{
-              background: "var(--rp-surface)",
-              border: "1px solid var(--rp-border)",
+              background: "#2563EB",
+              border: "1px solid rgba(11,31,58,0.12)",
               borderRadius: "var(--rp-r)",
               padding: "24px",
               marginBottom: "32px",
             }}
           >
             <form onSubmit={handleCreateAdmin}>
-              <h3 style={{ color: "var(--rp-text)", marginBottom: "20px" }}>إضافة مسؤول جديد</h3>
+              <h3 style={{ color: "#1a1a2e", marginBottom: "20px" }}>إضافة مسؤول جديد</h3>
               
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "16px", marginBottom: "16px" }}>
                 <Input
@@ -408,10 +408,10 @@ const AdminManagement = () => {
                   value={newAdminData.username}
                   onChange={(e) => setNewAdminData({ ...newAdminData, username: e.target.value })}
                   style={{
-                    background: "var(--rp-surface2)",
-                    border: "1px solid var(--rp-border2)",
+                    background: "#E5E7EB",
+                    border: "1px solid rgba(11,31,58,0.18)",
                     borderRadius: "10px",
-                    color: "var(--rp-text)",
+                    color: "#1a1a2e",
                   }}
                 />
                 <Input
@@ -420,10 +420,10 @@ const AdminManagement = () => {
                   value={newAdminData.email}
                   onChange={(e) => setNewAdminData({ ...newAdminData, email: e.target.value })}
                   style={{
-                    background: "var(--rp-surface2)",
-                    border: "1px solid var(--rp-border2)",
+                    background: "#E5E7EB",
+                    border: "1px solid rgba(11,31,58,0.18)",
                     borderRadius: "10px",
-                    color: "var(--rp-text)",
+                    color: "#1a1a2e",
                   }}
                 />
               </div>
@@ -435,20 +435,20 @@ const AdminManagement = () => {
                   value={newAdminData.password}
                   onChange={(e) => setNewAdminData({ ...newAdminData, password: e.target.value })}
                   style={{
-                    background: "var(--rp-surface2)",
-                    border: "1px solid var(--rp-border2)",
+                    background: "#E5E7EB",
+                    border: "1px solid rgba(11,31,58,0.18)",
                     borderRadius: "10px",
-                    color: "var(--rp-text)",
+                    color: "#1a1a2e",
                   }}
                 />
                 <select
                   value={newAdminData.role}
                   onChange={(e) => setNewAdminData({ ...newAdminData, role: e.target.value })}
                   style={{
-                    background: "var(--rp-surface2)",
-                    border: "1px solid var(--rp-border2)",
+                    background: "#E5E7EB",
+                    border: "1px solid rgba(11,31,58,0.18)",
                     borderRadius: "10px",
-                    color: "var(--rp-text)",
+                    color: "#1a1a2e",
                     padding: "8px 12px",
                     fontFamily: "var(--rp-font-b)",
                   }}
@@ -462,7 +462,7 @@ const AdminManagement = () => {
                 <button
                   type="submit"
                   style={{
-                    background: "linear-gradient(135deg, #C8A84B, #E2C46A)",
+                    background: "linear-gradient(135deg, #d8d2c8, #d8d2c8)",
                     border: "none",
                     borderRadius: "10px",
                     padding: "10px 20px",
@@ -478,11 +478,11 @@ const AdminManagement = () => {
                   type="button"
                   onClick={() => setShowCreateForm(false)}
                   style={{
-                    background: "var(--rp-surface2)",
-                    border: "1px solid var(--rp-border2)",
+                    background: "#E5E7EB",
+                    border: "1px solid rgba(11,31,58,0.18)",
                     borderRadius: "10px",
                     padding: "10px 20px",
-                    color: "var(--rp-text-muted)",
+                    color: "#4a4a5a",
                     fontFamily: "var(--rp-font-b)",
                     cursor: "pointer",
                   }}
@@ -499,69 +499,69 @@ const AdminManagement = () => {
           <div
             className="rp-card-hover"
             style={{
-              background: "var(--rp-surface)",
-              border: "1px solid var(--rp-border)",
+              background: "#2563EB",
+              border: "1px solid rgba(11,31,58,0.12)",
               borderRadius: "var(--rp-r)",
               padding: "24px",
               marginBottom: "32px",
             }}
           >
-            <h3 style={{ color: "var(--rp-text)", marginBottom: "20px" }}>
+            <h3 style={{ color: "#1a1a2e", marginBottom: "20px" }}>
               إعداد الصلاحيات المتاحة للنظام
             </h3>
             
             {/* Add new permission form */}
             <div style={{ 
-              background: "var(--rp-surface2)", 
+              background: "#E5E7EB", 
               borderRadius: 12, 
               padding: 20, 
               marginBottom: 24 
             }}>
-              <p style={{ color: "var(--rp-text-muted)", fontSize: 12, marginBottom: 16 }}>
+              <p style={{ color: "#4a4a5a", fontSize: 12, marginBottom: 16 }}>
                 إضافة صلاحية جديدة للنظام
               </p>
               <form onSubmit={handleAddPermission}>
                 <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr auto", gap: "12px", alignItems: "end" }}>
                   <div>
-                    <label style={{ display: "block", color: "var(--rp-text-muted)", fontSize: 11, marginBottom: 6 }}>معرف الصلاحية</label>
+                    <label style={{ display: "block", color: "#4a4a5a", fontSize: 11, marginBottom: 6 }}>معرف الصلاحية</label>
                     <Input
                       placeholder="view_custom"
                       value={newPermission.key}
                       onChange={(e) => setNewPermission({ ...newPermission, key: e.target.value })}
                       style={{
-                        background: "var(--rp-surface)",
-                        border: "1px solid var(--rp-border)",
+                        background: "#2563EB",
+                        border: "1px solid rgba(11,31,58,0.12)",
                         borderRadius: 8,
-                        color: "var(--rp-text)",
+                        color: "#1a1a2e",
                         fontSize: 13,
                       }}
                     />
                   </div>
                   <div>
-                    <label style={{ display: "block", color: "var(--rp-text-muted)", fontSize: 11, marginBottom: 6 }}>اسم الصلاحية</label>
+                    <label style={{ display: "block", color: "#4a4a5a", fontSize: 11, marginBottom: 6 }}>اسم الصلاحية</label>
                     <Input
                       placeholder="عرض مخصص"
                       value={newPermission.label}
                       onChange={(e) => setNewPermission({ ...newPermission, label: e.target.value })}
                       style={{
-                        background: "var(--rp-surface)",
-                        border: "1px solid var(--rp-border)",
+                        background: "#2563EB",
+                        border: "1px solid rgba(11,31,58,0.12)",
                         borderRadius: 8,
-                        color: "var(--rp-text)",
+                        color: "#1a1a2e",
                         fontSize: 13,
                       }}
                     />
                   </div>
                   <div>
-                    <label style={{ display: "block", color: "var(--rp-text-muted)", fontSize: 11, marginBottom: 6 }}>الفئة</label>
+                    <label style={{ display: "block", color: "#4a4a5a", fontSize: 11, marginBottom: 6 }}>الفئة</label>
                     <select
                       value={newPermission.category}
                       onChange={(e) => setNewPermission({ ...newPermission, category: e.target.value })}
                       style={{
-                        background: "var(--rp-surface)",
-                        border: "1px solid var(--rp-border)",
+                        background: "#2563EB",
+                        border: "1px solid rgba(11,31,58,0.12)",
                         borderRadius: 8,
-                        color: "var(--rp-text)",
+                        color: "#1a1a2e",
                         padding: "10px 12px",
                         fontFamily: "var(--rp-font-b)",
                         fontSize: 13,
@@ -581,7 +581,7 @@ const AdminManagement = () => {
                   <button
                     type="submit"
                     style={{
-                      background: "linear-gradient(135deg, #34D399, #2DD4BF)",
+                      background: "linear-gradient(135deg, #34D399, #d8d2c8)",
                       border: "none",
                       borderRadius: 8,
                       padding: "10px 20px",
@@ -609,7 +609,7 @@ const AdminManagement = () => {
                 }, {} as Record<string, typeof permissionsList>)
               ).map(([category, perms]) => (
                 <div key={category} style={{
-                  background: "var(--rp-surface2)",
+                  background: "#E5E7EB",
                   borderRadius: 12,
                   padding: 16,
                 }}>
@@ -622,7 +622,7 @@ const AdminManagement = () => {
                     borderBottom: "1px solid var(--rp-border)"
                   }}>
                     <h4 style={{ 
-                      color: "var(--rp-text)", 
+                      color: "#1a1a2e", 
                       fontSize: 14, 
                       fontWeight: 700, 
                       margin: 0,
@@ -636,7 +636,7 @@ const AdminManagement = () => {
                       }} />
                       {getCategoryLabel(category)}
                       <span style={{
-                        fontSize: 11, color: "var(--rp-text-muted)", fontWeight: 400
+                        fontSize: 11, color: "#4a4a5a", fontWeight: 400
                       }}>
                         ({perms.length} صلاحية)
                       </span>
@@ -648,10 +648,10 @@ const AdminManagement = () => {
                       }}
                       style={{
                         background: "transparent",
-                        border: "1px solid var(--rp-border)",
+                        border: "1px solid rgba(11,31,58,0.12)",
                         borderRadius: 6,
                         padding: "4px 10px",
-                        color: "var(--rp-text-muted)",
+                        color: "#4a4a5a",
                         fontSize: 11,
                         cursor: "pointer",
                       }}
@@ -688,8 +688,8 @@ const AdminManagement = () => {
                             style={{ width: "16px", height: "16px", accentColor: "#34D399" }}
                           />
                           <div>
-                            <div style={{ color: "var(--rp-text)", fontSize: 12, fontWeight: 600 }}>{perm.label}</div>
-                            <div style={{ color: "var(--rp-text-muted)", fontSize: 10 }}>{perm.key}</div>
+                            <div style={{ color: "#1a1a2e", fontSize: 12, fontWeight: 600 }}>{perm.label}</div>
+                            <div style={{ color: "#4a4a5a", fontSize: 10 }}>{perm.key}</div>
                           </div>
                         </label>
                         <button
@@ -718,11 +718,11 @@ const AdminManagement = () => {
                 type="button"
                 onClick={() => setShowPermissionConfigForm(false)}
                 style={{
-                  background: "var(--rp-surface2)",
-                  border: "1px solid var(--rp-border2)",
+                  background: "#E5E7EB",
+                  border: "1px solid rgba(11,31,58,0.18)",
                   borderRadius: "10px",
                   padding: "10px 20px",
-                  color: "var(--rp-text-muted)",
+                  color: "#4a4a5a",
                   fontFamily: "var(--rp-font-b)",
                   cursor: "pointer",
                 }}
@@ -738,15 +738,15 @@ const AdminManagement = () => {
           <div
             className="rp-card-hover"
             style={{
-              background: "var(--rp-surface)",
-              border: "1px solid var(--rp-border)",
+              background: "#2563EB",
+              border: "1px solid rgba(11,31,58,0.12)",
               borderRadius: "var(--rp-r)",
               padding: "24px",
               marginBottom: "32px",
             }}
           >
             <form onSubmit={handleChangePassword}>
-              <h3 style={{ color: "var(--rp-text)", marginBottom: "20px" }}>
+              <h3 style={{ color: "#1a1a2e", marginBottom: "20px" }}>
                 تغيير كلمة المرور: {selectedAdmin.username}
               </h3>
 
@@ -757,10 +757,10 @@ const AdminManagement = () => {
                   value={passwordData.newPassword}
                   onChange={(e) => setPasswordData({ ...passwordData, newPassword: e.target.value })}
                   style={{
-                    background: "var(--rp-surface2)",
-                    border: "1px solid var(--rp-border2)",
+                    background: "#E5E7EB",
+                    border: "1px solid rgba(11,31,58,0.18)",
                     borderRadius: "10px",
-                    color: "var(--rp-text)",
+                    color: "#1a1a2e",
                   }}
                 />
                 <Input
@@ -769,10 +769,10 @@ const AdminManagement = () => {
                   value={passwordData.confirmPassword}
                   onChange={(e) => setPasswordData({ ...passwordData, confirmPassword: e.target.value })}
                   style={{
-                    background: "var(--rp-surface2)",
-                    border: "1px solid var(--rp-border2)",
+                    background: "#E5E7EB",
+                    border: "1px solid rgba(11,31,58,0.18)",
                     borderRadius: "10px",
-                    color: "var(--rp-text)",
+                    color: "#1a1a2e",
                   }}
                 />
               </div>
@@ -781,7 +781,7 @@ const AdminManagement = () => {
                 <button
                   type="submit"
                   style={{
-                    background: "linear-gradient(135deg, #34D399, #2DD4BF)",
+                    background: "linear-gradient(135deg, #34D399, #d8d2c8)",
                     border: "none",
                     borderRadius: "10px",
                     padding: "10px 20px",
@@ -801,11 +801,11 @@ const AdminManagement = () => {
                     setPasswordData({ newPassword: "", confirmPassword: "" });
                   }}
                   style={{
-                    background: "var(--rp-surface2)",
-                    border: "1px solid var(--rp-border2)",
+                    background: "#E5E7EB",
+                    border: "1px solid rgba(11,31,58,0.18)",
                     borderRadius: "10px",
                     padding: "10px 20px",
-                    color: "var(--rp-text-muted)",
+                    color: "#4a4a5a",
                     fontFamily: "var(--rp-font-b)",
                     cursor: "pointer",
                   }}
@@ -822,14 +822,14 @@ const AdminManagement = () => {
           <div
             className="rp-card-hover"
             style={{
-              background: "var(--rp-surface)",
-              border: "1px solid var(--rp-border)",
+              background: "#2563EB",
+              border: "1px solid rgba(11,31,58,0.12)",
               borderRadius: "var(--rp-r)",
               padding: "24px",
               marginBottom: "32px",
             }}
           >
-            <h3 style={{ color: "var(--rp-text)", marginBottom: "20px" }}>
+            <h3 style={{ color: "#1a1a2e", marginBottom: "20px" }}>
               إدارة الصلاحيات: {selectedAdmin.username}
             </h3>
 
@@ -842,8 +842,8 @@ const AdminManagement = () => {
                     alignItems: "center",
                     gap: "10px",
                     padding: "12px 16px",
-                    background: selectedPermissions.includes(perm.key) ? "rgba(200,168,75,0.15)" : "var(--rp-surface2)",
-                    border: `1px solid ${selectedPermissions.includes(perm.key) ? "rgba(200,168,75,0.4)" : "var(--rp-border2)"}`,
+                    background: selectedPermissions.includes(perm.key) ? "rgba(216,210,200,0.15)" : "var(--rp-surface2)",
+                    border: `1px solid ${selectedPermissions.includes(perm.key) ? "rgba(216,210,200,0.4)" : "var(--rp-border2)"}`,
                     borderRadius: "10px",
                     cursor: "pointer",
                     transition: "all 0.2s ease",
@@ -853,9 +853,9 @@ const AdminManagement = () => {
                     type="checkbox"
                     checked={selectedPermissions.includes(perm.key)}
                     onChange={() => handleTogglePermission(perm.key)}
-                    style={{ width: "18px", height: "18px", accentColor: "#C8A84B" }}
+                    style={{ width: "18px", height: "18px", accentColor: "#2563EB" }}
                   />
-                  <span style={{ color: "var(--rp-text)", fontSize: 13 }}>{perm.label}</span>
+                  <span style={{ color: "#1a1a2e", fontSize: 13 }}>{perm.label}</span>
                 </label>
               ))}
             </div>
@@ -864,7 +864,7 @@ const AdminManagement = () => {
               <button
                 onClick={handleUpdatePermissions}
                 style={{
-                  background: "linear-gradient(135deg, #34D399, #2DD4BF)",
+                  background: "linear-gradient(135deg, #34D399, #d8d2c8)",
                   border: "none",
                   borderRadius: "10px",
                   padding: "10px 20px",
@@ -884,11 +884,11 @@ const AdminManagement = () => {
                   setSelectedPermissions([]);
                 }}
                 style={{
-                  background: "var(--rp-surface2)",
-                  border: "1px solid var(--rp-border2)",
+                  background: "#E5E7EB",
+                  border: "1px solid rgba(11,31,58,0.18)",
                   borderRadius: "10px",
                   padding: "10px 20px",
-                  color: "var(--rp-text-muted)",
+                  color: "#4a4a5a",
                   fontFamily: "var(--rp-font-b)",
                   cursor: "pointer",
                 }}
@@ -903,8 +903,8 @@ const AdminManagement = () => {
         <div
           className="rp-card-hover"
           style={{
-            background: "var(--rp-surface)",
-            border: "1px solid var(--rp-border)",
+            background: "#2563EB",
+            border: "1px solid rgba(11,31,58,0.12)",
             borderRadius: "var(--rp-r)",
             overflow: "hidden",
           }}
@@ -914,23 +914,23 @@ const AdminManagement = () => {
               <thead>
                 <tr
                   style={{
-                    background: "var(--rp-surface2)",
+                    background: "#E5E7EB",
                     borderBottom: "1px solid var(--rp-border2)",
                   }}
                 >
-                  <th style={{ padding: "16px 20px", textAlign: "right", fontSize: 12, fontWeight: 700, color: "var(--rp-text-muted)" }}>
+                  <th style={{ padding: "16px 20px", textAlign: "right", fontSize: 12, fontWeight: 700, color: "#4a4a5a" }}>
                     اسم المستخدم
                   </th>
-                  <th style={{ padding: "16px 20px", textAlign: "right", fontSize: 12, fontWeight: 700, color: "var(--rp-text-muted)" }}>
+                  <th style={{ padding: "16px 20px", textAlign: "right", fontSize: 12, fontWeight: 700, color: "#4a4a5a" }}>
                     البريد الإلكتروني
                   </th>
-                  <th style={{ padding: "16px 20px", textAlign: "right", fontSize: 12, fontWeight: 700, color: "var(--rp-text-muted)" }}>
+                  <th style={{ padding: "16px 20px", textAlign: "right", fontSize: 12, fontWeight: 700, color: "#4a4a5a" }}>
                     الدور
                   </th>
-                  <th style={{ padding: "16px 20px", textAlign: "right", fontSize: 12, fontWeight: 700, color: "var(--rp-text-muted)" }}>
+                  <th style={{ padding: "16px 20px", textAlign: "right", fontSize: 12, fontWeight: 700, color: "#4a4a5a" }}>
                     الحالة
                   </th>
-                  <th style={{ padding: "16px 20px", textAlign: "center", fontSize: 12, fontWeight: 700, color: "var(--rp-text-muted)" }}>
+                  <th style={{ padding: "16px 20px", textAlign: "center", fontSize: 12, fontWeight: 700, color: "#4a4a5a" }}>
                     الإجراءات
                   </th>
                 </tr>
@@ -938,13 +938,13 @@ const AdminManagement = () => {
               <tbody>
                 {loading ? (
                   <tr>
-                    <td colSpan={5} style={{ padding: "48px 20px", textAlign: "center", color: "var(--rp-text-muted)" }}>
+                    <td colSpan={5} style={{ padding: "48px 20px", textAlign: "center", color: "#4a4a5a" }}>
                       جاري التحميل...
                     </td>
                   </tr>
                 ) : admins.length === 0 ? (
                   <tr>
-                    <td colSpan={5} style={{ padding: "48px 20px", textAlign: "center", color: "var(--rp-text-muted)" }}>
+                    <td colSpan={5} style={{ padding: "48px 20px", textAlign: "center", color: "#4a4a5a" }}>
                       لا توجد حسابات مسؤولين
                     </td>
                   </tr>
@@ -955,16 +955,16 @@ const AdminManagement = () => {
                       className="rp-row-hover"
                       style={{ borderTop: "1px solid var(--rp-border)" }}
                     >
-                      <td style={{ padding: "16px 20px", fontSize: 13, fontWeight: 600, color: "var(--rp-text)" }}>
+                      <td style={{ padding: "16px 20px", fontSize: 13, fontWeight: 600, color: "#1a1a2e" }}>
                         {admin.username}
                       </td>
-                      <td style={{ padding: "16px 20px", fontSize: 13, color: "var(--rp-text-muted)" }}>
+                      <td style={{ padding: "16px 20px", fontSize: 13, color: "#4a4a5a" }}>
                         {admin.email || "-"}
                       </td>
-                      <td style={{ padding: "16px 20px", fontSize: 13, color: "var(--rp-text-muted)" }}>
+                      <td style={{ padding: "16px 20px", fontSize: 13, color: "#4a4a5a" }}>
                         <span
                           style={{
-                            background: admin.role === "super_admin" ? "rgba(200,168,75,0.2)" : "rgba(75,192,247,0.2)",
+                            background: admin.role === "super_admin" ? "rgba(216,210,200,0.2)" : "rgba(75,192,247,0.2)",
                             color: admin.role === "super_admin" ? "var(--rp-gold)" : "var(--rp-blue)",
                             padding: "4px 12px",
                             borderRadius: "20px",
@@ -975,7 +975,7 @@ const AdminManagement = () => {
                           {admin.role === "super_admin" ? "مسؤول النظام" : "مسؤول عادي"}
                         </span>
                       </td>
-                      <td style={{ padding: "16px 20px", fontSize: 13, color: "var(--rp-text-muted)" }}>
+                      <td style={{ padding: "16px 20px", fontSize: 13, color: "#4a4a5a" }}>
                         <span
                           style={{
                             display: "flex",
@@ -998,8 +998,8 @@ const AdminManagement = () => {
                                   setShowPasswordForm(true);
                                 }}
                                 style={{
-                                  background: "rgba(200,168,75,0.15)",
-                                  border: "1px solid rgba(200,168,75,0.3)",
+                                  background: "rgba(216,210,200,0.15)",
+                                  border: "1px solid rgba(216,210,200,0.3)",
                                   borderRadius: "8px",
                                   padding: "6px 12px",
                                   color: "var(--rp-gold)",
@@ -1016,8 +1016,8 @@ const AdminManagement = () => {
                               <button
                                 onClick={() => handleOpenPermissions(admin)}
                                 style={{
-                                  background: "rgba(79, 142, 247, 0.15)",
-                                  border: "1px solid rgba(79, 142, 247, 0.3)",
+                                  background: "rgba(216, 210, 200, 0.15)",
+                                  border: "1px solid rgba(216, 210, 200, 0.3)",
                                   borderRadius: "8px",
                                   padding: "6px 12px",
                                   color: "var(--rp-blue)",

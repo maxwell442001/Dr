@@ -10,9 +10,9 @@ import { showError, showSuccess } from "@/utils/toast";
   @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&display=swap');
 
   :root {
-    --rp-bg:          #0a0a0f;
-    --rp-surface:     #12121a;
-    --rp-surface2:   #1a1a25;
+    --rp-bg:#0B1F3A;
+    --rp-surface:#3135b9;
+    --rp-surface2:#3d42d6;
     --rp-border:      rgba(0, 255, 255, 0.15);
     --rp-border2:     rgba(0, 255, 255, 0.3);
     --rp-cyan:        #00ffff;
